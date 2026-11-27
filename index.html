@@ -391,6 +391,10 @@ details.group[open] .caret{transform:rotate(90deg)}
       </div>
     </div>
     <div class="field">
+      <label class="lbl" for="fper">Periodo</label>
+      <select id="fper"><option value="">Todos</option></select>
+    </div>
+    <div class="field">
       <label class="lbl" for="estado">Mostrar</label>
       <select id="estado">
         <option value="">Todos los avisos</option>
@@ -538,7 +542,8 @@ let props = new Map(), segs = new Map();
 let db = null, dl = null, uid = null, canWrite = false, canAssign = false;
 let selResp; try { selResp = new Set(JSON.parse(store.get("prio.resp2") || "[]")); } catch(e){ selResp = new Set(); }
 let openSet; try { openSet = new Set(JSON.parse(store.get("prio.open") || "[]")); } catch(e){ openSet = new Set(); }
-const ui = { lab: store.get("prio.lab") || "", estado: "", q: "", mec: store.get("prio.mec") || "" };
+const ui = { lab: store.get("prio.lab") || "", per: store.get("prio.per") || "", estado: "", q: "", mec: store.get("prio.mec") || "" };
+let ALLAV = [];
 
 let NAMES = [...new Set(DATA.map(r => r.n).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
 let FICHA = {}; DATA.forEach(r => { if (r.n && r.f) FICHA[r.n] = r.f; });
@@ -691,7 +696,11 @@ document.getElementById("list").addEventListener("click", e => { const fb = e.ta
 function dias(f){ return Math.max(0, Math.floor((Date.now() - new Date(f + "T00:00:00")) / 86400000)); }
 function fmtFecha(s){ const [y,m,d] = s.split("-"); return `${d}/${m}/${y.slice(2)}`; }
 let GROUPS = new Map(); DATA.forEach(r => { const n = r.n || ""; if (!GROUPS.has(n)) GROUPS.set(n, []); GROUPS.get(n).push(r); });
-function rebuildData(list){ DATA = list; NAMES = [...new Set(DATA.map(r => r.n).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es")); FICHA = {}; DATA.forEach(r => { if (r.n && r.f) FICHA[r.n] = r.f; }); ALLKEYS = [...NAMES, NONE]; GROUPS = new Map(); DATA.forEach(r => { const n = r.n || ""; if (!GROUPS.has(n)) GROUPS.set(n, []); GROUPS.get(n).push(r); }); }
+function rebuildData(list){ ALLAV = list || [];
+  const pers = [...new Set(ALLAV.map(r => r.pe || "").filter(Boolean))].sort(), fp = document.getElementById("fper");
+  if (ui.per && !pers.includes(ui.per)) ui.per = "";
+  if (fp) { fp.innerHTML = `<option value="">Todos (${ALLAV.length})</option>` + pers.map(p => `<option value="${esc(p)}">${esc(p)} (${ALLAV.filter(r => r.pe === p).length})</option>`).join(""); fp.value = ui.per; }
+  DATA = ui.per ? ALLAV.filter(r => r.pe === ui.per) : ALLAV; NAMES = [...new Set(DATA.map(r => r.n).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es")); FICHA = {}; DATA.forEach(r => { if (r.n && r.f) FICHA[r.n] = r.f; }); ALLKEYS = [...NAMES, NONE]; GROUPS = new Map(); DATA.forEach(r => { const n = r.n || ""; if (!GROUPS.has(n)) GROUPS.set(n, []); GROUPS.get(n).push(r); }); }
 
 function nivel(a){ const p = props.get(a); return p ? p.orden : null; }
 function seg(a){ return segs.get(a) || {}; }
@@ -745,6 +754,7 @@ document.querySelectorAll("#lab button").forEach(b => {
     document.querySelectorAll("#lab button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); render(); });
 });
 $("#estado").addEventListener("change", e => { ui.estado = e.target.value; render(); });
+$("#fper").addEventListener("change", e => { ui.per = e.target.value; store.set("prio.per", ui.per); rebuildData(ALLAV); render(); });
 $("#q").addEventListener("input", e => { ui.q = e.target.value.trim().toLowerCase(); render(); });
 document.querySelectorAll(".kpi").forEach(k => k.addEventListener("click", () => { ui.estado = k.dataset.k; $("#estado").value = ui.estado; render(); }));
 function saveOpen(){ store.set("prio.open", JSON.stringify([...openSet])); }
@@ -1418,9 +1428,9 @@ render();
       for (let i = 0; i < 2 && !res; i++) { try { res = await post({ tipo: "nuevo_aviso", ...datos }); } catch(e) { err = e; await espera(1500); } }
       if (!res) throw err || new Error("sin conexión");
       if (res.ok && Array.isArray(res.avisos)) {
-        firma = res.avisos.map(x => x.a + x.n).join("|"); rebuildData(res.avisos);
+        firma = res.avisos.map(x => x.a + x.n + (x.pe || "")).join("|"); rebuildData(res.avisos);
         if (res.rows) aplicarFilas(res.rows);
-        try { localStorage.setItem("prio.cache", JSON.stringify({ avisos: DATA, rows: res.rows || {} })); } catch(x){}
+        try { localStorage.setItem("prio.cache", JSON.stringify({ avisos: ALLAV, rows: res.rows || {} })); } catch(x){}
         render(); syncMsg("Guardado " + hora());
       }
       return res;
@@ -1468,7 +1478,7 @@ render();
     let ultimo = null;
     try { ultimo = JSON.parse(localStorage.getItem("prio.cache") || "null"); } catch(e){}
     if (ultimo && Array.isArray(ultimo.avisos) && ultimo.avisos.length) {
-      firma = ultimo.avisos.map(x => x.a + x.n).join("|"); rebuildData(ultimo.avisos); aplicarFilas(ultimo.rows);
+      firma = ultimo.avisos.map(x => x.a + x.n + (x.pe || "")).join("|"); rebuildData(ultimo.avisos); aplicarFilas(ultimo.rows);
     }
     let ultimaLista = 0, fallos = 0, reintento = null;
     const hora = () => new Date().toLocaleTimeString("es-GT", { hour: "2-digit", minute: "2-digit" });
@@ -1484,12 +1494,12 @@ render();
         if (!r.ok) throw new Error(r.error || "respuesta inválida");
         if (Array.isArray(r.avisos)) {
           ultimaLista = Date.now();
-          const f = r.avisos.map(x => x.a + x.n).join("|");
+          const f = r.avisos.map(x => x.a + x.n + (x.pe || "")).join("|");
           if (r.avisos.length && f !== firma) { firma = f; rebuildData(r.avisos); }
         }
         if (Array.isArray(r.mat)) { MATS = r.mat; if (ui.vista === "mat" && window.renderMat) renderMat(); }
         aplicarFilas(r.rows); schedule();
-        try { localStorage.setItem("prio.cache", JSON.stringify({ avisos: DATA, rows: r.rows })); } catch(e){}
+        try { localStorage.setItem("prio.cache", JSON.stringify({ avisos: ALLAV, rows: r.rows })); } catch(e){}
         fallos = 0; syncMsg("Actualizado " + hora());
       } catch(e){
         fallos++;
@@ -1513,7 +1523,7 @@ render();
             const res = await post(req);
             if (res.ok) {
               toast(msg);
-              if (res.rows) { aplicarFilas(res.rows); schedule(); try { localStorage.setItem("prio.cache", JSON.stringify({ avisos: DATA, rows: res.rows })); } catch(x){} }
+              if (res.rows) { aplicarFilas(res.rows); schedule(); try { localStorage.setItem("prio.cache", JSON.stringify({ avisos: ALLAV, rows: res.rows })); } catch(x){} }
               syncMsg("Guardado " + hora());
               return;
             }
