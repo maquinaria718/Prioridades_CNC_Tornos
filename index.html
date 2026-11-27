@@ -262,6 +262,19 @@ details.group[open] .caret{transform:rotate(90deg)}
 .sol input,.sol select,.sol textarea{font:inherit;font-size:15px;text-transform:none;letter-spacing:0;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0;width:100%}
 .sol textarea{min-height:60px;resize:vertical}
 .sol .w2{grid-column:span 2} .sol .w4{grid-column:1/-1}
+
+.vistas button#vMat[aria-pressed="true"]{border-color:#3d5a73;background:#3d5a73;color:#fff}
+.sol.mat{border-color:#3d5a73} .sol.mat h2,.sol.mat legend{color:#3d5a73}
+.mat .unit{display:flex;gap:6px} .mat .unit input,.mat .unit select{flex:1} .mat .unit select.un{flex:0 0 92px}
+.mtab{width:100%;border-collapse:collapse;font-size:14px}
+.mtab th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#3d5a73;background:#eef2f6;padding:8px;border-bottom:2px solid #3d5a73}
+.mtab td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.mtab td.n{font-family:var(--f-mono);font-weight:700;text-align:right;white-space:nowrap}
+.mtab tr.cero td{color:var(--muted)} .mtab tr.cero td.n{color:#c8352b}
+.mtabw{overflow-x:auto}
+.mtot{display:flex;flex-wrap:wrap;gap:6px}
+.mtot span{background:#eef2f6;color:#3d5a73;border-radius:999px;padding:3px 10px;font-size:13px}
+.mtot b{font-family:var(--f-mono)}
 .sol .info{grid-column:1/-1;font-size:13.5px;border-radius:6px;padding:8px 10px;background:var(--panel2);border:1px dashed var(--line);color:var(--muted)}
 .sol .info.ok{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
 .sol .info.warn{border-color:var(--u2);color:#8a4b00;background:#fff4e6}
@@ -279,6 +292,20 @@ details.group[open] .caret{transform:rotate(90deg)}
 
 .opts.lk button{opacity:.55;cursor:not-allowed}
 .opts.lk::after{content:"🔒";margin-left:4px;align-self:center;font-size:13px}
+
+.cncreq{display:inline-flex;gap:6px;flex-wrap:wrap}
+.cncreq button{font:inherit;font-size:12.5px;font-weight:600;border:2px solid #b9cce0;background:var(--panel);color:#1d5b8c;border-radius:6px;padding:4px 10px;cursor:pointer}
+.cncreq button[aria-pressed="true"]{background:#1d5b8c;border-color:#1d5b8c;color:#fff}
+.pill.cnc-cola{background:#e3edf6;color:#1d5b8c}.pill.cnc-proceso{background:#f2b705;color:#3a2a00}.pill.cnc-finalizado{background:var(--ok-soft);color:var(--ok)}
+.vistas button#vCnc[aria-pressed="true"]{border-color:#1d5b8c;background:#1d5b8c;color:#fff}
+.cncsec{margin-bottom:14px}
+.ccard{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1.1fr);gap:10px 16px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.ccard.fin{opacity:.65}
+.ccard .ctl{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ccard .ctl select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;max-width:100%}
+.ccard .est button.lock{opacity:.45}
+@media (max-width:860px){ .ccard{grid-template-columns:40px minmax(0,1fr)} .ccard .ctl{grid-column:1/-1} }
+
 .mot-read{color:#7a4fa0;font-style:italic}
 .vistas{display:flex;gap:8px;flex-wrap:wrap}
 .vistas button{font:inherit;font-weight:600;font-size:15px;border:2px solid var(--line);background:var(--panel);color:var(--fg);border-radius:10px;padding:10px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
@@ -394,8 +421,10 @@ details.group[open] .caret{transform:rotate(90deg)}
   <div class="vistas" id="vistas">
     <button type="button" id="vResp" aria-pressed="true">Por Supervisor</button>
     <button type="button" id="vTec" aria-pressed="false">Técnico asignado</button>
+    <button type="button" id="vCnc" aria-pressed="false">Fresadora y Torno CNC <span class="cnt" id="cncCnt">0</span></button>
     <button type="button" id="vFre" aria-pressed="false" hidden>Cola Fresadora CNC <span class="cnt" id="freCnt">0</span></button>
     <button type="button" id="vSol">Solicitud de trabajo</button>
+    <button type="button" id="vMat">Material disponible</button>
     <button type="button" id="vAdd" class="add">+ Agregar aviso (captura SAP)</button>
   </div>
   <section class="cap" id="cap" hidden>
@@ -453,6 +482,26 @@ details.group[open] .caret{transform:rotate(90deg)}
     <datalist id="dlPieza"><option value="Nipple"></option><option value="Escamoso"></option><option value="Buje"></option><option value="Pasador"></option><option value="Eje"></option><option value="Tuerca"></option><option value="Tornillo"></option><option value="Arandela"></option><option value="Polea"></option><option value="Flange / brida"></option><option value="Acople"></option><option value="Fitting"></option><option value="Espárrago"></option><option value="Tapón"></option><option value="Camisa"></option><option value="Barra roscada"></option></datalist>
     <datalist id="dlMat"><option value="Acero al carbono"></option><option value="Acero 1045"></option><option value="Acero 4140"></option><option value="Acero inoxidable"></option><option value="Bronce"></option><option value="Aluminio"></option><option value="Hierro fundido"></option><option value="Nylon / teflón"></option><option value="Igual a la muestra"></option></datalist>
   </section>
+  <section class="sol mat" id="mat" hidden>
+    <div><h2>Material disponible</h2>
+    <p class="sub">Registra o actualiza cuántos metros hay de cada barra. Todo se elige de listas para que quede estándar. Si ya existe el mismo <b>proceso + material + diámetro</b>, se actualiza esa fila (no se duplica). Se guarda en la hoja <b>Material disponible</b>.</p></div>
+    <form id="matForm" autocomplete="off">
+      <fieldset><legend>Registrar / actualizar</legend>
+        <label>Proceso<select id="mP" required></select></label>
+        <label class="w2">Supervisor<select id="mS" required></select></label>
+        <label>Material<select id="mM" required></select></label>
+        <label>Dimensión (lo que se recibió)<span class="unit"><input id="mDv" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="6" required><select id="mDu" class="un"><option value="pulg">pulg</option><option value="m">m</option><option value="mm">mm</option></select></span></label>
+        <label>Diámetro<span class="unit"><select id="mDp"></select><input id="mDm" type="number" min="1" max="1000" step="0.1" inputmode="decimal" placeholder="mm" hidden><select id="mDiu" class="un"><option value="pulg">pulg</option><option value="mm">mm</option></select></span></label>
+        <label>Metros disponibles<input id="mMt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
+        <div class="w4" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center"><span class="capmsg" id="mMsg"></span><button class="btn" type="reset" id="mReset">Limpiar</button><button class="btn ok" type="submit" id="mSave">Guardar</button></div>
+      </fieldset>
+    </form>
+    <fieldset><legend>Existencias</legend>
+      <label>Ver proceso<select id="mF"></select></label>
+      <div class="w4 mtot" id="mTot"></div>
+      <div class="w4 mtabw" id="mList"></div>
+    </fieldset>
+  </section>
   <main id="list" aria-live="polite"></main>
 
 </div>
@@ -501,9 +550,82 @@ const FRE = { pendiente:"Pendiente", hecho:"Hecho" };
 ui.vista = (location.hash === "#fresadora") ? "fre" : (store.get("prio.vista") || "resp");
 if (ui.vista === "fre") ui.vista = "resp";
 if (location.hash === "#solicitud") ui.vista = "sol";
+if (location.hash === "#material") ui.vista = "mat";
+if (location.hash === "#cnc" || location.hash === "#fresadora") ui.vista = "cnc";
 function setVista(v){ ui.vista = v; store.set("prio.vista", v); render(); window.scrollTo(0, document.getElementById("vistas").offsetTop - 8); }
 document.getElementById("vResp").addEventListener("click", () => setVista("resp"));
 /* ---------- Vista por técnico asignado ---------- */
+
+/* ---------- Fresadora CNC y Torno CNC (partes del trabajo) ---------- */
+const MAQ = { fre: "Fresadora CNC", tcn: "Torno CNC" };
+const CEST = { cola: "En cola", proceso: "En proceso", finalizado: "Finalizado" };
+const CNC_OLD = { pendiente: "cola", hecho: "finalizado" };
+const cncDe = (s, m) => m === "fre" ? { est: CNC_OLD[s.fre] || s.fre || "", mec: s.frm || "", fi: s.fri || "", ff: s.frf || "" } : { est: s.tcn || "", mec: s.tcm || "", fi: s.tci || "", ff: s.tcf || "" };
+function puedeCnc(a, m, v){
+  const c = cncDe(seg(a), m);
+  if (v === c.est) return "";
+  if (c.est === "finalizado") return "Ya está Finalizado: no se puede cambiar.";
+  if (v === "cola" && (c.est === "proceso" || c.fi)) return "Ya empezó: no puede regresar a En cola.";
+  if ((v === "proceso" || v === "finalizado") && !c.mec) return "Primero elige quién lo trabaja.";
+  if (v === "finalizado" && c.est !== "proceso") return "Primero márcalo En proceso.";
+  return "";
+}
+function setCnc(a, m, patch, msg){
+  const s = { ...seg(a) }, ahora = new Date().toISOString();
+  const K = m === "fre" ? { est: "fre", mec: "frm", fi: "fri", ff: "frf" } : { est: "tcn", mec: "tcm", fi: "tci", ff: "tcf" };
+  if ("req" in patch) { if (patch.req) { if (!s[K.est]) s[K.est] = "cola"; } else { s[K.est] = ""; s[K.mec] = ""; s[K.fi] = ""; s[K.ff] = ""; } }
+  if ("mec" in patch) s[K.mec] = patch.mec;
+  if ("est" in patch) { s[K.est] = patch.est; if (patch.est === "proceso" && !s[K.fi]) s[K.fi] = ahora; if (patch.est === "finalizado") s[K.ff] = ahora; }
+  const m2 = new Map(segs); m2.set(a, s); segs = m2;
+  commit("cnc/" + a, { maquina: m, requiere: !!s[K.est], mec: s[K.mec] || "", est: s[K.est] || "" }, msg);
+  render();
+}
+function cncPills(s){
+  return ["fre", "tcn"].map(m => { const c = cncDe(s, m); return c.est ? `<span class="pill cnc-${c.est}">${MAQ[m]}: ${CEST[c.est]}${c.mec ? " · " + esc(c.mec.split(" ")[0]) : ""}</span>` : ""; }).join("");
+}
+function cncHtml(){
+  const ord = { proceso: 0, cola: 1, finalizado: 2 };
+  const sec = m => {
+    const l = DATA.filter(r => cncDe(seg(r.a), m).est && (!ui.lab || r.l === ui.lab) &&
+        (!ui.q || (r.a + " " + r.o + " " + r.e + " " + r.d + " " + r.n).toLowerCase().includes(ui.q)))
+      .sort((x, y) => (ord[cncDe(seg(x.a), m).est] - ord[cncDe(seg(y.a), m).est]) || ((nivel(x.a) ?? 9) - (nivel(y.a) ?? 9)) || ((props.get(x.a)?.at || 0) - (props.get(y.a)?.at || 0)) || x.c.localeCompare(y.c));
+    const n = k => l.filter(r => cncDe(seg(r.a), m).est === k).length;
+    const card = (r, i) => { const s = seg(r.a), c = cncDe(s, m), lv = nivel(r.a);
+      const bt = v => { const no = puedeCnc(r.a, m, v); return `<button type="button" data-ca="${r.a}" data-cm="${m}" data-cv="${v}" aria-pressed="${c.est === v}"${no ? ` class="lock" title="${no}"` : ""}>${CEST[v]}</button>`; };
+      return `<div class="ccard${c.est === "finalizado" ? " fin" : ""}">
+        <div class="fnum ${lv && c.est !== "finalizado" ? "l" + lv : ""}">${c.est === "finalizado" ? "✓" : i + 1}</div>
+        <div class="fbody"><div class="t">${esc(r.d)}</div>
+          <div class="ids"><span>Aviso <b class="num">${r.a}</b></span>${r.e ? `<span>Equipo <b class="num">${r.e}</b></span>` : ""}${lv ? `<span class="pill lv"><span class="u u${lv}">${NIV[lv][0]}</span>${NIV[lv]}</span>` : ""}</div>
+          <div class="ids"><span>Supervisor: <b>${esc(r.n || "—")}</b></span>${s.mec ? `<span>Mecánico convencional: <b>${esc(s.mec)}</b></span>` : ""}</div>
+          ${r.t ? `<div class="circ"><span>Circunst.txt</span>${esc(r.t)}</div>` : ""}</div>
+        <div class="ctl">
+          <select data-csel="${r.a}" data-cm="${m}"${c.est === "finalizado" ? " disabled" : ""} aria-label="Quién lo trabaja en ${MAQ[m]}">
+            <option value="">¿Quién lo trabaja?</option>${MECANICOS.map(x => `<option${x === c.mec ? " selected" : ""}>${esc(x)}</option>`).join("")}</select>
+          <div class="est" role="group">${bt("cola")}${bt("proceso")}${bt("finalizado")}</div>
+          ${c.fi ? `<div class="fechas"><span>Inicio: <b>${fmtDT(c.fi)}</b></span>${c.ff ? `<span>→ Fin: <b>${fmtDT(c.ff)}</b></span>` : ""}<span class="dur${c.ff ? "" : " run"}">${durTxt(c.fi, c.ff)}</span></div>` : ""}
+        </div></div>`; };
+    return `<section class="fq cncsec"><div class="fqh"><h2>${MAQ[m]}</h2><span class="meta">${n("proceso")} en proceso · ${n("cola")} en cola · ${n("finalizado")} finalizados</span></div>
+      ${l.length ? l.map(card).join("") : `<div class="empty">No hay trabajos marcados para ${MAQ[m]}.</div>`}</section>`;
+  };
+  return sec("fre") + sec("tcn");
+}
+document.getElementById("vCnc").addEventListener("click", () => setVista("cnc"));
+document.getElementById("list").addEventListener("click", e => {
+  const b = e.target.closest("button[data-ca]");
+  if (b) { const a = b.dataset.ca, m = b.dataset.cm, v = b.dataset.cv; if (v === cncDe(seg(a), m).est) return;
+    const no = puedeCnc(a, m, v); if (no) { toast(no); return; } setCnc(a, m, { est: v }, `${MAQ[m]}: ${CEST[v]}`); return; }
+  const q = e.target.closest("button[data-qa]");
+  if (q) { const a = q.dataset.qa, m = q.dataset.qm, c = cncDe(seg(a), m);
+    if (c.est && c.est !== "cola") { toast(`${MAQ[m]} ya empezó: no se puede quitar.`); return; }
+    setCnc(a, m, { req: !c.est }, c.est ? `Quitado: ${MAQ[m]}` : `Lleva ${MAQ[m]}: queda En cola`); }
+});
+document.getElementById("list").addEventListener("change", e => {
+  const s = e.target.closest("select[data-csel]"); if (!s) return;
+  const a = s.dataset.csel, m = s.dataset.cm, c = cncDe(seg(a), m);
+  if (!s.value && c.est === "proceso") { toast("Está En proceso: puedes cambiar quién lo trabaja, pero no dejarlo vacío."); render(); return; }
+  setCnc(a, m, { mec: s.value }, s.value ? "Asignado en " + MAQ[m] : "Quitado de " + MAQ[m]);
+});
+
 function tecHtml(){
   const by = new Map(); MECANICOS.forEach(m => by.set(m, []));
   const sinTec = [];
@@ -672,11 +794,17 @@ function render(){
   document.getElementById("freCnt").textContent = DATA.filter(r => seg(r.a).fre === "pendiente").length;
   document.getElementById("vResp").setAttribute("aria-pressed", String(ui.vista === "resp"));
   document.getElementById("vTec").setAttribute("aria-pressed", String(ui.vista === "tec"));
+  document.getElementById("vCnc").setAttribute("aria-pressed", String(ui.vista === "cnc"));
+  document.getElementById("cncCnt").textContent = DATA.filter(r => { const s = seg(r.a); return ["cola", "proceso"].includes(s.fre) || ["cola", "proceso"].includes(s.tcn); }).length;
   document.getElementById("vFre").setAttribute("aria-pressed", String(ui.vista === "fre"));
   document.getElementById("mecsBody").innerHTML = mecsHtml();
   document.getElementById("vSol").setAttribute("aria-pressed", String(ui.vista === "sol"));
-  document.getElementById("sol").hidden = ui.vista !== "sol"; $("#list").hidden = ui.vista === "sol";
+  document.getElementById("vMat").setAttribute("aria-pressed", String(ui.vista === "mat"));
+  document.getElementById("sol").hidden = ui.vista !== "sol"; document.getElementById("mat").hidden = ui.vista !== "mat";
+  $("#list").hidden = ui.vista === "sol" || ui.vista === "mat";
+  if (ui.vista === "mat") { if (window.renderMat) renderMat(); renderMecFilter(); if (!$("#ddPanel").hidden) renderDD(); else ddText(); return; }
   if (ui.vista === "sol") { renderMecFilter(); if (!$("#ddPanel").hidden) renderDD(); else ddText(); return; }
+  if (ui.vista === "cnc") { $("#list").innerHTML = cncHtml(); renderMecFilter(); if (!$("#ddPanel").hidden) renderDD(); else ddText(); return; }
   if (ui.vista === "tec") { $("#list").innerHTML = tecHtml(); renderMecFilter(); if (!$("#ddPanel").hidden) renderDD(); else ddText(); return; }
   if (ui.vista === "fre") { $("#list").innerHTML = freHtml(); renderMecFilter(); if (!$("#ddPanel").hidden) renderDD(); else ddText(); return; }
   $("#list").innerHTML = blocks.length ? blocks.join("") : (DATA.length ? `<div class="empty">No hay avisos con estos filtros.</div>` : `<div class="empty">Cargando avisos de la hoja de Google…</div>`);
@@ -734,15 +862,15 @@ function workHtml(r){
       <div class="est" role="group">${(() => { const no = puedeEstado(r.a, ""); return `<button type="button" data-a="${r.a}" data-v="cola" aria-pressed="${!s.est}"${no ? ` class="lock" title="${no}"` : ""}>En cola</button>`; })()}${Object.keys(EST).map(v => { const no = puedeEstado(r.a, v); return `<button type="button" data-a="${r.a}" data-v="${v}" aria-pressed="${s.est === v}"${no ? ` class="lock" title="${no}"` : ""}>${EST[v]}</button>`; }).join("")}</div>
       ${s.est === "pendiente" ? `<input class="mot" id="t-${r.a}" data-a="${r.a}" list="motivos" maxlength="160" placeholder="¿Qué material necesita?" value="${esc(s.mot || "")}" aria-label="Motivo pendiente aviso ${r.a}">` : ""}
       ${s.est === "finalizado" ? `<span class="brk"></span><div style="flex-basis:100%">${cierreHtml(r)}</div>` : ""}
-      <span class="brk"></span><div class="frerow"><span class="wl">Fresadora CNC (Christian)</span>
-      <div class="fre" role="group">${Object.keys(FRE).map(v => `<button type="button" data-a="${r.a}" data-v="${v}" aria-pressed="${s.fre === v}">${FRE[v]}</button>`).join("")}</div></div>
+      <span class="brk"></span><div class="frerow"><span class="wl">Lleva trabajo en</span>
+      <div class="cncreq">${["fre", "tcn"].map(m => `<button type="button" data-qa="${r.a}" data-qm="${m}" aria-pressed="${!!cncDe(s, m).est}">${MAQ[m]}</button>`).join("")}</div>${cncPills(s)}</div>
     </div>`;
   }
   return `<div class="work wread">
     <span class="wl">Mecánico</span> ${s.mec ? `<b>${esc(s.mec)}</b>` : `<span class="pill sinest">Sin asignar</span>`}
     ${s.est ? `<span class="pill ${s.est}">${EST[s.est]}</span>` : `<span class="pill cola">En cola</span>`}
     ${s.est === "pendiente" && s.mot ? `<span class="mot-read">${esc(s.mot)}</span>` : ""}
-    ${s.fre ? `<span class="pill ${s.fre === "hecho" ? "fre-h" : "fre-p"}">Fresadora CNC: ${FRE[s.fre]}</span>` : ""}
+    ${cncPills(s)}
     ${s.est === "finalizado" ? `<div style="flex-basis:100%">${cierreHtml(r)}</div>` : ""}
   </div>`;
 }
@@ -810,8 +938,7 @@ function promover(a){
   const c = DATA.filter(x => x.n === r.n && x.a !== a && seg(x.a).est !== "finalizado" && nivel(x.a) > 1)
     .sort((x, y) => (nivel(x.a) - nivel(y.a)) || ((props.get(x.a)?.at || 0) - (props.get(y.a)?.at || 0)) || x.c.localeCompare(y.c))[0];
   if (!c) return;
-  if (servidorPromueve) { const m = new Map(props); m.set(c.a, { ...(props.get(c.a) || {}), orden: 1, at: Date.now() }); props = m; toast(`Aviso ${c.a} sube a urgencia Alta`); }
-  else escribirUrg(c.a, 1, props.get(c.a)?.dev, `Aviso ${c.a} sube a urgencia Alta`);
+  escribirUrg(c.a, 1, props.get(c.a)?.dev, `Aviso ${c.a} sube a urgencia Alta`); render();
 }
 function setSeg(a, patch, msg){
   const prev = seg(a), ahora = new Date().toISOString();
@@ -822,20 +949,19 @@ function setSeg(a, patch, msg){
   if (cur.est === "pendiente" && prev.est !== "pendiente") cur.fm = ahora;
   if (cur.est !== "pendiente") delete cur.mot;
   Object.keys(cur).forEach(k => { if (cur[k] === "" || cur[k] == null) delete cur[k]; });
-  const empty = !cur.mec && !cur.est && !cur.fre;
+  const empty = !cur.mec && !cur.est && !cur.fre && !cur.tcn;
   const m = new Map(segs); empty ? m.delete(a) : m.set(a, cur); segs = m;
-  commit("seguimiento/" + a, empty ? null : cur, msg);
+  return Promise.resolve(commit("seguimiento/" + a, empty ? null : cur, msg));
 }
 $("#list").addEventListener("click", e => {
   const b = e.target.closest("button[data-a]"); if (!b) return; const a = b.dataset.a;
   if (b.classList.contains("prop")) return setProp(a, +b.dataset.v);
-  if (b.closest(".fre")) { const v = b.dataset.v; const nv = seg(a).fre === v ? "" : v;
-    setSeg(a, { fre: nv }, nv ? `Fresadora CNC: ${FRE[nv]}` : "Fresadora quitada"); render(); return; }
+
   if (b.closest(".est")) { const v = b.dataset.v === "cola" ? "" : b.dataset.v; if (v === (seg(a).est || "")) return; const nv = v;
     const no = puedeEstado(a, nv); if (no) { toast(no); return; }
     const antes = seg(a).est;
-    setSeg(a, { est: nv }, nv ? `Marcado: ${EST[nv]}` : "Marcado: En cola");
-    if (nv === "finalizado") promover(a);
+    const guardado = setSeg(a, { est: nv }, nv ? `Marcado: ${EST[nv]}` : "Marcado: En cola");
+    if (nv === "finalizado") guardado.then(() => promover(a));
     if (antes === "finalizado" && nv !== "finalizado" && nivel(a) === 1) { const r = DATA.find(x => x.a === a); if (r && altaActiva(r.n, a)) escribirUrg(a, 2, props.get(a)?.dev, "Ya hay otra Alta: este aviso queda en Media"); }
     render();
     if (nv === "pendiente") setTimeout(() => { const i = document.getElementById("t-" + a); if (i) i.focus(); }, 0); }
@@ -1063,7 +1189,7 @@ function puedeEstado(a, v){
   const s = seg(a), e = s.est || "";
   if (v === e) return "";
   if (e === "finalizado") return "Ya está Finalizado: no se puede cambiar.";
-  if (e === "proceso" && v === "") return "Ya está En proceso: no puede regresar a En cola.";
+  if (v === "" && (e === "proceso" || s.fi)) return "Ya empezó el trabajo: no puede regresar a En cola.";
   if ((v === "proceso" || v === "finalizado") && !s.mec) return "Primero asigna un mecánico.";
   if (v === "finalizado" && e !== "proceso" && e !== "pendiente") return "Primero márcalo En proceso.";
   return "";
@@ -1196,6 +1322,58 @@ let guardarSolicitudRemoto = null;
   llenarNombres(); addItem();
 })();
 
+
+/* ---------- Material disponible ---------- */
+const PROCESOS = ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "Malezas", "Riegos", "Fertilización", "Siembra", "Implementos", "Control quemas"];
+const MATERIALES = ["Barra sólida", "Barra perforada", "Barra cuadrada", "Barra hexagonal"];
+const DIAM_PULG = ["1/4", "5/16", "3/8", "7/16", "1/2", "9/16", "5/8", "3/4", "7/8", "1", "1 1/8", "1 1/4", "1 3/8", "1 1/2", "1 5/8", "1 3/4", "2",
+  "2 1/4", "2 1/2", "2 3/4", "3", "3 1/4", "3 1/2", "4", "4 1/2", "5", "5 1/2", "6", "7", "8", "9", "10", "12"];
+let MATS = [], guardarMaterialRemoto = null;
+(() => {
+  const q = id => document.getElementById(id), opt = (l, ph) => (ph ? `<option value="">${ph}</option>` : "") + l.map(x => `<option>${esc(x)}</option>`).join("");
+  q("mP").innerHTML = opt(PROCESOS, "Elegir…"); q("mM").innerHTML = opt(MATERIALES, "Elegir…");
+  q("mDp").innerHTML = opt(DIAM_PULG.map(x => x + '"'), "Elegir…"); q("mF").innerHTML = opt(PROCESOS, "Todos");
+  const sups = () => { const s = [...new Set(DATA.map(r => r.n).filter(Boolean))].sort(); const v = q("mS").value;
+    q("mS").innerHTML = opt(s, "Elegir…"); if (v && !s.includes(v)) q("mS").insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`); q("mS").value = v; };
+  const unidad = () => { const mm = q("mDiu").value === "mm"; q("mDp").hidden = mm; q("mDm").hidden = !mm; q("mDp").required = !mm; q("mDm").required = mm; };
+  q("mDiu").addEventListener("change", unidad);
+  const msg = (m, mal) => { q("mMsg").textContent = m; q("mMsg").style.color = mal ? "#c8352b" : ""; };
+  window.renderMat = () => {
+    const fp = q("mF").value, l = MATS.filter(x => !fp || x.p === fp);
+    const tot = {}; l.forEach(x => tot[x.m] = (tot[x.m] || 0) + (+x.mt || 0));
+    q("mTot").innerHTML = Object.keys(tot).length ? Object.entries(tot).map(([m, v]) => `<span>${esc(m)}: <b>${(+v).toFixed(2)} m</b></span>`).join("") : "";
+    q("mList").innerHTML = l.length ? `<table class="mtab"><thead><tr><th>Proceso</th><th>Supervisor</th><th>Material</th><th>Dimensión</th><th>Diámetro</th><th style="text-align:right">Metros</th><th>Actualizado</th><th></th></tr></thead><tbody>${
+      l.map((x, i) => `<tr class="${+x.mt > 0 ? "" : "cero"}"><td>${esc(x.p)}</td><td>${esc(x.s)}</td><td>${esc(x.m)}</td><td>${esc(x.dim)}</td><td>${esc(x.d)}</td><td class="n">${(+x.mt || 0).toFixed(2)}</td><td>${x.f ? fmtDT(x.f) : ""}</td><td><button class="btn" type="button" data-medit="${MATS.indexOf(x)}">Editar</button></td></tr>`).join("")}</tbody></table>`
+      : `<div class="empty">Aún no hay material registrado${fp ? " para " + esc(fp) : ""}.</div>`;
+  };
+  q("mF").addEventListener("change", renderMat);
+  q("mList").addEventListener("click", e => {
+    const b = e.target.closest("[data-medit]"); if (!b) return; const x = MATS[+b.dataset.medit]; if (!x) return;
+    sups(); q("mP").value = x.p; if (![...q("mS").options].some(o => o.value === x.s)) q("mS").insertAdjacentHTML("beforeend", `<option>${esc(x.s)}</option>`); q("mS").value = x.s; q("mM").value = x.m;
+    const dm = String(x.dim).match(/^([\d.]+)\s*(pulg|m|mm)$/); if (dm) { q("mDv").value = dm[1]; q("mDu").value = dm[2]; }
+    if (/"$/.test(x.d)) { q("mDiu").value = "pulg"; q("mDp").value = x.d; } else { q("mDiu").value = "mm"; q("mDm").value = parseFloat(x.d) || ""; }
+    unidad(); q("mMt").value = x.mt; msg("Editando: cambia los metros y toca Guardar."); q("mat").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  q("mReset").addEventListener("click", () => setTimeout(() => { unidad(); msg(""); }, 0));
+  q("matForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!guardarMaterialRemoto) { msg("Sin conexión con la hoja de Google.", true); return; }
+    const pul = q("mDiu").value === "pulg";
+    const m = { proceso: q("mP").value, supervisor: q("mS").value, material: q("mM").value,
+      dimension: +q("mDv").value, dimUnidad: q("mDu").value,
+      diametro: pul ? q("mDp").value.replace(/"$/, "") : +q("mDm").value, diamUnidad: q("mDiu").value, metros: +q("mMt").value };
+    if (!m.proceso || !m.supervisor || !m.material || !(m.dimension > 0) || !m.diametro || !(m.metros >= 0)) { msg("Completa todos los campos.", true); return; }
+    q("mSave").disabled = true; msg("Guardando…");
+    try { const r = await guardarMaterialRemoto(m);
+      if (!r.ok) { msg(r.error || "No se pudo guardar", true); return; }
+      if (Array.isArray(r.mat)) MATS = r.mat; renderMat(); msg("✓ Guardado"); toast(r.nuevo ? "Material registrado" : "Material actualizado"); q("mMt").value = "";
+    } catch (x) { msg("No se pudo guardar: " + (x && x.message || "sin conexión"), true); }
+    finally { q("mSave").disabled = false; }
+  });
+  document.getElementById("vMat").addEventListener("click", () => { sups(); setVista("mat"); });
+  unidad(); sups(); renderMat();
+})();
+
 /* ---------- conexión ---------- */
 render();
 (async () => {
@@ -1226,6 +1404,12 @@ render();
     guardarSolicitudRemoto = async sol => {
       let res = null, err = null;
       for (let i = 0; i < 3 && !res; i++) { try { res = await post({ tipo: "solicitud", aviso: sol.aviso, solicitud: sol }); } catch(e) { err = e; await espera(1500 * (i + 1)); } }
+      if (!res) throw err || new Error("sin conexión");
+      return res;
+    };
+    guardarMaterialRemoto = async m => {
+      let res = null, err = null;
+      for (let i = 0; i < 3 && !res; i++) { try { res = await post({ tipo: "material", material: m }); } catch(e) { err = e; await espera(1500 * (i + 1)); } }
       if (!res) throw err || new Error("sin conexión");
       return res;
     };
@@ -1273,8 +1457,9 @@ render();
         if (pending.get(a)) { if (props.has(a)) np.set(a, props.get(a)); if (segs.has(a)) ns.set(a, segs.get(a)); return; }
         if (x.u) np.set(a, { orden: +x.u, at: x.ut ? Date.parse(x.ut) || 0 : (props.get(a)?.orden === +x.u ? props.get(a).at || 0 : 0), dev: x.ud || props.get(a)?.dev || "" });
         const e = EST_KEY[x.est] || "";
-        const fr = x.fre === "Hecho" ? "hecho" : x.fre === "Pendiente" ? "pendiente" : "";
-        if (x.mec || e || fr) ns.set(a, { mec: x.mec || "", est: e, mot: x.mot || "", fre: fr, fa: x.fa || (x.mec ? segs.get(a)?.fa : "") || "", fi: x.fi || (e === "proceso" || e === "finalizado" || e === "pendiente" ? segs.get(a)?.fi : "") || "", ff: x.ff || (e === "finalizado" ? segs.get(a)?.ff : "") || "", fm: x.fm || (e === "pendiente" ? segs.get(a)?.fm : "") || "" });
+        const CK = { "En cola": "cola", "Pendiente": "cola", "En proceso": "proceso", "Finalizado": "finalizado", "Hecho": "finalizado" };
+        const fr = CK[x.fre] || "", tc = CK[x.tcn] || "";
+        if (x.mec || e || fr || tc) ns.set(a, { mec: x.mec || "", est: e, mot: x.mot || "", fre: fr, frm: x.frm || "", fri: x.fri || "", frf: x.frf || "", tcn: tc, tcm: x.tcm || "", tci: x.tci || "", tcf: x.tcf || "", fa: x.fa || (x.mec ? segs.get(a)?.fa : "") || "", fi: x.fi || (e === "proceso" || e === "finalizado" || e === "pendiente" ? segs.get(a)?.fi : "") || "", ff: x.ff || (e === "finalizado" ? segs.get(a)?.ff : "") || "", fm: x.fm || (e === "pendiente" ? segs.get(a)?.fm : "") || "" });
       });
       pending.forEach((n, a) => { if (n && !(a in (rowsObj||{}))) { if (props.has(a)) np.set(a, props.get(a)); if (segs.has(a)) ns.set(a, segs.get(a)); } });
       props = np; segs = ns;
@@ -1302,6 +1487,7 @@ render();
           const f = r.avisos.map(x => x.a + x.n).join("|");
           if (r.avisos.length && f !== firma) { firma = f; rebuildData(r.avisos); }
         }
+        if (Array.isArray(r.mat)) { MATS = r.mat; if (ui.vista === "mat" && window.renderMat) renderMat(); }
         aplicarFilas(r.rows); schedule();
         try { localStorage.setItem("prio.cache", JSON.stringify({ avisos: DATA, rows: r.rows })); } catch(e){}
         fallos = 0; syncMsg("Actualizado " + hora());
@@ -1317,8 +1503,8 @@ render();
       const base = { aviso: a, responsable: r ? r.n : "", descripcion: r ? r.d : "" };
       const req = col === "propuestas"
         ? { ...base, tipo: "urgencia", urgencia: body ? body.orden : "", dev: body ? body.dev : DEV, pin }
-        : col === "fresadora" ? { ...base, tipo: "fresadora", fresadora: body?.fre ? FRE[body.fre] : "" }
-        : { ...base, tipo: "seguimiento", pin, mecanico: body?.mec || "", estado: body?.est ? EST[body.est] : "", motivo: body?.mot || "", fresadora: body?.fre ? FRE[body.fre] : "" };
+        : col === "cnc" ? { ...base, tipo: "cnc", pin, maquina: body.maquina, requiere: body.requiere, mecanico: body.mec, estado: CEST[body.est] || "" }
+        : { ...base, tipo: "seguimiento", pin, mecanico: body?.mec || "", estado: body?.est ? EST[body.est] : "", motivo: body?.mot || "" };
       pending.set(a, (pending.get(a) || 0) + 1);
       const tarea = async () => {
         let ultimoError = "";
