@@ -1,6 +1,6 @@
 {
-  "name": "Prioridades_CNC_Tornos",
-  "short_name": "Prioridades_CNC_Tornos",
+  "name": "Trabajos Tornos y Cortadora plasma CNC",
+  "short_name": "Trabajos Tornos",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
