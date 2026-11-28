@@ -375,6 +375,42 @@ details.group[open] .caret{transform:rotate(90deg)}
 @media (max-width:560px){ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} }
 .seg button.wa{background:#25a244;color:#fff;font-weight:600}
 .seg button.wa:hover{background:#1e8a39}
+
+/* ---- Distribución de cada aviso (PC y teléfono) ---- */
+.row{grid-template-columns:52px minmax(0,1fr);align-items:start;padding:14px 16px;gap:8px 14px}
+.row .pos{padding-top:2px}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:4px 16px}
+.rhead .t{font-size:16px;flex:1 1 300px;min-width:0}
+.row .when{grid-column:auto;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end;text-align:right;gap:4px 10px;font-size:12.5px}
+.urg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}
+.urg .wl,.wrow .wl{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;flex:0 0 78px}
+.work{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:8px}
+.wrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;min-width:0}
+.wrow select.mec{flex:0 1 380px}
+.wrow input.mot{flex:1 1 240px}
+.quien{font-size:12.5px;color:#46546a;flex-basis:100%;padding-left:88px}
+.quien b{font-weight:600;color:#33404f}
+.partic{margin-top:6px;font-size:13px;color:#1d5b8c;background:#e3edf6;border-radius:6px;padding:5px 10px;display:inline-block}
+.work .cierre{margin-top:0}
+.work .frerow{flex-basis:auto}
+.est{flex-wrap:wrap}
+@media (max-width:860px){
+  .row{grid-template-columns:40px minmax(0,1fr);padding:12px}
+  .row .desc{grid-column:2}
+  .row .when{justify-content:flex-start;text-align:left;flex-basis:100%}
+  .quien{padding-left:0}
+}
+@media (max-width:560px){
+  .row{grid-template-columns:32px minmax(0,1fr);padding:12px 10px;gap:6px 8px}
+  .pos .n{width:30px;height:30px;font-size:14px}
+  .urg .wl,.wrow .wl{flex-basis:100%}
+  .wrow select.mec{flex:1 1 100%}
+  .est{display:flex;width:100%} .est button{flex:1 1 auto;padding:7px 6px}
+  .est button+button{border-left:1px solid var(--line)}
+  .opts button.lvbtn{padding:0 14px;height:36px}
+  .cncreq button{flex:1 1 auto}
+  .cierre .pie .btn{flex:1 1 100%;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -743,13 +779,29 @@ function tecHtml(){
     if (!by.has(s.mec)) by.set(s.mec, []);
     by.get(s.mec).push(r);
   });
+  /* Quien participó en un relevo también ve el trabajo en su lista (con sus piezas) */
+  const part = new Map();   // técnico → Map(aviso → texto)
+  DATA.forEach(r => {
+    const s = seg(r.a); if (!s.rel || !s.mec) return;
+    if (selResp.size && !selResp.has(key(r.n))) return;
+    if (ui.lab && r.l !== ui.lab) return;
+    const p = piezasDe(s.rel, r.d);
+    Object.entries(p.por).forEach(([corto, pz]) => {
+      const m = MECANICOS.find(x => x.startsWith(corto + " ") || x === corto); if (!m || m === s.mec) return;
+      if (!by.has(m)) by.set(m, []);
+      if (!by.get(m).includes(r)) by.get(m).push(r);
+      if (!part.has(m)) part.set(m, new Map());
+      part.get(m).set(r.a, `Participó: hizo <b>${pz}${p.tot ? " de " + p.tot : ""}</b> pzas · ${s.est === "finalizado" ? "lo finalizó" : "ahora lo tiene"} ${esc(nomCorto(s.mec))}`);
+    });
+  });
   const ordEst = { proceso: 0, pausa: 1, "": 2, pendiente: 3, finalizado: 4 };
   const ordenar = l => l.sort((x, y) => (ordEst[seg(x.a).est || ""] - ordEst[seg(y.a).est || ""]) ||
     ((nivel(x.a) ?? 9) - (nivel(y.a) ?? 9)) || ((props.get(x.a)?.at || 0) - (props.get(y.a)?.at || 0)) || x.c.localeCompare(y.c));
   const bloque = (m, l) => {
     ordenar(l);
     const pos = new Map(); l.forEach((r, i) => pos.set(r.a, i + 1));
-    const c = k => l.filter(r => (seg(r.a).est || "") === k).length;
+    const pm = part.get(m) || new Map();
+    const c = k => l.filter(r => !pm.has(r.a) && (seg(r.a).est || "") === k).length;
     const k = "tec:" + (m || "__sin");
     return `<details class="group" data-k="${esc(k)}"${openSet.has(k) ? " open" : ""}>
       <summary><span class="caret" aria-hidden="true">▶</span>
@@ -760,9 +812,10 @@ function tecHtml(){
           ${c("") ? `<span class="pill cola">${c("")} en cola</span>` : ""}
           ${c("pendiente") ? `<span class="pill pendiente">${c("pendiente")} necesitan material</span>` : ""}
           ${c("finalizado") ? `<span class="pill finalizado">${c("finalizado")} finalizados</span>` : ""}
+          ${pm.size ? `<span class="pill lab">${pm.size} con relevo</span>` : ""}
           <span class="num">${l.length} avisos</span>
         </div></summary>
-      <div class="rows">${l.map(r => rowHtml(r, { pos }, r.n, false)).join("")}</div></details>`;
+      <div class="rows">${l.map(r => rowHtml(r, { pos, part: pm }, r.n, false)).join("")}</div></details>`;
   };
   const con = [...by.entries()].filter(([, l]) => l.length).sort((a, b) => b[1].length - a[1].length);
   const out = con.map(([m, l]) => bloque(m, l));
@@ -963,56 +1016,55 @@ function optsHtml(a, cur, enabled){
 }
 
 function workHtml(r){
-  const s = seg(r.a);
+  const s = seg(r.a), fin = s.est === "finalizado", act = s.est === "proceso" || s.est === "pausa";
+  const quien = (() => { const p = piezasDe(s.rel, r.d); const k = Object.keys(p.por); return k.length > 1 || (k.length === 1 && s.rel) ? `<span class="quien">Participaron: ${k.map(n => `<b>${esc(n)}</b> (${p.por[n]} pzas)`).join(" · ")}</span>` : ""; })();
   if (canAssign){
     return `<div class="work">
-      <span class="wl">Mecánico</span>
-      <select class="mec${s.mec ? "" : " none"}" id="m-${r.a}" data-a="${r.a}" aria-label="Mecánico para aviso ${r.a}">
+      <div class="wrow"><span class="wl">${fin ? "Finalizó" : "Mecánico"}</span>
+      <select class="mec${s.mec ? "" : " none"}" id="m-${r.a}" data-a="${r.a}" aria-label="Mecánico para aviso ${r.a}"${fin ? " disabled" : ""}>
         <option value="">Sin asignar</option>
         ${MECANICOS.map(m => `<option value="${esc(m)}"${m === s.mec ? " selected" : ""}>${esc(m)}</option>`).join("")}
         ${s.mec && !MECANICOS.includes(s.mec) ? `<option value="${esc(s.mec)}" selected>${esc(s.mec)}</option>` : ""}
-      </select>
-      <span class="wl">Estado</span>
+      </select>${quien}</div>
+      <div class="wrow"><span class="wl">Estado</span>
       <div class="est" role="group">${(() => { const no = puedeEstado(r.a, ""); return `<button type="button" data-a="${r.a}" data-v="cola" aria-pressed="${!s.est}"${no ? ` class="lock" title="${no}"` : ""}>En cola</button>`; })()}${Object.keys(EST).map(v => { const no = puedeEstado(r.a, v); return `<button type="button" data-a="${r.a}" data-v="${v}" aria-pressed="${s.est === v}"${no ? ` class="lock" title="${no}"` : ""}>${EST[v]}</button>`; }).join("")}</div>
-      ${s.est === "pendiente" ? `<input class="mot" id="t-${r.a}" data-a="${r.a}" list="motivos" maxlength="160" placeholder="¿Qué material necesita?" value="${esc(s.mot || "")}" aria-label="Motivo pendiente aviso ${r.a}">` : ""}
-      ${s.est === "pausa" ? `<input class="mot" id="t-${r.a}" data-a="${r.a}" list="dlPausa" maxlength="160" placeholder="¿Por qué se detiene? (material, urgencia…)" value="${esc(s.mot || "")}" aria-label="Motivo de pausa aviso ${r.a}">` : ""}
-      ${(s.est === "proceso" || s.est === "pausa") && s.mec ? `<button type="button" class="relbtn" data-relopen="m:${r.a}">⇄ Pasar a otro técnico</button>${relAbierto.has("m:" + r.a) ? relevoHtml("m:" + r.a, s.mec, piezasDe(s.rel, r.d)) : ""}` : ""}
-      ${s.est === "finalizado" ? `<span class="brk"></span><div style="flex-basis:100%">${cierreHtml(r)}</div>` : ""}
-      <span class="brk"></span><div class="frerow"><span class="wl">Lleva trabajo en</span>
+      ${act && s.mec ? `<button type="button" class="relbtn" data-relopen="m:${r.a}">⇄ Pasar a otro técnico</button>` : ""}</div>
+      ${s.est === "pendiente" ? `<div class="wrow"><span class="wl">Material</span><input class="mot" id="t-${r.a}" data-a="${r.a}" list="motivos" maxlength="160" placeholder="¿Qué material necesita?" value="${esc(s.mot || "")}" aria-label="Motivo pendiente aviso ${r.a}"></div>` : ""}
+      ${s.est === "pausa" ? `<div class="wrow"><span class="wl">Motivo</span><input class="mot" id="t-${r.a}" data-a="${r.a}" list="dlPausa" maxlength="160" placeholder="¿Por qué se detiene? (material, urgencia…)" value="${esc(s.mot || "")}" aria-label="Motivo de pausa aviso ${r.a}"></div>` : ""}
+      ${act && s.mec && relAbierto.has("m:" + r.a) ? relevoHtml("m:" + r.a, s.mec, piezasDe(s.rel, r.d)) : ""}
+      ${fin ? cierreHtml(r) : ""}
+      <div class="frerow"><span class="wl">Lleva trabajo en</span>
       <div class="cncreq">${["fre", "tcn"].map(m => `<button type="button" data-qa="${r.a}" data-qm="${m}" aria-pressed="${!!cncDe(s, m).est}">${MAQ[m]}</button>`).join("")}</div>${cncPills(s)}</div>
     </div>`;
   }
   return `<div class="work wread">
-    <span class="wl">Mecánico</span> ${s.mec ? `<b>${esc(s.mec)}</b>` : `<span class="pill sinest">Sin asignar</span>`}
-    ${s.est ? `<span class="pill ${s.est}">${EST[s.est]}</span>` : `<span class="pill cola">En cola</span>`}
-    ${(s.est === "pendiente" || s.est === "pausa") && s.mot ? `<span class="mot-read">${esc(s.mot)}</span>` : ""}
-    ${cncPills(s)}
-    ${s.est === "finalizado" ? `<div style="flex-basis:100%">${cierreHtml(r)}</div>` : ""}
+    <div class="wrow"><span class="wl">${fin ? "Finalizó" : "Mecánico"}</span> ${s.mec ? `<b>${esc(s.mec)}</b>` : `<span class="pill sinest">Sin asignar</span>`}${quien}</div>
+    <div class="wrow"><span class="wl">Estado</span>${s.est ? `<span class="pill ${s.est}">${EST[s.est]}</span>` : `<span class="pill cola">En cola</span>`}
+    ${(s.est === "pendiente" || s.est === "pausa") && s.mot ? `<span class="mot-read">${esc(s.mot)}</span>` : ""}${cncPills(s)}</div>
+    ${fin ? cierreHtml(r) : ""}
   </div>`;
 }
-
 function rowHtml(r, pl, n, sep){
   const l = nivel(r.a), p = props.get(r.a), s = seg(r.a);
-  const d = dias(r.c), pos = pl.pos.get(r.a);
+  const d = dias(r.c), pos = pl.pos.get(r.a), part = pl.part && pl.part.get(r.a);
   return `<div class="row ${l ? "lv" + l : ""}${s.est === "finalizado" ? " fin-row" : ""}${sep ? " sep" : ""}">
     <div class="pos" title="Posición en la cola">${s.est === "finalizado" ? `<span class="n fin">✓</span>` : l ? `<span class="n l${l}">${pos}</span>` : `<span class="n rest">${pos}</span>`}</div>
-    <div class="slot"><small>Urgencia · Responsable</small>${optsHtml(r.a, p ? p.orden : null, canWrite && !!n)}</div>
     <div class="desc">
-      <div class="t">${esc(r.d)}</div>
+      <div class="rhead">
+        <div class="t">${esc(r.d)}</div>
+        <div class="when"><span class="pill lab">${r.l === "CNC" ? "CNC" : "Tornos"}</span><span>Creado <span class="d">${fmtFecha(r.c)}</span></span><span><span class="age${d > 45 ? " old" : ""}">${d}</span> días abierto</span></div>
+      </div>
       <div class="ids">
         <span>Aviso <b class="num">${r.a}</b></span>
         ${r.o ? `<span>Orden <b class="num">${r.o}</b></span>` : `<span>Sin orden SAP</span>`}
         ${r.e ? `<span>Equipo <b class="num">${r.e}</b></span>` : ""}
         ${ui.vista === "tec" ? `<span>Supervisor: <b>${esc(r.n || "—")}</b></span>` : ""}
       </div>
+      ${part ? `<div class="partic">🤝 ${part}</div>` : ""}
+      <div class="urg"><span class="wl">Urgencia</span>${optsHtml(r.a, p ? p.orden : null, canWrite && !!n)}</div>
       ${r.t ? `<div class="circ"><span>Circunst.txt</span>${esc(r.t)}</div>` : ""}
       ${workHtml(r)}
       ${fechasHtml(r)}
-    </div>
-    <div class="when">
-      <span class="pill lab">${r.l === "CNC" ? "CNC" : "Tornos"}</span>
-      <span>Creado <span class="d">${fmtFecha(r.c)}</span></span>
-      <span><span class="age${d > 45 ? " old" : ""}">${d}</span> días abierto</span>
     </div>
   </div>`;
 }
