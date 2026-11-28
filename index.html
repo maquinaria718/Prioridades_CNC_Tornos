@@ -9,6 +9,15 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Trabajos Tornos y Cortadora plasma CNC">
+<meta property="og:description" content="Prioridades por supervisor, mecánico asignado y avance de cada trabajo.">
+<meta property="og:url" content="https://maquinaria718.github.io/Prioridades_CNC_Tornos/">
+<meta property="og:image" content="https://maquinaria718.github.io/Prioridades_CNC_Tornos/portada.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Prioridades por supervisor, mecánico asignado y avance de cada trabajo.">
 <title>Trabajos Tornos y Cortadora plasma CNC</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -159,7 +168,21 @@ details.group[open] .caret{transform:rotate(90deg)}
   .row .slot.fin{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.kpis{grid-template-columns:repeat(7,minmax(0,1fr))}
+.kpis{grid-template-columns:repeat(8,minmax(0,1fr))}
+.kpi.k8{border-top-color:#5b6b7a} .kpi.k8 .v{color:#46546a}
+.pill.pausa{background:#e6e9ee;color:#46546a}
+.est button[aria-pressed="true"][data-v="pausa"],.est button[aria-pressed="true"][data-cv="pausa"]{background:#5b6b7a;color:#fff}
+.matbox.pausa{border-left-color:#5b6b7a;background:#eef1f4;color:#33404f} .matbox.pausa b{color:#46546a} .matbox.pausa .dias{background:#5b6b7a}
+.opts.tenue{opacity:.35;filter:grayscale(.6)}
+.relbtn{font:inherit;font-size:12.5px;font-weight:600;border:1px dashed #5b6b7a;background:transparent;color:#46546a;border-radius:6px;padding:5px 10px;cursor:pointer}
+.relf{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;background:#f3f5f8;border:1px solid #d5dbe3;border-radius:8px;padding:8px 10px}
+.relf label{display:flex;flex-direction:column;gap:3px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.relf input,.relf select{font:inherit;font-size:14px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;max-width:100%}
+.relf input{width:90px}
+.rel{margin-top:6px;font-size:12.5px;color:#46546a;background:#f3f5f8;border-radius:6px;padding:6px 10px;white-space:pre-line}
+.rel b{color:#33404f}
+.cierre .nota{font-size:12px;color:var(--muted)}
+
 .kpi.k6{border-top-color:var(--u2)} .kpi.k6 .v{color:var(--u2)}
 .kpi.k7{border-top-color:#7a4fa0} .kpi.k7 .v{color:#7a4fa0}
 @media (max-width:1100px){ .kpis{grid-template-columns:repeat(4,minmax(0,1fr))} }
@@ -364,6 +387,7 @@ details.group[open] .caret{transform:rotate(90deg)}
     <button class="kpi k6" data-k="sinest" type="button"><span class="v" id="k-cola">0</span><span class="l">En cola</span></button>
     <button class="kpi k7" data-k="pendiente" type="button"><span class="v" id="k-mat">0</span><span class="l">Necesita material</span></button>
     <button class="kpi k3" data-k="proceso" type="button"><span class="v" id="k-proc">0</span><span class="l">En proceso</span></button>
+    <button class="kpi k8" data-k="pausa" type="button"><span class="v" id="k-pau">0</span><span class="l">En pausa</span></button>
     <button class="kpi k5" data-k="finalizado" type="button"><span class="v" id="k-fin">0</span><span class="l">Finalizados</span></button>
   </section>
 
@@ -404,6 +428,7 @@ details.group[open] .caret{transform:rotate(90deg)}
         <option value="sinest">En cola</option>
         <option value="pendiente">Necesita material</option>
         <option value="proceso">En proceso</option>
+        <option value="pausa">En pausa</option>
         <option value="finalizado">Finalizados</option>
         <option value="frep">Fresadora CNC pendiente</option>
         <option value="freh">Fresadora CNC hecho</option>
@@ -509,6 +534,7 @@ details.group[open] .caret{transform:rotate(90deg)}
   <main id="list" aria-live="polite"></main>
 
 </div>
+<datalist id="dlPausa"><option value="Sin material"></option><option value="Atender otra urgencia"></option><option value="Máquina ocupada o con falla"></option><option value="Falta herramienta"></option><option value="Fin de turno"></option></datalist>
 <datalist id="motivos">
   <option value="Falta material"></option>
   <option value="Falta repuesto"></option>
@@ -522,7 +548,7 @@ details.group[open] .caret{transform:rotate(90deg)}
 const PIN_HASH = "12635qw";
 const API_URL = "https://script.google.com/macros/s/AKfycbxhnrhDJhoksQ_QEHE74Q_uAonmLOp1emgYQXjkb0aXXDpp_vN6eN0t4w72pxxSVV7RWQ/exec";   // URL de la aplicación web de Google Apps Script
 let DATA = [];
-const MECANICOS = [
+let MECANICOS = [
   "JEINER OBDULIO CRISOSTOMO ROSALES",
   "ANTONY JOSE MORALES LOPEZ",
   "WILLIAN ENRIQUE MORALES SANCHEZ",
@@ -550,7 +576,25 @@ let FICHA = {}; DATA.forEach(r => { if (r.n && r.f) FICHA[r.n] = r.f; });
 const NONE = "__none";
 const key = n => n || NONE;
 let ALLKEYS = [...NAMES, NONE];
-const EST = { pendiente:"Necesita material", proceso:"En proceso", finalizado:"Finalizado" };
+const EST = { pendiente:"Necesita material", proceso:"En proceso", pausa:"En pausa", finalizado:"Finalizado" };
+let TEL = {};   // teléfonos (hoja Personal): nombre → 502XXXXXXXX
+try { const p = JSON.parse(store.get("prio.personal") || "null"); if (p) { if (Array.isArray(p.tec) && p.tec.length) MECANICOS = p.tec; TEL = p.tel || {}; } } catch(e){}
+function aplicarPersonal(p){ if (!p) return; if (Array.isArray(p.tec) && p.tec.length) MECANICOS = p.tec; TEL = p.tel || {}; store.set("prio.personal", JSON.stringify(p)); }
+const relAbierto = new Set();   // formularios "Pasar a otro técnico" abiertos
+const hoyCorto = () => new Date().toLocaleDateString("es-GT", { day: "2-digit", month: "2-digit" }) + " " + new Date().toLocaleTimeString("es-GT", { hour: "2-digit", minute: "2-digit" });
+const nomCorto = n => String(n || "").split(" ").slice(0, 2).join(" ");
+function relevoHtml(id, actual, extra){
+  return `<div class="relf" data-rf="${id}"><label>Piezas que hizo ${esc(nomCorto(actual) || "")}<input type="number" min="0" step="1" class="rpz" inputmode="numeric"></label>
+    <label>De cuántas en total<input type="number" min="0" step="1" class="rtot" inputmode="numeric" placeholder="opcional"></label>
+    <label>Sigue<select class="rsig"><option value="">Elegir técnico…</option>${MECANICOS.filter(m => m !== actual).map(m => `<option>${esc(m)}</option>`).join("")}</select></label>
+    <button type="button" class="btn ok" data-relok="${id}"${extra || ""}>Pasar trabajo</button><button type="button" class="btn" data-relx="${id}">Cancelar</button></div>`;
+}
+function leerRelevo(id, actual){
+  const box = document.querySelector(`[data-rf="${id}"]`); if (!box) return null;
+  const sig = box.querySelector(".rsig").value, pz = box.querySelector(".rpz").value, tot = box.querySelector(".rtot").value;
+  if (!sig) { toast("Elige quién sigue el trabajo."); return null; }
+  return { sig, linea: `${hoyCorto()} · ${nomCorto(actual)} → ${nomCorto(sig)}${pz ? ` · hizo ${pz}${tot ? " de " + tot : ""} pzas` : ""}` };
+}
 const FRE = { pendiente:"Pendiente", hecho:"Hecho" };
 ui.vista = (location.hash === "#fresadora") ? "fre" : (store.get("prio.vista") || "resp");
 if (ui.vista === "fre") ui.vista = "resp";
@@ -563,33 +607,37 @@ document.getElementById("vResp").addEventListener("click", () => setVista("resp"
 
 /* ---------- Fresadora CNC y Torno CNC (partes del trabajo) ---------- */
 const MAQ = { fre: "Fresadora CNC", tcn: "Torno CNC" };
-const CEST = { cola: "En cola", proceso: "En proceso", finalizado: "Finalizado" };
+const CEST = { cola: "En cola", proceso: "En proceso", pausa: "En pausa", finalizado: "Finalizado" };
 const CNC_OLD = { pendiente: "cola", hecho: "finalizado" };
-const cncDe = (s, m) => m === "fre" ? { est: CNC_OLD[s.fre] || s.fre || "", mec: s.frm || "", fi: s.fri || "", ff: s.frf || "" } : { est: s.tcn || "", mec: s.tcm || "", fi: s.tci || "", ff: s.tcf || "" };
+const cncDe = (s, m) => m === "fre" ? { est: CNC_OLD[s.fre] || s.fre || "", mec: s.frm || "", fi: s.fri || "", ff: s.frf || "", mot: s.frmo || "", rel: s.frr || "" } : { est: s.tcn || "", mec: s.tcm || "", fi: s.tci || "", ff: s.tcf || "", mot: s.tcmo || "", rel: s.tcr || "" };
 function puedeCnc(a, m, v){
   const c = cncDe(seg(a), m);
   if (v === c.est) return "";
   if (c.est === "finalizado") return "Ya está Finalizado: no se puede cambiar.";
-  if (v === "cola" && (c.est === "proceso" || c.fi)) return "Ya empezó: no puede regresar a En cola.";
+  if (v === "cola" && (c.est === "proceso" || c.est === "pausa" || c.fi)) return "Ya empezó: no puede regresar a En cola.";
   if ((v === "proceso" || v === "finalizado") && !c.mec) return "Primero elige quién lo trabaja.";
-  if (v === "finalizado" && c.est !== "proceso") return "Primero márcalo En proceso.";
+  if (v === "pausa" && c.est !== "proceso") return "Solo se pausa un trabajo En proceso.";
+  if (v === "finalizado" && c.est !== "proceso" && c.est !== "pausa") return "Primero márcalo En proceso.";
   return "";
 }
 function setCnc(a, m, patch, msg){
   const s = { ...seg(a) }, ahora = new Date().toISOString();
-  const K = m === "fre" ? { est: "fre", mec: "frm", fi: "fri", ff: "frf" } : { est: "tcn", mec: "tcm", fi: "tci", ff: "tcf" };
-  if ("req" in patch) { if (patch.req) { if (!s[K.est]) s[K.est] = "cola"; } else { s[K.est] = ""; s[K.mec] = ""; s[K.fi] = ""; s[K.ff] = ""; } }
+  const K = m === "fre" ? { est: "fre", mec: "frm", fi: "fri", ff: "frf", mot: "frmo", rel: "frr" } : { est: "tcn", mec: "tcm", fi: "tci", ff: "tcf", mot: "tcmo", rel: "tcr" };
+  if ("req" in patch) { if (patch.req) { if (!s[K.est]) s[K.est] = "cola"; } else { s[K.est] = ""; s[K.mec] = ""; s[K.fi] = ""; s[K.ff] = ""; s[K.mot] = ""; s[K.rel] = ""; } }
   if ("mec" in patch) s[K.mec] = patch.mec;
-  if ("est" in patch) { s[K.est] = patch.est; if (patch.est === "proceso" && !s[K.fi]) s[K.fi] = ahora; if (patch.est === "finalizado") s[K.ff] = ahora; }
+  if ("est" in patch) { if (patch.est !== s[K.est] && !("mot" in patch)) s[K.mot] = ""; s[K.est] = patch.est; if (patch.est === "proceso" && !s[K.fi]) s[K.fi] = ahora; if (patch.est === "finalizado") s[K.ff] = ahora; }
+  if ("mot" in patch) s[K.mot] = patch.mot;
+  if (s[K.est] !== "pausa") s[K.mot] = "";
+  if (patch.relLine) s[K.rel] = (s[K.rel] ? s[K.rel] + "\n" : "") + patch.relLine;
   const m2 = new Map(segs); m2.set(a, s); segs = m2;
-  commit("cnc/" + a, { maquina: m, requiere: !!s[K.est], mec: s[K.mec] || "", est: s[K.est] || "" }, msg);
+  commit("cnc/" + a, { maquina: m, requiere: !!s[K.est], mec: s[K.mec] || "", est: s[K.est] || "", mot: s[K.mot] || "", relLine: patch.relLine || "" }, msg);
   render();
 }
 function cncPills(s){
-  return ["fre", "tcn"].map(m => { const c = cncDe(s, m); return c.est ? `<span class="pill cnc-${c.est}">${MAQ[m]}: ${CEST[c.est]}${c.mec ? " · " + esc(c.mec.split(" ")[0]) : ""}</span>` : ""; }).join("");
+  return ["fre", "tcn"].map(m => { const c = cncDe(s, m); return c.est ? `<span class="pill cnc-${c.est}${c.est === "pausa" ? " pausa" : ""}">${MAQ[m]}: ${CEST[c.est]}${c.mec ? " · " + esc(c.mec.split(" ")[0]) : ""}</span>` : ""; }).join("");
 }
 function cncHtml(){
-  const ord = { proceso: 0, cola: 1, finalizado: 2 };
+  const ord = { proceso: 0, pausa: 1, cola: 2, finalizado: 3 };
   const sec = m => {
     const l = DATA.filter(r => cncDe(seg(r.a), m).est && (!ui.lab || r.l === ui.lab) &&
         (!ui.q || (r.a + " " + r.o + " " + r.e + " " + r.d + " " + r.n).toLowerCase().includes(ui.q)))
@@ -606,10 +654,13 @@ function cncHtml(){
         <div class="ctl">
           <select data-csel="${r.a}" data-cm="${m}"${c.est === "finalizado" ? " disabled" : ""} aria-label="Quién lo trabaja en ${MAQ[m]}">
             <option value="">¿Quién lo trabaja?</option>${MECANICOS.map(x => `<option${x === c.mec ? " selected" : ""}>${esc(x)}</option>`).join("")}</select>
-          <div class="est" role="group">${bt("cola")}${bt("proceso")}${bt("finalizado")}</div>
+          <div class="est" role="group">${bt("cola")}${bt("proceso")}${bt("pausa")}${bt("finalizado")}</div>
+          ${c.est === "pausa" ? `<input class="mot" list="dlPausa" maxlength="160" data-cmo="${r.a}" data-cm="${m}" placeholder="¿Por qué se detiene? (material, urgencia…)" value="${esc(c.mot)}">` : ""}
+          ${(c.est === "proceso" || c.est === "pausa") && c.mec ? `<div><button type="button" class="relbtn" data-relopen="c:${r.a}:${m}">⇄ Pasar a otro técnico</button></div>${relAbierto.has("c:" + r.a + ":" + m) ? relevoHtml("c:" + r.a + ":" + m, c.mec) : ""}` : ""}
           ${c.fi ? `<div class="fechas"><span>Inicio: <b>${fmtDT(c.fi)}</b></span>${c.ff ? `<span>→ Fin: <b>${fmtDT(c.ff)}</b></span>` : ""}<span class="dur${c.ff ? "" : " run"}">${durTxt(c.fi, c.ff)}</span></div>` : ""}
+          ${c.rel ? `<div class="rel"><b>Relevos:</b>\n${esc(c.rel)}</div>` : ""}
         </div></div>`; };
-    return `<section class="fq cncsec"><div class="fqh"><h2>${MAQ[m]}</h2><span class="meta">${n("proceso")} en proceso · ${n("cola")} en cola · ${n("finalizado")} finalizados</span></div>
+    return `<section class="fq cncsec"><div class="fqh"><h2>${MAQ[m]}</h2><span class="meta">${n("proceso")} en proceso · ${n("pausa")} en pausa · ${n("cola")} en cola · ${n("finalizado")} finalizados</span></div>
       ${l.length ? l.map(card).join("") : `<div class="empty">No hay trabajos marcados para ${MAQ[m]}.</div>`}</section>`;
   };
   return sec("fre") + sec("tcn");
@@ -621,7 +672,7 @@ document.getElementById("list").addEventListener("click", e => {
     const no = puedeCnc(a, m, v); if (no) { toast(no); return; } setCnc(a, m, { est: v }, `${MAQ[m]}: ${CEST[v]}`); return; }
   const q = e.target.closest("button[data-qa]");
   if (q) { const a = q.dataset.qa, m = q.dataset.qm, c = cncDe(seg(a), m);
-    if (c.est && c.est !== "cola") { toast(`${MAQ[m]} ya empezó: no se puede quitar.`); return; }
+    if (c.est && c.est !== "cola" && !confirm(`${MAQ[m]} ya tiene avance (${CEST[c.est]}). ¿Quitarla de este aviso de todos modos?`)) return;
     setCnc(a, m, { req: !c.est }, c.est ? `Quitado: ${MAQ[m]}` : `Lleva ${MAQ[m]}: queda En cola`); }
 });
 document.getElementById("list").addEventListener("change", e => {
@@ -629,6 +680,11 @@ document.getElementById("list").addEventListener("change", e => {
   const a = s.dataset.csel, m = s.dataset.cm, c = cncDe(seg(a), m);
   if (!s.value && c.est === "proceso") { toast("Está En proceso: puedes cambiar quién lo trabaja, pero no dejarlo vacío."); render(); return; }
   setCnc(a, m, { mec: s.value }, s.value ? "Asignado en " + MAQ[m] : "Quitado de " + MAQ[m]);
+});
+document.getElementById("list").addEventListener("change", e => {
+  const i = e.target.closest("input[data-cmo]"); if (!i) return;
+  const a = i.dataset.cmo, m = i.dataset.cm, v = i.value.trim().slice(0, 160);
+  if (v !== cncDe(seg(a), m).mot) setCnc(a, m, { est: "pausa", mot: v }, "Motivo guardado");
 });
 
 function tecHtml(){
@@ -642,7 +698,7 @@ function tecHtml(){
     if (!by.has(s.mec)) by.set(s.mec, []);
     by.get(s.mec).push(r);
   });
-  const ordEst = { proceso: 0, "": 1, pendiente: 2, finalizado: 3 };
+  const ordEst = { proceso: 0, pausa: 1, "": 2, pendiente: 3, finalizado: 4 };
   const ordenar = l => l.sort((x, y) => (ordEst[seg(x.a).est || ""] - ordEst[seg(y.a).est || ""]) ||
     ((nivel(x.a) ?? 9) - (nivel(y.a) ?? 9)) || ((props.get(x.a)?.at || 0) - (props.get(y.a)?.at || 0)) || x.c.localeCompare(y.c));
   const bloque = (m, l) => {
@@ -655,6 +711,7 @@ function tecHtml(){
         <div class="gname"><h2>${m ? esc(m) : "Sin técnico asignado"}</h2></div>
         <div class="meta">
           ${c("proceso") ? `<span class="pill proceso">${c("proceso")} en proceso</span>` : ""}
+          ${c("pausa") ? `<span class="pill pausa">${c("pausa")} en pausa</span>` : ""}
           ${c("") ? `<span class="pill cola">${c("")} en cola</span>` : ""}
           ${c("pendiente") ? `<span class="pill pendiente">${c("pendiente")} necesitan material</span>` : ""}
           ${c("finalizado") ? `<span class="pill finalizado">${c("finalizado")} finalizados</span>` : ""}
@@ -778,13 +835,13 @@ function rowVisible(r){
     case "sinest": return !s.est;
     case "frep": return s.fre === "pendiente";
     case "freh": return s.fre === "hecho";
-    case "pendiente": case "proceso": case "finalizado": return s.est === ui.estado;
+    case "pendiente": case "proceso": case "pausa": case "finalizado": return s.est === ui.estado;
   }
   return true;
 }
 
 function render(){
-  let kAll = 0, kUrg = 0, kSinMec = 0, kProc = 0, kFin = 0, kCola = 0, kMat = 0;
+  let kAll = 0, kUrg = 0, kSinMec = 0, kProc = 0, kFin = 0, kCola = 0, kMat = 0, kPau = 0;
   const blocks = [];
   [...NAMES, ""].forEach(n => {
     if (!GROUPS.has(n)) return;
@@ -793,19 +850,19 @@ function render(){
     const hasUrg = pl.all.some(r => nivel(r.a) != null);
     pl.all.forEach(r => { if (ui.lab && r.l !== ui.lab) return; const s = seg(r.a);
       if (s.est === "finalizado") { kFin++; return; }
-      kAll++; if (nivel(r.a) != null) kUrg++; if (!s.mec) kSinMec++; if (s.est === "proceso") kProc++; if (!s.est) kCola++; if (s.est === "pendiente") kMat++; });
+      kAll++; if (nivel(r.a) != null) kUrg++; if (!s.mec) kSinMec++; if (s.est === "proceso") kProc++; if (!s.est) kCola++; if (s.est === "pendiente") kMat++; if (s.est === "pausa") kPau++; });
     if (ui.estado === "sinurg" && (hasUrg || !n)) return;
     const visible = pl.ordered.filter(rowVisible);
     if (!visible.length) return;
     blocks.push(groupHtml(n, pl, visible));
   });
-  $("#k-all").textContent = kAll; $("#k-urg").textContent = kUrg; $("#k-sinmec").textContent = kSinMec; $("#k-proc").textContent = kProc; $("#k-fin").textContent = kFin; $("#k-cola").textContent = kCola; $("#k-mat").textContent = kMat;
+  $("#k-all").textContent = kAll; $("#k-urg").textContent = kUrg; $("#k-sinmec").textContent = kSinMec; $("#k-proc").textContent = kProc; $("#k-fin").textContent = kFin; $("#k-cola").textContent = kCola; $("#k-mat").textContent = kMat; $("#k-pau").textContent = kPau;
   document.querySelectorAll(".kpi").forEach(k => k.setAttribute("aria-pressed", String(k.dataset.k === ui.estado)));
   document.getElementById("freCnt").textContent = DATA.filter(r => seg(r.a).fre === "pendiente").length;
   document.getElementById("vResp").setAttribute("aria-pressed", String(ui.vista === "resp"));
   document.getElementById("vTec").setAttribute("aria-pressed", String(ui.vista === "tec"));
   document.getElementById("vCnc").setAttribute("aria-pressed", String(ui.vista === "cnc"));
-  document.getElementById("cncCnt").textContent = DATA.filter(r => { const s = seg(r.a); return ["cola", "proceso"].includes(s.fre) || ["cola", "proceso"].includes(s.tcn); }).length;
+  document.getElementById("cncCnt").textContent = DATA.filter(r => { const s = seg(r.a); return ["cola", "proceso", "pausa"].includes(s.fre) || ["cola", "proceso", "pausa"].includes(s.tcn); }).length;
   document.getElementById("vFre").setAttribute("aria-pressed", String(ui.vista === "fre"));
   document.getElementById("mecsBody").innerHTML = mecsHtml();
   document.getElementById("vSol").setAttribute("aria-pressed", String(ui.vista === "sol"));
@@ -826,7 +883,7 @@ function groupHtml(n, pl, visible){
   const k = key(n);
   const labs = { CNC:0, TORNOS:0 }; pl.all.forEach(r => labs[r.l]++);
   const lv = {1:0,2:0,3:0}; pl.all.forEach(r => { const l = nivel(r.a); if (l && seg(r.a).est !== "finalizado") lv[l]++; });
-  const es = { pendiente:0, proceso:0, finalizado:0 }; let sinMec = 0;
+  const es = { pendiente:0, proceso:0, pausa:0, finalizado:0 }; let sinMec = 0;
   pl.all.forEach(r => { const s = seg(r.a); if (es[s.est] != null) es[s.est]++; if (!s.mec && s.est !== "finalizado") sinMec++; });
   const levels = (lv[1]||lv[2]||lv[3])
     ? [1,2,3].filter(l => lv[l]).map(l => `<span class="pill lv"><span class="u u${l}">${NIV[l][0]}</span>${lv[l]} ${NIV[l].toLowerCase()}</span>`).join("")
@@ -841,6 +898,7 @@ function groupHtml(n, pl, visible){
         ${levels}
         ${es.finalizado ? `<span class="pill finalizado">${es.finalizado} finalizados</span>` : ""}
         ${es.proceso ? `<span class="pill proceso">${es.proceso} en proceso</span>` : ""}
+        ${es.pausa ? `<span class="pill pausa">${es.pausa} en pausa</span>` : ""}
         ${es.pendiente ? `<span class="pill pendiente">${es.pendiente} necesitan material</span>` : ""}
         ${sinMec ? `<span class="pill sinest">${sinMec} sin mecánico</span>` : ""}
         ${n && FICHA[n] ? `<span>Ficha <span class="num">${esc(FICHA[n])}</span></span>` : ""}
@@ -853,8 +911,9 @@ function groupHtml(n, pl, visible){
 }
 
 function optsHtml(a, cur, enabled){
+  const fin = seg(a).est === "finalizado"; if (fin) enabled = false;
   const lk = enabled && bloqueoUrg(a);
-  return `<div class="opts${lk ? " lk" : ""}" role="group"${lk ? ` title="La marcó otra persona: solo ella o el Líder pueden cambiarla"` : ""}>${[1,2,3].map(v =>
+  return `<div class="opts${lk ? " lk" : ""}${fin ? " tenue" : ""}" role="group"${fin ? ` title="Trabajo finalizado: esta urgencia ya no cuenta"` : ""}${lk ? ` title="La marcó otra persona: solo ella o el Líder pueden cambiarla"` : ""}>${[1,2,3].map(v =>
     `<button type="button" class="prop lvbtn" data-a="${a}" data-v="${v}" aria-pressed="${cur === v}" ${enabled ? "" : "disabled"} aria-label="Urgencia ${NIV[v]} para aviso ${a}">${NIV[v]}</button>`).join("")}</div>`;
 }
 
@@ -871,6 +930,8 @@ function workHtml(r){
       <span class="wl">Estado</span>
       <div class="est" role="group">${(() => { const no = puedeEstado(r.a, ""); return `<button type="button" data-a="${r.a}" data-v="cola" aria-pressed="${!s.est}"${no ? ` class="lock" title="${no}"` : ""}>En cola</button>`; })()}${Object.keys(EST).map(v => { const no = puedeEstado(r.a, v); return `<button type="button" data-a="${r.a}" data-v="${v}" aria-pressed="${s.est === v}"${no ? ` class="lock" title="${no}"` : ""}>${EST[v]}</button>`; }).join("")}</div>
       ${s.est === "pendiente" ? `<input class="mot" id="t-${r.a}" data-a="${r.a}" list="motivos" maxlength="160" placeholder="¿Qué material necesita?" value="${esc(s.mot || "")}" aria-label="Motivo pendiente aviso ${r.a}">` : ""}
+      ${s.est === "pausa" ? `<input class="mot" id="t-${r.a}" data-a="${r.a}" list="dlPausa" maxlength="160" placeholder="¿Por qué se detiene? (material, urgencia…)" value="${esc(s.mot || "")}" aria-label="Motivo de pausa aviso ${r.a}">` : ""}
+      ${(s.est === "proceso" || s.est === "pausa") && s.mec ? `<button type="button" class="relbtn" data-relopen="m:${r.a}">⇄ Pasar a otro técnico</button>${relAbierto.has("m:" + r.a) ? relevoHtml("m:" + r.a, s.mec) : ""}` : ""}
       ${s.est === "finalizado" ? `<span class="brk"></span><div style="flex-basis:100%">${cierreHtml(r)}</div>` : ""}
       <span class="brk"></span><div class="frerow"><span class="wl">Lleva trabajo en</span>
       <div class="cncreq">${["fre", "tcn"].map(m => `<button type="button" data-qa="${r.a}" data-qm="${m}" aria-pressed="${!!cncDe(s, m).est}">${MAQ[m]}</button>`).join("")}</div>${cncPills(s)}</div>
@@ -879,7 +940,7 @@ function workHtml(r){
   return `<div class="work wread">
     <span class="wl">Mecánico</span> ${s.mec ? `<b>${esc(s.mec)}</b>` : `<span class="pill sinest">Sin asignar</span>`}
     ${s.est ? `<span class="pill ${s.est}">${EST[s.est]}</span>` : `<span class="pill cola">En cola</span>`}
-    ${s.est === "pendiente" && s.mot ? `<span class="mot-read">${esc(s.mot)}</span>` : ""}
+    ${(s.est === "pendiente" || s.est === "pausa") && s.mot ? `<span class="mot-read">${esc(s.mot)}</span>` : ""}
     ${cncPills(s)}
     ${s.est === "finalizado" ? `<div style="flex-basis:100%">${cierreHtml(r)}</div>` : ""}
   </div>`;
@@ -897,6 +958,7 @@ function rowHtml(r, pl, n, sep){
         <span>Aviso <b class="num">${r.a}</b></span>
         ${r.o ? `<span>Orden <b class="num">${r.o}</b></span>` : `<span>Sin orden SAP</span>`}
         ${r.e ? `<span>Equipo <b class="num">${r.e}</b></span>` : ""}
+        ${ui.vista === "tec" ? `<span>Supervisor: <b>${esc(r.n || "—")}</b></span>` : ""}
       </div>
       ${r.t ? `<div class="circ"><span>Circunst.txt</span>${esc(r.t)}</div>` : ""}
       ${workHtml(r)}
@@ -911,7 +973,7 @@ function rowHtml(r, pl, n, sep){
 }
 
 /* ---------- escritura ---------- */
-let tt; function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); }
+let tt; function toast(m, ms){ const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), ms || 1800); }
 function fail(e){
   if (e && e.code === "invalid_argument") toast("No tienes permiso para guardar este cambio.");
   else if (e && e.code === "quota_exceeded") toast("El registro está lleno. Avisa al Supervisor.");
@@ -938,7 +1000,8 @@ function setProp(a, v){
   const nv = props.get(a)?.orden === v ? null : v;
   if (nv === 1) {
     const r = DATA.find(x => x.a === a), otra = r && altaActiva(r.n, a);
-    if (otra) { toast(`Este supervisor ya tiene una urgencia Alta (aviso ${otra.a}). Finalízala o cámbiala primero.`); return; }
+    if (otra && !canAssign) { toast(`Este supervisor ya tiene una urgencia Alta (aviso ${otra.a}). Finalízala o pide al Líder que la cambie.`); return; }
+    if (otra) escribirUrg(otra.a, 2, props.get(otra.a)?.dev, `Aviso ${otra.a} pasa a Media`);
   }
   escribirUrg(a, nv, null, nv == null ? "Urgencia quitada" : `Urgencia ${NIV[nv]} marcada`); render();
 }
@@ -957,11 +1020,17 @@ function setSeg(a, patch, msg){
   if (cur.est === "proceso" && !cur.fi) cur.fi = ahora;
   if (cur.est === "finalizado" && prev.est !== "finalizado") cur.ff = ahora;
   if (cur.est === "pendiente" && prev.est !== "pendiente") cur.fm = ahora;
-  if (cur.est !== "pendiente") delete cur.mot;
+  const det = x => x.est === "pausa" || (x.est === "pendiente" && !!x.fi);
+  if (det(cur) && !det(prev)) cur.fp = ahora;
+  if (!det(cur) && det(prev)) { if (prev.fp) cur.tp = (+prev.tp || 0) + (Date.now() - new Date(prev.fp)); delete cur.fp; }
+  if ("est" in patch && patch.est !== prev.est && !("mot" in patch)) delete cur.mot;
+  if (cur.est !== "pendiente" && cur.est !== "pausa") delete cur.mot;
+  const relLine = cur.relLine; delete cur.relLine;
+  if (relLine) cur.rel = (prev.rel ? prev.rel + "\n" : "") + relLine;
   Object.keys(cur).forEach(k => { if (cur[k] === "" || cur[k] == null) delete cur[k]; });
   const empty = !cur.mec && !cur.est && !cur.fre && !cur.tcn;
   const m = new Map(segs); empty ? m.delete(a) : m.set(a, cur); segs = m;
-  return Promise.resolve(commit("seguimiento/" + a, empty ? null : cur, msg));
+  return Promise.resolve(commit("seguimiento/" + a, empty ? null : { ...cur, relLine }, msg));
 }
 $("#list").addEventListener("click", e => {
   const b = e.target.closest("button[data-a]"); if (!b) return; const a = b.dataset.a;
@@ -970,11 +1039,23 @@ $("#list").addEventListener("click", e => {
   if (b.closest(".est")) { const v = b.dataset.v === "cola" ? "" : b.dataset.v; if (v === (seg(a).est || "")) return; const nv = v;
     const no = puedeEstado(a, nv); if (no) { toast(no); return; }
     const antes = seg(a).est;
-    const guardado = setSeg(a, { est: nv }, nv ? `Marcado: ${EST[nv]}` : "Marcado: En cola");
+    const patch = { est: nv };
+    if (nv === "finalizado" && seg(a).rel) patch.relLine = `${hoyCorto()} · ${nomCorto(seg(a).mec)} finalizó el resto`;
+    const guardado = setSeg(a, patch, nv ? `Marcado: ${EST[nv]}` : "Marcado: En cola");
     if (nv === "finalizado") guardado.then(() => promover(a));
     if (antes === "finalizado" && nv !== "finalizado" && nivel(a) === 1) { const r = DATA.find(x => x.a === a); if (r && altaActiva(r.n, a)) escribirUrg(a, 2, props.get(a)?.dev, "Ya hay otra Alta: este aviso queda en Media"); }
     render();
-    if (nv === "pendiente") setTimeout(() => { const i = document.getElementById("t-" + a); if (i) i.focus(); }, 0); }
+    if (nv === "pendiente" || nv === "pausa") setTimeout(() => { const i = document.getElementById("t-" + a); if (i) i.focus(); }, 0); }
+});
+$("#list").addEventListener("click", e => {
+  const o = e.target.closest("[data-relopen]"), ok = e.target.closest("[data-relok]"), x = e.target.closest("[data-relx]");
+  if (o) { relAbierto.has(o.dataset.relopen) ? relAbierto.delete(o.dataset.relopen) : relAbierto.add(o.dataset.relopen); render(); return; }
+  if (x) { relAbierto.delete(x.dataset.relx); render(); return; }
+  if (ok) { const id = ok.dataset.relok; const [tipo, a, m] = id.split(":");
+    if (tipo === "m") { const s = seg(a), r = leerRelevo(id, s.mec); if (!r) return;
+      relAbierto.delete(id); setSeg(a, { mec: r.sig, est: "proceso", relLine: r.linea }, "Trabajo pasado a " + nomCorto(r.sig)); render(); }
+    else { const c = cncDe(seg(a), m), r = leerRelevo(id, c.mec); if (!r) return;
+      relAbierto.delete(id); setCnc(a, m, { mec: r.sig, est: "proceso", relLine: r.linea }, `${MAQ[m]}: sigue ${nomCorto(r.sig)}`); } }
 });
 $("#list").addEventListener("change", e => {
   const t = e.target, a = t.dataset.a; if (!a) return;
@@ -1183,12 +1264,16 @@ let guardarNuevoRemoto = null;
 
 function fmtDT(v){ if (!v) return ""; const d = new Date(v); if (isNaN(d)) return ""; return d.toLocaleDateString("es-GT", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("es-GT", { hour: "2-digit", minute: "2-digit" }); }
 function durTxt(a, b){ const ms = (b ? new Date(b) : new Date()) - new Date(a); if (!(ms >= 0)) return ""; const h = ms / 3600000; return h < 1 ? Math.max(1, Math.round(h * 60)) + " min" : h < 24 ? (Math.round(h * 10) / 10) + " h" : (Math.round(h / 24 * 10) / 10) + " días"; }
+function trabajoMs(s){ if (!s.fi) return 0; let ms = (s.ff ? new Date(s.ff) : new Date()) - new Date(s.fi) - (+s.tp || 0); if (s.fp && !s.ff) ms -= Date.now() - new Date(s.fp); return Math.max(0, ms); }
+function msTxt(ms){ const h = ms / 3600000; return h < 1 ? Math.max(1, Math.round(h * 60)) + " min" : h < 24 ? (Math.round(h * 10) / 10) + " h" : (Math.round(h / 24 * 10) / 10) + " días"; }
 function fechasHtml(r){
   const s = seg(r.a); let h = "";
+  if (s.est === "pausa") h += `<div class="matbox pausa"><b>⏸ En pausa</b><span class="que">${esc(s.mot || "Falta indicar por qué se detuvo")}</span>${s.fp ? `<span>desde ${fmtDT(s.fp)}</span><span class="dias">${durTxt(s.fp)}</span>` : ""}</div>`;
   if (s.est === "pendiente") h += `<div class="matbox"><b>⚠ Detenido · necesita material</b><span class="que">${esc(s.mot || "Falta indicar qué material")}</span>${s.fm ? `<span>desde ${fmtDT(s.fm)}</span><span class="dias">${durTxt(s.fm)}</span>` : ""}</div>`;
   if (s.fa || s.fi) h += `<div class="fechas">${s.fa ? `<span>Asignado: <b>${fmtDT(s.fa)}</b></span><span>·</span>` : ""}${s.fi
-      ? `<span>Inicio (en proceso): <b>${fmtDT(s.fi)}</b></span><span>→</span><span>${s.ff ? `Fin (finalizado): <b>${fmtDT(s.ff)}</b>` : "Fin: <b>sin finalizar</b>"}</span><span class="dur${s.ff ? "" : " run"}">${durTxt(s.fi, s.ff)}${s.ff ? " de trabajo" : " trabajando"}</span>`
+      ? `<span>Inicio (en proceso): <b>${fmtDT(s.fi)}</b></span><span>→</span><span>${s.ff ? `Fin (finalizado): <b>${fmtDT(s.ff)}</b>` : "Fin: <b>sin finalizar</b>"}</span><span class="dur${s.ff || s.est === "pausa" ? "" : " run"}">${msTxt(trabajoMs(s))}${s.ff ? " de trabajo" : s.est === "pausa" || s.est === "pendiente" ? " trabajados (detenido)" : " trabajando"}</span>${(+s.tp || s.fp) ? `<span>· ${msTxt((+s.tp || 0) + (s.fp && !s.ff ? Date.now() - new Date(s.fp) : 0))} detenido</span>` : ""}`
       : `<span>Inicio: <b>aún no empieza</b></span>`}</div>`;
+  if (s.rel) h += `<div class="rel"><b>Relevos:</b>\n${esc(s.rel)}</div>`;
   return h;
 }
 
@@ -1199,15 +1284,16 @@ function puedeEstado(a, v){
   const s = seg(a), e = s.est || "";
   if (v === e) return "";
   if (e === "finalizado") return "Ya está Finalizado: no se puede cambiar.";
-  if (v === "" && (e === "proceso" || s.fi)) return "Ya empezó el trabajo: no puede regresar a En cola.";
+  if (v === "" && (e === "proceso" || e === "pausa" || s.fi)) return "Ya empezó el trabajo: no puede regresar a En cola.";
   if ((v === "proceso" || v === "finalizado") && !s.mec) return "Primero asigna un mecánico.";
-  if (v === "finalizado" && e !== "proceso" && e !== "pendiente") return "Primero márcalo En proceso.";
+  if (v === "pausa" && e !== "proceso") return "Solo se pausa un trabajo que está En proceso.";
+  if (v === "finalizado" && !["proceso", "pendiente", "pausa"].includes(e)) return "Primero márcalo En proceso.";
   return "";
 }
 function mecsHtml(){
   const by = new Map(); MECANICOS.forEach(m => by.set(m, []));
   DATA.forEach(r => { const s = seg(r.a); if (!s.mec || s.est === "finalizado") return; if (ui.lab && r.l !== ui.lab) return; if (!by.has(s.mec)) by.set(s.mec, []); by.get(s.mec).push(r); });
-  const ord = { proceso: 0, "": 1, pendiente: 2 };
+  const ord = { proceso: 0, pausa: 1, "": 2, pendiente: 3 };
   const con = [...by.entries()].filter(([, l]) => l.length).sort((a, b) => b[1].length - a[1].length);
   const sin = [...by.entries()].filter(([, l]) => !l.length).map(([m]) => m);
   document.getElementById("mecsN").textContent = con.length + " con trabajo";
@@ -1226,18 +1312,40 @@ function cierreHtml(r){
   return `<div class="cierre"><div class="ct">✓ Trabajo finalizado</div>
     <div class="fila"><label class="btn"><input type="file" accept="image/*" capture="environment" class="foto" data-fa2="${r.a}">📷 ${f ? "Cambiar foto" : "Tomar foto"}</label>
     ${f ? `<img src="${f.url}" alt="Foto del trabajo terminado">` : `<small>Foto del trabajo terminado (opcional, no se guarda)</small>`}</div>
-    <div class="pie"><small>Pedir el cierre del aviso en SAP</small><button type="button" class="btn wa" data-wa="${r.a}">Mandar a cerrar aviso por WhatsApp</button></div></div>`;
+    <div class="pie"><small>Pedir el cierre del aviso en SAP</small>${telDe(r.n)
+      ? `<button type="button" class="btn wa" data-wa="${r.a}" data-sup="1">Mandar a ${esc(nomCorto(r.n))} por WhatsApp</button><button type="button" class="btn" data-wa="${r.a}">Elegir otro chat</button>`
+      : `<button type="button" class="btn wa" data-wa="${r.a}">Mandar a cerrar aviso por WhatsApp</button><span class="nota">Para mandarlo directo al supervisor, agrega su teléfono en la hoja Personal.</span>`}</div></div>`;
 }
-async function mandarCierre(a){
+const esMovil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+const telDe = n => { const t = String(TEL[n] || "").replace(/\D/g, ""); return t ? (t.length === 8 ? "502" + t : t) : ""; };
+/* En teléfono abre la app; en computadora abre WhatsApp Web (no necesita la app instalada) */
+function abrirWA(tel, texto){
+  const u = esMovil ? `https://wa.me/${tel}?text=${encodeURIComponent(texto)}`
+                    : `https://web.whatsapp.com/send?${tel ? "phone=" + tel + "&" : ""}text=${encodeURIComponent(texto)}`;
+  if (!window.open(u, "_blank")) location.href = u;
+}
+function fotoPng(file){
+  if (file.type === "image/png") return Promise.resolve(file);
+  return createImageBitmap(file).then(bm => new Promise(ok => { const c = document.createElement("canvas"); const k = Math.min(1, 1600 / Math.max(bm.width, bm.height));
+    c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height); c.toBlob(b => ok(b), "image/png"); }));
+}
+function bajarFoto(a, f){ const l = document.createElement("a"); l.href = f.url; l.download = "aviso-" + a + "." + ((f.file.type.split("/")[1] || "jpg").replace("jpeg", "jpg")); document.body.appendChild(l); l.click(); l.remove(); }
+async function mandarCierre(a, alSup){
   const r = DATA.find(x => x.a === a), s = seg(a), f = fotos.get(a);
-  const texto = `Favor cerrar aviso *${a}*\n${r ? r.d : ""}${r && r.e ? `\nEquipo: ${r.e}` : ""}${r && r.o ? `\nOrden: ${r.o}` : ""}\nMecánico: ${s.mec || "-"}\nFinalizado: ${s.ff ? fmtDT(s.ff) : fmtDT(new Date())}\nYa se trabajó.`;
-  if (f) {
+  const tel = alSup && r ? telDe(r.n) : "";
+  const texto = `${r && r.n ? `Supervisor: *${r.n}*\n` : ""}Favor cerrar aviso *${a}*\n${r ? r.d : ""}${r && r.e ? `\nEquipo: ${r.e}` : ""}${r && r.o ? `\nOrden: ${r.o}` : ""}\nMecánico: ${s.mec || "-"}\nFinalizado: ${s.ff ? fmtDT(s.ff) : fmtDT(new Date())}${s.rel ? `\nRelevos:\n${s.rel}` : ""}\nYa se trabajó.`;
+  if (f && esMovil) {
     try { if (navigator.canShare && navigator.canShare({ files: [f.file] })) { await navigator.share({ files: [f.file], text: texto }); return; } }
     catch (e) { if (e && e.name === "AbortError") return; }
-    toast("Este teléfono no permite adjuntar la foto desde aquí; se manda solo el texto.");
+    toast("Este teléfono no permite adjuntar la foto desde aquí; se manda solo el texto.", 4000);
+  } else if (f) {
+    /* Computadora: la foto se copia y en WhatsApp Web se pega con Ctrl+V */
+    let copiado = false;
+    try { if (navigator.clipboard && window.ClipboardItem) { navigator.clipboard.write([new ClipboardItem({ "image/png": fotoPng(f.file) })])
+            .then(() => toast("📋 Foto copiada: en WhatsApp Web presiona Ctrl+V para pegarla y luego Enviar.", 9000), () => { bajarFoto(a, f); toast("Se descargó la foto: adjúntala con el clip 📎 en WhatsApp Web.", 9000); }); copiado = true; } } catch (e) {}
+    if (!copiado) { bajarFoto(a, f); toast("Se descargó la foto: adjúntala con el clip 📎 en WhatsApp Web.", 9000); }
   }
-  const u = "https://wa.me/?text=" + encodeURIComponent(texto);
-  if (!window.open(u, "_blank")) location.href = u;
+  abrirWA(tel, texto);
 }
 document.getElementById("list").addEventListener("change", e => {
   const t = e.target; if (!t.classList.contains("foto")) return;
@@ -1245,7 +1353,7 @@ document.getElementById("list").addEventListener("change", e => {
   const prev = fotos.get(a); if (prev) URL.revokeObjectURL(prev.url);
   fotos.set(a, { file, url: URL.createObjectURL(file) }); t.value = ""; render();
 });
-document.getElementById("list").addEventListener("click", e => { const w = e.target.closest("button[data-wa]"); if (w) mandarCierre(w.dataset.wa); });
+document.getElementById("list").addEventListener("click", e => { const w = e.target.closest("button[data-wa]"); if (w) mandarCierre(w.dataset.wa, w.dataset.sup === "1"); });
 
 
 /* ---------- Solicitud de trabajo ---------- */
@@ -1323,7 +1431,7 @@ let guardarSolicitudRemoto = null;
     q("solForm").hidden = true; q("sOk").hidden = false; msg("");
     q("sol").scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  q("sWa").addEventListener("click", () => { const u = "https://wa.me/?text=" + encodeURIComponent(ultimo); if (!window.open(u, "_blank")) location.href = u; });
+  q("sWa").addEventListener("click", () => abrirWA("", ultimo));
   q("sCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(ultimo); toast("Mensaje copiado"); } catch (e) { toast("No se pudo copiar"); } });
   const limpiar = () => { q("solForm").reset(); q("sItems").innerHTML = ""; addItem(); info("Escribe el aviso y se llenan solos el equipo, la descripción y el solicitante."); q("solForm").hidden = false; q("sOk").hidden = true; };
   q("sNew").addEventListener("click", limpiar);
@@ -1394,7 +1502,7 @@ render();
   if (!db && (API_URL || store.get("prio.api"))){
     /* Modo compartido: Google Sheets */
     const URL_API = API_URL || store.get("prio.api");
-    const EST_KEY = { "Necesita material":"pendiente", "Pendiente":"pendiente", "En proceso":"proceso", "Finalizado":"finalizado" };
+    const EST_KEY = { "Necesita material":"pendiente", "Pendiente":"pendiente", "En proceso":"proceso", "En pausa":"pausa", "Finalizado":"finalizado" };
     const pending = new Map();           // aviso -> escrituras en curso
     let firma = "";
     const hashPin = t => { let h = 5381; for (const ch of String(t)) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h.toString(36); };
@@ -1467,9 +1575,10 @@ render();
         if (pending.get(a)) { if (props.has(a)) np.set(a, props.get(a)); if (segs.has(a)) ns.set(a, segs.get(a)); return; }
         if (x.u) np.set(a, { orden: +x.u, at: x.ut ? Date.parse(x.ut) || 0 : (props.get(a)?.orden === +x.u ? props.get(a).at || 0 : 0), dev: x.ud || props.get(a)?.dev || "" });
         const e = EST_KEY[x.est] || "";
-        const CK = { "En cola": "cola", "Pendiente": "cola", "En proceso": "proceso", "Finalizado": "finalizado", "Hecho": "finalizado" };
+        const CK = { "En cola": "cola", "Pendiente": "cola", "En proceso": "proceso", "En pausa": "pausa", "Finalizado": "finalizado", "Hecho": "finalizado" };
         const fr = CK[x.fre] || "", tc = CK[x.tcn] || "";
-        if (x.mec || e || fr || tc) ns.set(a, { mec: x.mec || "", est: e, mot: x.mot || "", fre: fr, frm: x.frm || "", fri: x.fri || "", frf: x.frf || "", tcn: tc, tcm: x.tcm || "", tci: x.tci || "", tcf: x.tcf || "", fa: x.fa || (x.mec ? segs.get(a)?.fa : "") || "", fi: x.fi || (e === "proceso" || e === "finalizado" || e === "pendiente" ? segs.get(a)?.fi : "") || "", ff: x.ff || (e === "finalizado" ? segs.get(a)?.ff : "") || "", fm: x.fm || (e === "pendiente" ? segs.get(a)?.fm : "") || "" });
+        if (x.mec || e || fr || tc) ns.set(a, { mec: x.mec || "", est: e, mot: x.mot || "", fre: fr, frm: x.frm || "", fri: x.fri || "", frf: x.frf || "", tcn: tc, tcm: x.tcm || "", tci: x.tci || "", tcf: x.tcf || "", fa: x.fa || (x.mec ? segs.get(a)?.fa : "") || "", fi: x.fi || (e === "proceso" || e === "finalizado" || e === "pendiente" || e === "pausa" ? segs.get(a)?.fi : "") || "", ff: x.ff || (e === "finalizado" ? segs.get(a)?.ff : "") || "", fm: x.fm || (e === "pendiente" ? segs.get(a)?.fm : "") || "",
+          fp: x.fp || "", tp: x.tp ? Math.round(+x.tp * 3600000) : 0, rel: x.rel || "", frmo: x.frmo || "", frr: x.frr || "", tcmo: x.tcmo || "", tcr: x.tcr || "" });
       });
       pending.forEach((n, a) => { if (n && !(a in (rowsObj||{}))) { if (props.has(a)) np.set(a, props.get(a)); if (segs.has(a)) ns.set(a, segs.get(a)); } });
       props = np; segs = ns;
@@ -1498,6 +1607,7 @@ render();
           if (r.avisos.length && f !== firma) { firma = f; rebuildData(r.avisos); }
         }
         if (Array.isArray(r.mat)) { MATS = r.mat; if (ui.vista === "mat" && window.renderMat) renderMat(); }
+        if (r.per) aplicarPersonal(r.per);
         aplicarFilas(r.rows); schedule();
         try { localStorage.setItem("prio.cache", JSON.stringify({ avisos: ALLAV, rows: r.rows })); } catch(e){}
         fallos = 0; syncMsg("Actualizado " + hora());
@@ -1513,8 +1623,8 @@ render();
       const base = { aviso: a, responsable: r ? r.n : "", descripcion: r ? r.d : "" };
       const req = col === "propuestas"
         ? { ...base, tipo: "urgencia", urgencia: body ? body.orden : "", dev: body ? body.dev : DEV, pin }
-        : col === "cnc" ? { ...base, tipo: "cnc", pin, maquina: body.maquina, requiere: body.requiere, mecanico: body.mec, estado: CEST[body.est] || "" }
-        : { ...base, tipo: "seguimiento", pin, mecanico: body?.mec || "", estado: body?.est ? EST[body.est] : "", motivo: body?.mot || "" };
+        : col === "cnc" ? { ...base, tipo: "cnc", pin, maquina: body.maquina, requiere: body.requiere, mecanico: body.mec, estado: CEST[body.est] || "", motivo: body.mot || "", relevo: body.relLine || "" }
+        : { ...base, tipo: "seguimiento", pin, mecanico: body?.mec || "", estado: body?.est ? EST[body.est] : "", motivo: body?.mot || "", relevo: body?.relLine || "" };
       pending.set(a, (pending.get(a) || 0) + 1);
       const tarea = async () => {
         let ultimoError = "";
