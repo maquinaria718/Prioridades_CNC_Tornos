@@ -182,6 +182,14 @@ details.group[open] .caret{transform:rotate(90deg)}
 .rel{margin-top:6px;font-size:12.5px;color:#46546a;background:#f3f5f8;border-radius:6px;padding:6px 10px;white-space:pre-line}
 .rel b{color:#33404f}
 .cierre .nota{font-size:12px;color:var(--muted)}
+.pzbar{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;border:2px solid #e07b00;background:#fff4e5;border-radius:8px;padding:8px 12px;font-size:14px;color:#6b3d00}
+.pzbar b{font-size:15px}
+.pzbar .bar{flex:1 1 160px;height:10px;background:#f6d9b0;border-radius:999px;overflow:hidden;min-width:120px}
+.pzbar .bar i{display:block;height:100%;background:#e07b00}
+.pzbar .falta{font-weight:800;color:#c8352b;font-size:15px}
+.pzbar small{flex-basis:100%;color:#7a5520}
+.pzbar.ok{border-color:var(--ok);background:var(--ok-soft);color:#1e6b3f} .pzbar.ok .bar{background:#cfe9d8} .pzbar.ok .bar i{background:var(--ok)} .pzbar.ok small{color:#2e6b48}
+.relf .pzres{flex-basis:100%;font-size:14px;font-weight:700;color:#6b3d00;background:#fff4e5;border-radius:6px;padding:6px 10px}
 
 .kpi.k6{border-top-color:var(--u2)} .kpi.k6 .v{color:var(--u2)}
 .kpi.k7{border-top-color:#7a4fa0} .kpi.k7 .v{color:#7a4fa0}
@@ -258,7 +266,7 @@ details.group[open] .caret{transform:rotate(90deg)}
 .cierre label.btn{position:relative;cursor:pointer}
 .cierre label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .cierre img{max-width:120px;max-height:90px;border-radius:6px;border:1px solid var(--line)}
-.cierre .pie{border-top:1px dashed var(--ok);padding-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.cierre .pie{border-top:1px dashed var(--ok);padding-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-start} .cierre .pie small{flex-basis:100%}
 .cierre .pie small{color:var(--muted)}
 .btn.wa{background:#25a244;border-color:#25a244;color:#fff;font-size:14px;padding:8px 14px}
 .mecs{background:var(--panel);border:1px solid var(--line);border-radius:10px}
@@ -577,23 +585,56 @@ const NONE = "__none";
 const key = n => n || NONE;
 let ALLKEYS = [...NAMES, NONE];
 const EST = { pendiente:"Necesita material", proceso:"En proceso", pausa:"En pausa", finalizado:"Finalizado" };
-let TEL = {};   // teléfonos (hoja Personal): nombre → 502XXXXXXXX
-try { const p = JSON.parse(store.get("prio.personal") || "null"); if (p) { if (Array.isArray(p.tec) && p.tec.length) MECANICOS = p.tec; TEL = p.tel || {}; } } catch(e){}
-function aplicarPersonal(p){ if (!p) return; if (Array.isArray(p.tec) && p.tec.length) MECANICOS = p.tec; TEL = p.tel || {}; store.set("prio.personal", JSON.stringify(p)); }
+let TEL = {}, TAG = {}, LID = {};   // hoja Personal: teléfonos, nombre para etiquetar, mecánico líder del supervisor
+function aplicarPersonal(p, guardar){ if (!p) return; if (Array.isArray(p.tec) && p.tec.length) MECANICOS = p.tec; TEL = p.tel || {}; TAG = p.tag || {}; LID = p.lid || {}; if (guardar !== false) store.set("prio.personal", JSON.stringify(p)); }
+try { aplicarPersonal(JSON.parse(store.get("prio.personal") || "null"), false); } catch(e){}
 const relAbierto = new Set();   // formularios "Pasar a otro técnico" abiertos
+const relPre = new Map();       // técnico preseleccionado en el formulario
+/* Cantidad de piezas del aviso leída de la descripción: "Fabricar 8 pasadores…" → 8 */
+function totalDesc(d){ const x = String(d || "").replace(/^PSA\w*[\s-][A-Z]+\d*-?\s*/i, ""); const m = x.match(/(?:^|[\s-])(\d{1,3})(?![\d\/.,"*xX])\s+[a-záéíóúñ]/i); return m ? +m[1] : 0; }
+/* Piezas hechas según la bitácora de relevos */
+function piezasDe(rel, d){
+  let hechas = 0, tot = 0; const por = {};
+  String(rel || "").split("\n").forEach(l => {
+    const m = l.match(/·\s*(.+?)\s*→\s*(.+?)\s*·\s*hizo\s+(\d+)(?:\s+de\s+(\d+))?/);
+    if (m) { hechas += +m[3]; por[m[1]] = (por[m[1]] || 0) + +m[3]; if (m[4]) tot = +m[4]; return; }
+    const f = l.match(/·\s*(.+?)\s+finalizó[^·]*·\s*(\d+)\s*pzas/);
+    if (f) { hechas += +f[2]; por[f[1]] = (por[f[1]] || 0) + +f[2]; }
+  });
+  if (!tot) tot = totalDesc(d);
+  return { hechas, tot, por, faltan: tot ? Math.max(0, tot - hechas) : null };
+}
+function piezasHtml(p, activo){
+  if (!p.hechas && !(activo && p.tot)) return "";
+  const pct = p.tot ? Math.min(100, Math.round(p.hechas / p.tot * 100)) : 0, ok = p.tot && p.hechas >= p.tot;
+  return `<div class="pzbar${ok ? " ok" : ""}"><b>🔩 Piezas: ${p.hechas}${p.tot ? " de " + p.tot : ""} hechas</b>${p.tot ? `<span class="bar"><i style="width:${pct}%"></i></span>${ok ? "<b>✓ Completas</b>" : `<span class="falta">Faltan ${p.faltan}</span>`}` : ""}${Object.keys(p.por).length ? `<small>${Object.entries(p.por).map(([n, v]) => esc(n) + ": " + v).join(" · ")}</small>` : ""}</div>`;
+}
 const hoyCorto = () => new Date().toLocaleDateString("es-GT", { day: "2-digit", month: "2-digit" }) + " " + new Date().toLocaleTimeString("es-GT", { hour: "2-digit", minute: "2-digit" });
 const nomCorto = n => String(n || "").split(" ").slice(0, 2).join(" ");
-function relevoHtml(id, actual, extra){
-  return `<div class="relf" data-rf="${id}"><label>Piezas que hizo ${esc(nomCorto(actual) || "")}<input type="number" min="0" step="1" class="rpz" inputmode="numeric"></label>
-    <label>De cuántas en total<input type="number" min="0" step="1" class="rtot" inputmode="numeric" placeholder="opcional"></label>
-    <label>Sigue<select class="rsig"><option value="">Elegir técnico…</option>${MECANICOS.filter(m => m !== actual).map(m => `<option>${esc(m)}</option>`).join("")}</select></label>
-    <button type="button" class="btn ok" data-relok="${id}"${extra || ""}>Pasar trabajo</button><button type="button" class="btn" data-relx="${id}">Cancelar</button></div>`;
+function relevoHtml(id, actual, p){
+  p = p || { hechas: 0, tot: 0, faltan: null }; const pre = relPre.get(id) || "";
+  return `<div class="relf" data-rf="${id}"><div class="pzres">${p.tot ? `Ya hechas: ${p.hechas} de ${p.tot} · faltan ${p.faltan}` : p.hechas ? `Ya hechas: ${p.hechas} piezas` : "Aún no hay piezas registradas"}</div>
+    <label>Piezas que hizo ${esc(nomCorto(actual) || "")}<input type="number" min="0" step="1" class="rpz" inputmode="numeric"${p.faltan != null ? ` max="${p.faltan}"` : ""} required></label>
+    <label>Total del aviso<input type="number" min="1" step="1" class="rtot" inputmode="numeric" value="${p.tot || ""}" placeholder="¿cuántas?"></label>
+    <label>Sigue<select class="rsig"><option value="">Elegir técnico…</option>${MECANICOS.filter(m => m !== actual).map(m => `<option${m === pre ? " selected" : ""}>${esc(m)}</option>`).join("")}</select></label>
+    <button type="button" class="btn ok" data-relok="${id}">Pasar trabajo</button><button type="button" class="btn" data-relx="${id}">Cancelar</button></div>`;
 }
-function leerRelevo(id, actual){
+function leerRelevo(id, actual, p){
   const box = document.querySelector(`[data-rf="${id}"]`); if (!box) return null;
-  const sig = box.querySelector(".rsig").value, pz = box.querySelector(".rpz").value, tot = box.querySelector(".rtot").value;
+  const sig = box.querySelector(".rsig").value, pzT = box.querySelector(".rpz").value, tot = +box.querySelector(".rtot").value || 0, pz = +pzT;
   if (!sig) { toast("Elige quién sigue el trabajo."); return null; }
-  return { sig, linea: `${hoyCorto()} · ${nomCorto(actual)} → ${nomCorto(sig)}${pz ? ` · hizo ${pz}${tot ? " de " + tot : ""} pzas` : ""}` };
+  if (pzT === "" || !(pz >= 0)) { toast("Escribe cuántas piezas hizo " + nomCorto(actual) + " (0 si no terminó ninguna).", 4000); box.querySelector(".rpz").focus(); return null; }
+  if (tot && p.hechas + pz > tot) { toast(`No cuadra: ya hay ${p.hechas} hechas y el total es ${tot}. Solo faltan ${Math.max(0, tot - p.hechas)}.`, 6000); return null; }
+  if (tot && p.hechas + pz >= tot && !confirm(`Con estas ${pz} ya quedan las ${tot} piezas completas.\n¿Aun así pasa el trabajo a ${nomCorto(sig)}?\n(Si ya se terminó, mejor márcalo Finalizado.)`)) return null;
+  relPre.delete(id);
+  return { sig, linea: `${hoyCorto()} · ${nomCorto(actual)} → ${nomCorto(sig)} · hizo ${pz}${tot ? " de " + tot : ""} pzas` };
+}
+/* Al finalizar: registra quién hizo las piezas que faltaban (y avisa si ya estaban completas) */
+function lineaFinal(rel, d, mec){
+  const p = piezasDe(rel, d);
+  if (!rel && !p.tot) return "";
+  if (p.tot && p.faltan > 0) return `${hoyCorto()} · ${nomCorto(mec)} finalizó el resto · ${p.faltan} pzas`;
+  return rel ? `${hoyCorto()} · ${nomCorto(mec)} finalizó` : "";
 }
 const FRE = { pendiente:"Pendiente", hecho:"Hecho" };
 ui.vista = (location.hash === "#fresadora") ? "fre" : (store.get("prio.vista") || "resp");
@@ -656,8 +697,9 @@ function cncHtml(){
             <option value="">¿Quién lo trabaja?</option>${MECANICOS.map(x => `<option${x === c.mec ? " selected" : ""}>${esc(x)}</option>`).join("")}</select>
           <div class="est" role="group">${bt("cola")}${bt("proceso")}${bt("pausa")}${bt("finalizado")}</div>
           ${c.est === "pausa" ? `<input class="mot" list="dlPausa" maxlength="160" data-cmo="${r.a}" data-cm="${m}" placeholder="¿Por qué se detiene? (material, urgencia…)" value="${esc(c.mot)}">` : ""}
-          ${(c.est === "proceso" || c.est === "pausa") && c.mec ? `<div><button type="button" class="relbtn" data-relopen="c:${r.a}:${m}">⇄ Pasar a otro técnico</button></div>${relAbierto.has("c:" + r.a + ":" + m) ? relevoHtml("c:" + r.a + ":" + m, c.mec) : ""}` : ""}
+          ${(c.est === "proceso" || c.est === "pausa") && c.mec ? `<div><button type="button" class="relbtn" data-relopen="c:${r.a}:${m}">⇄ Pasar a otro técnico</button></div>${relAbierto.has("c:" + r.a + ":" + m) ? relevoHtml("c:" + r.a + ":" + m, c.mec, piezasDe(c.rel, r.d)) : ""}` : ""}
           ${c.fi ? `<div class="fechas"><span>Inicio: <b>${fmtDT(c.fi)}</b></span>${c.ff ? `<span>→ Fin: <b>${fmtDT(c.ff)}</b></span>` : ""}<span class="dur${c.ff ? "" : " run"}">${durTxt(c.fi, c.ff)}</span></div>` : ""}
+          ${piezasHtml(piezasDe(c.rel, r.d), c.est === "proceso" || c.est === "pausa")}
           ${c.rel ? `<div class="rel"><b>Relevos:</b>\n${esc(c.rel)}</div>` : ""}
         </div></div>`; };
     return `<section class="fq cncsec"><div class="fqh"><h2>${MAQ[m]}</h2><span class="meta">${n("proceso")} en proceso · ${n("pausa")} en pausa · ${n("cola")} en cola · ${n("finalizado")} finalizados</span></div>
@@ -669,7 +711,9 @@ document.getElementById("vCnc").addEventListener("click", () => setVista("cnc"))
 document.getElementById("list").addEventListener("click", e => {
   const b = e.target.closest("button[data-ca]");
   if (b) { const a = b.dataset.ca, m = b.dataset.cm, v = b.dataset.cv; if (v === cncDe(seg(a), m).est) return;
-    const no = puedeCnc(a, m, v); if (no) { toast(no); return; } setCnc(a, m, { est: v }, `${MAQ[m]}: ${CEST[v]}`); return; }
+    const no = puedeCnc(a, m, v); if (no) { toast(no); return; }
+    const pc = { est: v }; if (v === "finalizado") { const av = DATA.find(z => z.a === a), c0 = cncDe(seg(a), m), l = lineaFinal(c0.rel, av && av.d, c0.mec); if (l) pc.relLine = l; }
+    setCnc(a, m, pc, `${MAQ[m]}: ${CEST[v]}`); return; }
   const q = e.target.closest("button[data-qa]");
   if (q) { const a = q.dataset.qa, m = q.dataset.qm, c = cncDe(seg(a), m);
     if (c.est && c.est !== "cola" && !confirm(`${MAQ[m]} ya tiene avance (${CEST[c.est]}). ¿Quitarla de este aviso de todos modos?`)) return;
@@ -678,7 +722,8 @@ document.getElementById("list").addEventListener("click", e => {
 document.getElementById("list").addEventListener("change", e => {
   const s = e.target.closest("select[data-csel]"); if (!s) return;
   const a = s.dataset.csel, m = s.dataset.cm, c = cncDe(seg(a), m);
-  if (!s.value && c.est === "proceso") { toast("Está En proceso: puedes cambiar quién lo trabaja, pero no dejarlo vacío."); render(); return; }
+  if (!s.value && (c.est === "proceso" || c.est === "pausa")) { toast("Ya empezó: puedes pasarlo a otro técnico, pero no dejarlo vacío."); render(); return; }
+  if ((c.est === "proceso" || c.est === "pausa") && c.mec && s.value !== c.mec) { const id = "c:" + a + ":" + m; relAbierto.add(id); relPre.set(id, s.value); render(); toast("Antes de cambiar, indica cuántas piezas hizo " + nomCorto(c.mec) + ".", 5000); return; }
   setCnc(a, m, { mec: s.value }, s.value ? "Asignado en " + MAQ[m] : "Quitado de " + MAQ[m]);
 });
 document.getElementById("list").addEventListener("change", e => {
@@ -931,7 +976,7 @@ function workHtml(r){
       <div class="est" role="group">${(() => { const no = puedeEstado(r.a, ""); return `<button type="button" data-a="${r.a}" data-v="cola" aria-pressed="${!s.est}"${no ? ` class="lock" title="${no}"` : ""}>En cola</button>`; })()}${Object.keys(EST).map(v => { const no = puedeEstado(r.a, v); return `<button type="button" data-a="${r.a}" data-v="${v}" aria-pressed="${s.est === v}"${no ? ` class="lock" title="${no}"` : ""}>${EST[v]}</button>`; }).join("")}</div>
       ${s.est === "pendiente" ? `<input class="mot" id="t-${r.a}" data-a="${r.a}" list="motivos" maxlength="160" placeholder="¿Qué material necesita?" value="${esc(s.mot || "")}" aria-label="Motivo pendiente aviso ${r.a}">` : ""}
       ${s.est === "pausa" ? `<input class="mot" id="t-${r.a}" data-a="${r.a}" list="dlPausa" maxlength="160" placeholder="¿Por qué se detiene? (material, urgencia…)" value="${esc(s.mot || "")}" aria-label="Motivo de pausa aviso ${r.a}">` : ""}
-      ${(s.est === "proceso" || s.est === "pausa") && s.mec ? `<button type="button" class="relbtn" data-relopen="m:${r.a}">⇄ Pasar a otro técnico</button>${relAbierto.has("m:" + r.a) ? relevoHtml("m:" + r.a, s.mec) : ""}` : ""}
+      ${(s.est === "proceso" || s.est === "pausa") && s.mec ? `<button type="button" class="relbtn" data-relopen="m:${r.a}">⇄ Pasar a otro técnico</button>${relAbierto.has("m:" + r.a) ? relevoHtml("m:" + r.a, s.mec, piezasDe(s.rel, r.d)) : ""}` : ""}
       ${s.est === "finalizado" ? `<span class="brk"></span><div style="flex-basis:100%">${cierreHtml(r)}</div>` : ""}
       <span class="brk"></span><div class="frerow"><span class="wl">Lleva trabajo en</span>
       <div class="cncreq">${["fre", "tcn"].map(m => `<button type="button" data-qa="${r.a}" data-qm="${m}" aria-pressed="${!!cncDe(s, m).est}">${MAQ[m]}</button>`).join("")}</div>${cncPills(s)}</div>
@@ -1040,7 +1085,7 @@ $("#list").addEventListener("click", e => {
     const no = puedeEstado(a, nv); if (no) { toast(no); return; }
     const antes = seg(a).est;
     const patch = { est: nv };
-    if (nv === "finalizado" && seg(a).rel) patch.relLine = `${hoyCorto()} · ${nomCorto(seg(a).mec)} finalizó el resto`;
+    if (nv === "finalizado") { const av = DATA.find(z => z.a === a), l = lineaFinal(seg(a).rel, av && av.d, seg(a).mec); if (l) patch.relLine = l; }
     const guardado = setSeg(a, patch, nv ? `Marcado: ${EST[nv]}` : "Marcado: En cola");
     if (nv === "finalizado") guardado.then(() => promover(a));
     if (antes === "finalizado" && nv !== "finalizado" && nivel(a) === 1) { const r = DATA.find(x => x.a === a); if (r && altaActiva(r.n, a)) escribirUrg(a, 2, props.get(a)?.dev, "Ya hay otra Alta: este aviso queda en Media"); }
@@ -1052,9 +1097,10 @@ $("#list").addEventListener("click", e => {
   if (o) { relAbierto.has(o.dataset.relopen) ? relAbierto.delete(o.dataset.relopen) : relAbierto.add(o.dataset.relopen); render(); return; }
   if (x) { relAbierto.delete(x.dataset.relx); render(); return; }
   if (ok) { const id = ok.dataset.relok; const [tipo, a, m] = id.split(":");
-    if (tipo === "m") { const s = seg(a), r = leerRelevo(id, s.mec); if (!r) return;
+    const av = DATA.find(z => z.a === a);
+    if (tipo === "m") { const s = seg(a), r = leerRelevo(id, s.mec, piezasDe(s.rel, av && av.d)); if (!r) return;
       relAbierto.delete(id); setSeg(a, { mec: r.sig, est: "proceso", relLine: r.linea }, "Trabajo pasado a " + nomCorto(r.sig)); render(); }
-    else { const c = cncDe(seg(a), m), r = leerRelevo(id, c.mec); if (!r) return;
+    else { const c = cncDe(seg(a), m), r = leerRelevo(id, c.mec, piezasDe(c.rel, av && av.d)); if (!r) return;
       relAbierto.delete(id); setCnc(a, m, { mec: r.sig, est: "proceso", relLine: r.linea }, `${MAQ[m]}: sigue ${nomCorto(r.sig)}`); } }
 });
 $("#list").addEventListener("change", e => {
@@ -1062,7 +1108,8 @@ $("#list").addEventListener("change", e => {
   if (t.classList.contains("mec")) {
     const e = seg(a).est;
     if (e === "finalizado") { toast("Ya está Finalizado: no se puede cambiar el mecánico."); render(); return; }
-    if (!t.value && e === "proceso") { toast("Está En proceso: puedes cambiar de mecánico, pero no dejarlo sin asignar."); render(); return; }
+    if (!t.value && (e === "proceso" || e === "pausa")) { toast("Ya empezó: puedes pasarlo a otro técnico, pero no dejarlo sin asignar."); render(); return; }
+    if ((e === "proceso" || e === "pausa") && t.value !== seg(a).mec) { relAbierto.add("m:" + a); relPre.set("m:" + a, t.value); render(); toast("Antes de cambiar, indica cuántas piezas hizo " + nomCorto(seg(a).mec) + ".", 5000); return; }
     setSeg(a, { mec: t.value }, t.value ? "Mecánico asignado" : "Mecánico quitado"); render(); }
   if (t.classList.contains("mot")) { const v = t.value.trim().slice(0,160); if (v !== (seg(a).mot || "")) setSeg(a, { mot: v }, "Motivo guardado"); }
 });
@@ -1273,6 +1320,7 @@ function fechasHtml(r){
   if (s.fa || s.fi) h += `<div class="fechas">${s.fa ? `<span>Asignado: <b>${fmtDT(s.fa)}</b></span><span>·</span>` : ""}${s.fi
       ? `<span>Inicio (en proceso): <b>${fmtDT(s.fi)}</b></span><span>→</span><span>${s.ff ? `Fin (finalizado): <b>${fmtDT(s.ff)}</b>` : "Fin: <b>sin finalizar</b>"}</span><span class="dur${s.ff || s.est === "pausa" ? "" : " run"}">${msTxt(trabajoMs(s))}${s.ff ? " de trabajo" : s.est === "pausa" || s.est === "pendiente" ? " trabajados (detenido)" : " trabajando"}</span>${(+s.tp || s.fp) ? `<span>· ${msTxt((+s.tp || 0) + (s.fp && !s.ff ? Date.now() - new Date(s.fp) : 0))} detenido</span>` : ""}`
       : `<span>Inicio: <b>aún no empieza</b></span>`}</div>`;
+  h += piezasHtml(piezasDe(s.rel, r.d), s.est === "proceso" || s.est === "pausa");
   if (s.rel) h += `<div class="rel"><b>Relevos:</b>\n${esc(s.rel)}</div>`;
   return h;
 }
@@ -1312,9 +1360,11 @@ function cierreHtml(r){
   return `<div class="cierre"><div class="ct">✓ Trabajo finalizado</div>
     <div class="fila"><label class="btn"><input type="file" accept="image/*" capture="environment" class="foto" data-fa2="${r.a}">📷 ${f ? "Cambiar foto" : "Tomar foto"}</label>
     ${f ? `<img src="${f.url}" alt="Foto del trabajo terminado">` : `<small>Foto del trabajo terminado (opcional, no se guarda)</small>`}</div>
-    <div class="pie"><small>Pedir el cierre del aviso en SAP</small>${telDe(r.n)
-      ? `<button type="button" class="btn wa" data-wa="${r.a}" data-sup="1">Mandar a ${esc(nomCorto(r.n))} por WhatsApp</button><button type="button" class="btn" data-wa="${r.a}">Elegir otro chat</button>`
-      : `<button type="button" class="btn wa" data-wa="${r.a}">Mandar a cerrar aviso por WhatsApp</button><span class="nota">Para mandarlo directo al supervisor, agrega su teléfono en la hoja Personal.</span>`}</div></div>`;
+    <div class="pie"><small>Pedir el cierre del aviso en SAP</small>
+      ${telDe(r.n) ? `<button type="button" class="btn wa" data-wa="${r.a}" data-dst="sup">Mandar a ${esc(nomCorto(r.n))}</button>` : ""}
+      ${lidDe(r.n) ? `<button type="button" class="btn wa" data-wa="${r.a}" data-dst="lid">Mandar a su mecánico líder${lidDe(r.n).n ? " (" + esc(nomCorto(lidDe(r.n).n)) + ")" : ""}</button>` : ""}
+      <button type="button" class="btn${telDe(r.n) || lidDe(r.n) ? "" : " wa"}" data-wa="${r.a}" data-dst="grupo">Mandar al grupo (etiqueta @${esc(etiquetaDe(r.n))})</button>
+      ${telDe(r.n) ? "" : `<span class="nota">Para mandarlo directo al supervisor, agrega su teléfono en la hoja Personal.</span>`}</div></div>`;
 }
 const esMovil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 const telDe = n => { const t = String(TEL[n] || "").replace(/\D/g, ""); return t ? (t.length === 8 ? "502" + t : t) : ""; };
@@ -1330,10 +1380,14 @@ function fotoPng(file){
     c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height); c.toBlob(b => ok(b), "image/png"); }));
 }
 function bajarFoto(a, f){ const l = document.createElement("a"); l.href = f.url; l.download = "aviso-" + a + "." + ((f.file.type.split("/")[1] || "jpg").replace("jpeg", "jpg")); document.body.appendChild(l); l.click(); l.remove(); }
-async function mandarCierre(a, alSup){
+const etiquetaDe = n => TAG[n] || (() => { const p = String(n || "").trim().split(/\s+/), c = x => x ? x[0] + x.slice(1).toLowerCase() : ""; return p.length >= 4 ? c(p[0]) + " " + c(p[2]) : p.length >= 2 ? c(p[0]) + " " + c(p[p.length - 1]) : c(p[0]); })();
+const lidDe = n => { const l = LID[n]; return l && l.tel ? { n: l.n, tel: String(l.tel).replace(/\D/g, "").replace(/^(\d{8})$/, "502$1") } : null; };
+/* destino: "sup" = número del supervisor, "lid" = su mecánico líder (sin etiqueta) · "grupo" = elegir chat, con @etiqueta */
+async function mandarCierre(a, destino){
   const r = DATA.find(x => x.a === a), s = seg(a), f = fotos.get(a);
-  const tel = alSup && r ? telDe(r.n) : "";
-  const texto = `${r && r.n ? `Supervisor: *${r.n}*\n` : ""}Favor cerrar aviso *${a}*\n${r ? r.d : ""}${r && r.e ? `\nEquipo: ${r.e}` : ""}${r && r.o ? `\nOrden: ${r.o}` : ""}\nMecánico: ${s.mec || "-"}\nFinalizado: ${s.ff ? fmtDT(s.ff) : fmtDT(new Date())}${s.rel ? `\nRelevos:\n${s.rel}` : ""}\nYa se trabajó.`;
+  const tel = destino === "sup" && r ? telDe(r.n) : destino === "lid" && r && lidDe(r.n) ? lidDe(r.n).tel : "";
+  const recoger = destino === "grupo" && r && r.n ? `@${etiquetaDe(r.n)} Favor recoger el trabajo finalizado` : "Favor recoger el trabajo finalizado";
+  const texto = `Favor cerrar aviso *${a}*\n${r ? r.d : ""}${r && r.e ? `\nEquipo: ${r.e}` : ""}${r && r.o ? `\nOrden: ${r.o}` : ""}\nMecánico: ${s.mec || "-"}\nFinalizado: ${s.ff ? fmtDT(s.ff) : fmtDT(new Date())}\n\n${recoger}`;
   if (f && esMovil) {
     try { if (navigator.canShare && navigator.canShare({ files: [f.file] })) { await navigator.share({ files: [f.file], text: texto }); return; } }
     catch (e) { if (e && e.name === "AbortError") return; }
@@ -1353,7 +1407,7 @@ document.getElementById("list").addEventListener("change", e => {
   const prev = fotos.get(a); if (prev) URL.revokeObjectURL(prev.url);
   fotos.set(a, { file, url: URL.createObjectURL(file) }); t.value = ""; render();
 });
-document.getElementById("list").addEventListener("click", e => { const w = e.target.closest("button[data-wa]"); if (w) mandarCierre(w.dataset.wa, w.dataset.sup === "1"); });
+document.getElementById("list").addEventListener("click", e => { const w = e.target.closest("button[data-wa]"); if (w) mandarCierre(w.dataset.wa, w.dataset.dst || "grupo"); });
 
 
 /* ---------- Solicitud de trabajo ---------- */
