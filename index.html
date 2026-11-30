@@ -168,7 +168,7 @@ details.group[open] .caret{transform:rotate(90deg)}
   .row .slot.fin{grid-column:2}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.kpis{grid-template-columns:repeat(8,minmax(0,1fr))}
+.kpis{grid-template-columns:repeat(7,minmax(0,1fr))}
 .kpi.k8{border-top-color:#5b6b7a} .kpi.k8 .v{color:#46546a}
 .pill.pausa{background:#e6e9ee;color:#46546a}
 .est button[aria-pressed="true"][data-v="pausa"],.est button[aria-pressed="true"][data-cv="pausa"]{background:#5b6b7a;color:#fff}
@@ -376,6 +376,51 @@ details.group[open] .caret{transform:rotate(90deg)}
 .seg button.wa{background:#25a244;color:#fff;font-weight:600}
 .seg button.wa:hover{background:#1e8a39}
 
+
+.cierre .fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cierre .fila img{max-height:90px;border-radius:6px}
+.wabtns{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
+.wabtns .btn{white-space:normal;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:8px 14px;font-size:14px;min-width:170px;flex:0 1 auto;text-align:left}
+.wabtns .btn span{font-size:11.5px;font-weight:500;opacity:.85}
+.btn.wa2{background:#fff;border:2px solid #25a244;color:#1b7a34}
+.mgrp{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:8px;overflow:hidden}
+.mgrp>summary{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:10px 14px;cursor:pointer;list-style:none;background:#eef2f6}
+.mgrp>summary::-webkit-details-marker{display:none}
+.mgrp>summary .car{color:#3d5a73;transition:transform .15s} .mgrp[open]>summary .car{transform:rotate(90deg)}
+.mgrp>summary b{font-size:16px;color:#3d5a73}
+.mgrp .msup{padding:8px 14px 12px}
+.mgrp .msup h4{margin:4px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.mtools{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;grid-column:1/-1}
+.mtools label{flex:0 1 240px}
+.mpriv{grid-column:1/-1;font-size:13.5px;color:var(--muted);background:var(--panel2);border:1px dashed var(--line);border-radius:6px;padding:8px 10px}
+.mat .otro{margin-top:4px}
+@media (max-width:560px){
+  .wabtns .btn{flex:1 1 100%;min-width:0}
+  .mtab th:nth-child(5),.mtab td:nth-child(5){display:none}
+  .mtab{font-size:13px} .mtab td,.mtab th{padding:6px 5px}
+}
+
+/* ---- Indicadores (KPI) con color por estado ---- */
+.kpi{--c:#1f4d3a;--c2:#163a2b;--t:#e9f1ec;--b:#cfe0d6;position:relative;overflow:hidden;background:linear-gradient(140deg,var(--t) 0%,#ffffff 72%);border:1px solid var(--b);border-left:5px solid var(--c);border-top:1px solid var(--b);border-radius:14px;padding:14px 52px 12px 16px;box-shadow:0 1px 2px rgba(20,40,30,.05);gap:4px;min-height:92px;justify-content:flex-end}
+.kpi .ic{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:10px;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.kpi .ic svg{width:19px;height:19px}
+.kpi .v{color:var(--c2);font-size:30px}
+.kpi .l{color:var(--c2);opacity:.78;font-weight:700;font-size:11.5px;line-height:1.25}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,40,30,.12)}
+.kpi[aria-pressed="true"]{background:var(--c);border-color:var(--c)}
+.kpi[aria-pressed="true"] .v,.kpi[aria-pressed="true"] .l{color:#fff;opacity:1}
+.kpi[aria-pressed="true"] .ic{background:rgba(255,255,255,.22)}
+.kpi.k1{--c:#1f4d3a;--c2:#163a2b;--t:#e6efe9;--b:#cbdcd2;box-shadow:0 1px 2px rgba(20,40,30,.05)} .kpi.k1[aria-pressed="true"]{background:var(--c);border-color:var(--c)} .kpi.k1[aria-pressed="true"] .v{color:#fff}
+.kpi.k2{--c:#c8352b;--c2:#9e241c;--t:#fde8e6;--b:#f4c7c2}
+.kpi.k4{--c:#7d8781;--c2:#4f5852;--t:#eef0ee;--b:#d6dad7}
+.kpi.k6{--c:#e07b00;--c2:#a45800;--t:#fff0dd;--b:#f6d3a6}
+.kpi.k7{--c:#7a4fa0;--c2:#5b3780;--t:#f2eaf8;--b:#dccbea}
+.kpi.k3{--c:#e8b100;--c2:#8a6400;--t:#fff7d6;--b:#f2dd8e}
+.kpi.k3 .ic{color:#4a3600}
+.kpi.k3[aria-pressed="true"] .v,.kpi.k3[aria-pressed="true"] .l{color:#3d2c00}
+.kpi .l small{display:block;font-size:10px;font-weight:600;opacity:.75;letter-spacing:.04em}
+.kpi.k5{--c:#1e8a4c;--c2:#166b3a;--t:#e3f4ea;--b:#bfe2cd}
+@media (max-width:560px){ .kpi{padding:12px 44px 10px 12px;min-height:82px} .kpi .ic{width:28px;height:28px;top:10px;right:10px;border-radius:8px} .kpi .ic svg{width:16px;height:16px} .kpi .v{font-size:26px} .kpi .l{font-size:10.5px} }
 /* ---- Distribución de cada aviso (PC y teléfono) ---- */
 .row{grid-template-columns:52px minmax(0,1fr);align-items:start;padding:14px 16px;gap:8px 14px}
 .row .pos{padding-top:2px}
@@ -425,14 +470,13 @@ details.group[open] .caret{transform:rotate(90deg)}
   <div id="banner" class="banner">Conectando con el registro compartido…</div>
 
   <section class="kpis" aria-label="Resumen">
-    <button class="kpi k1" data-k="" type="button"><span class="v" id="k-all">0</span><span class="l">Avisos abiertos</span></button>
-    <button class="kpi k2" data-k="urg" type="button"><span class="v" id="k-urg">0</span><span class="l">Urgentes marcados</span></button>
-    <button class="kpi k4" data-k="sinmec" type="button"><span class="v" id="k-sinmec">0</span><span class="l">Sin mecánico</span></button>
-    <button class="kpi k6" data-k="sinest" type="button"><span class="v" id="k-cola">0</span><span class="l">En cola</span></button>
-    <button class="kpi k7" data-k="pendiente" type="button"><span class="v" id="k-mat">0</span><span class="l">Necesita material</span></button>
-    <button class="kpi k3" data-k="proceso" type="button"><span class="v" id="k-proc">0</span><span class="l">En proceso</span></button>
-    <button class="kpi k8" data-k="pausa" type="button"><span class="v" id="k-pau">0</span><span class="l">En pausa</span></button>
-    <button class="kpi k5" data-k="finalizado" type="button"><span class="v" id="k-fin">0</span><span class="l">Finalizados</span></button>
+    <button class="kpi k1" data-k="" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M8 4.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5.5a1 1 0 0 0-1-1h-2"/><path d="M9 11h6M9 15h4"/></svg></span><span class="v" id="k-all">0</span><span class="l">Avisos abiertos</span></button>
+    <button class="kpi k2" data-k="urg" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg></span><span class="v" id="k-urg">0</span><span class="l">Urgentes marcados</span></button>
+    <button class="kpi k4" data-k="sinmec" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/><path d="M3 3l18 18"/></svg></span><span class="v" id="k-sinmec">0</span><span class="l">Sin mecánico</span></button>
+    <button class="kpi k6" data-k="sinest" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="v" id="k-cola">0</span><span class="l">En cola</span></button>
+    <button class="kpi k7" data-k="pendiente" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></span><span class="v" id="k-mat">0</span><span class="l">Necesita material</span></button>
+    <button class="kpi k3" data-k="proceso" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></span><span class="v" id="k-proc">0</span><span class="l">En proceso<small>incluye pausa</small></span></button>
+    <button class="kpi k5" data-k="finalizado" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg></span><span class="v" id="k-fin">0</span><span class="l">Finalizados</span></button>
   </section>
 
 
@@ -512,7 +556,7 @@ details.group[open] .caret{transform:rotate(90deg)}
       <label class="full">Descripción<input id="cD" maxlength="120" required></label>
       <label>Equipo<input id="cE" inputmode="numeric" maxlength="12"></label>
       <label>Orden<input id="cO" inputmode="numeric" maxlength="12" placeholder="Sin orden SAP"></label>
-      <label>Responsable (empleado responsable)<select id="cN"></select></label>
+      <label>Responsable (empleado responsable)<select id="cN"></select><input id="cNo" class="otro" maxlength="80" placeholder="NOMBRE COMPLETO COMO EN LOS AVISOS" style="text-transform:uppercase;margin-top:4px" hidden></label>
       <label>Ficha<input id="cF" inputmode="numeric" maxlength="10"></label>
       <label>Fecha de creación<input id="cC" type="date"></label>
       <label>Estado SAP<input id="cS" maxlength="30"></label>
@@ -523,22 +567,21 @@ details.group[open] .caret{transform:rotate(90deg)}
 
   <section class="sol" id="sol" hidden>
     <div><h2>Solicitud de trabajo al taller</h2>
-    <p class="sub">Escribe el número de aviso y detalla cada pieza: cantidad, trabajo, medida y material. Se guarda en la hoja <b>Solicitudes</b> para Planificación y se envía por WhatsApp con un formato ordenado.</p></div>
+    <p class="sub">Elige el taller, escribe el E.E y detalla cada pieza (cantidad, trabajo, pieza y medida). La <b>Descripción SAP</b> se arma sola. Se guarda en la hoja <b>Solicitudes</b> para Planificación y se envía por WhatsApp.</p></div>
     <form id="solForm" autocomplete="off">
-      <fieldset><legend>1 · Aviso</legend>
-        <label>Número de aviso<input id="sA" inputmode="numeric" maxlength="8" placeholder="11106961" required></label>
-        <label>Equipo<input id="sE" inputmode="numeric" maxlength="12"></label>
-        <label class="w2">Descripción SAP<input id="sD" maxlength="120"></label>
-        <div class="info" id="sInfo">Escribe el aviso y se llenan solos el equipo, la descripción y el solicitante.</div>
-      </fieldset>
-      <fieldset><legend>2 · Solicitante</legend>
-        <label class="w2">Nombre<select id="sN" required></select></label>
-        <label>Prioridad<select id="sP"><option>Media</option><option>Alta</option><option>Baja</option></select></label>
+      <fieldset><legend>1 · Taller y equipo</legend>
+        <label>¿Para qué taller?<select id="sL" required><option value="">Elegir…</option><option value="TORN">Tornos</option><option value="CNC">CNC</option></select></label>
+        <label>E.E (equipo, 6 dígitos)<input id="sE" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="100208" required></label>
+        <label class="w2">Nombre del solicitante<select id="sN" required></select></label>
         <label>Lo necesita para<input id="sF" type="date"></label>
       </fieldset>
-      <fieldset><legend>3 · Qué necesita</legend>
+      <fieldset><legend>2 · Qué necesita</legend>
         <div class="items" id="sItems"></div>
         <div class="w4"><button class="btn" type="button" id="sAdd">+ Agregar otra pieza</button></div>
+      </fieldset>
+      <fieldset><legend>3 · Descripción para SAP</legend>
+        <label class="w4">Descripción SAP (se arma sola, máx. 40 letras)<input id="sD" maxlength="40" required></label>
+        <div class="info" id="sInfo">Elige el taller y llena la pieza: aquí aparece algo como <b>PSAM-TORN-Fabricar 2 fitting de 1x1</b>. Puedes corregirla.</div>
       </fieldset>
       <fieldset><legend>4 · Referencia y material</legend>
         <label class="w2">Referencia para fabricar<select id="sR"><option value="">Elegir…</option><option>Entrega pieza de muestra</option><option>Entrega plano / dibujo con medidas</option><option>Medidas escritas en esta solicitud</option><option>Pasar a medir al equipo</option></select></label>
@@ -557,22 +600,27 @@ details.group[open] .caret{transform:rotate(90deg)}
   </section>
   <section class="sol mat" id="mat" hidden>
     <div><h2>Material disponible</h2>
-    <p class="sub">Registra o actualiza cuántos metros hay de cada barra. Todo se elige de listas para que quede estándar. Si ya existe el mismo <b>proceso + material + diámetro</b>, se actualiza esa fila (no se duplica). Se guarda en la hoja <b>Material disponible</b>.</p></div>
-    <form id="matForm" autocomplete="off">
-      <fieldset><legend>Registrar / actualizar</legend>
-        <label>Proceso<select id="mP" required></select></label>
+    <p class="sub">Existencias de barras por proceso y supervisor. Toca un proceso para ver el detalle. El informe en Excel se puede mandar por WhatsApp.</p></div>
+    <form id="matForm" autocomplete="off" hidden>
+      <fieldset><legend>Registrar / actualizar (Líder)</legend>
+        <label>Proceso<select id="mP" required></select><input id="mPo" class="otro" maxlength="40" placeholder="Escribe el proceso" hidden></label>
         <label class="w2">Supervisor<select id="mS" required></select></label>
-        <label>Material<select id="mM" required></select></label>
+        <label>Material<select id="mM" required></select><input id="mMo" class="otro" maxlength="40" placeholder="Escribe el material" hidden></label>
         <label>Dimensión (lo que se recibió)<span class="unit"><input id="mDv" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="6" required><select id="mDu" class="un"><option value="pulg">pulg</option><option value="m">m</option><option value="mm">mm</option></select></span></label>
-        <label>Diámetro<span class="unit"><select id="mDp"></select><input id="mDm" type="number" min="1" max="1000" step="0.1" inputmode="decimal" placeholder="mm" hidden><select id="mDiu" class="un"><option value="pulg">pulg</option><option value="mm">mm</option></select></span></label>
+        <label>Diámetro<span class="unit"><select id="mDp"></select><input id="mDm" type="number" min="1" max="1000" step="0.1" inputmode="decimal" placeholder="mm" hidden><select id="mDiu" class="un"><option value="pulg">pulg</option><option value="mm">mm</option></select></span><input id="mDpo" class="otro" maxlength="12" placeholder='Ej. 1 7/8' hidden></label>
         <label>Metros disponibles<input id="mMt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
         <div class="w4" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center"><span class="capmsg" id="mMsg"></span><button class="btn" type="reset" id="mReset">Limpiar</button><button class="btn ok" type="submit" id="mSave">Guardar</button></div>
+        <div class="w4 mpriv">Si algo no está en la lista elige <b>Otro (escribir)…</b>: se agrega a la hoja <b>Listas</b> (el maestro) para que quede estándar. También puedes agregarlo directo en esa hoja.</div>
       </fieldset>
     </form>
     <fieldset><legend>Existencias</legend>
-      <label>Ver proceso<select id="mF"></select></label>
+      <div class="mtools">
+        <label>Ver proceso<select id="mF"></select></label>
+        <button class="btn" type="button" id="mExp">Expandir todo</button><button class="btn" type="button" id="mCol">Comprimir todo</button>
+        <button class="btn wa" type="button" id="mXls">📊 Enviar informe Excel</button>
+      </div>
       <div class="w4 mtot" id="mTot"></div>
-      <div class="w4 mtabw" id="mList"></div>
+      <div class="w4" id="mList"></div>
     </fieldset>
   </section>
   <main id="list" aria-live="polite"></main>
@@ -622,7 +670,7 @@ const key = n => n || NONE;
 let ALLKEYS = [...NAMES, NONE];
 const EST = { pendiente:"Necesita material", proceso:"En proceso", pausa:"En pausa", finalizado:"Finalizado" };
 let TEL = {}, TAG = {}, LID = {};   // hoja Personal: teléfonos, nombre para etiquetar, mecánico líder del supervisor
-function aplicarPersonal(p, guardar){ if (!p) return; if (Array.isArray(p.tec) && p.tec.length) MECANICOS = p.tec; TEL = p.tel || {}; TAG = p.tag || {}; LID = p.lid || {}; if (guardar !== false) store.set("prio.personal", JSON.stringify(p)); }
+function aplicarPersonal(p, guardar){ if (!p) return; window.PER_SUP = p.sup || []; if (Array.isArray(p.tec) && p.tec.length) MECANICOS = p.tec; TEL = p.tel || {}; TAG = p.tag || {}; LID = p.lid || {}; if (guardar !== false) store.set("prio.personal", JSON.stringify(p)); }
 try { aplicarPersonal(JSON.parse(store.get("prio.personal") || "null"), false); } catch(e){}
 const relAbierto = new Set();   // formularios "Pasar a otro técnico" abiertos
 const relPre = new Map();       // técnico preseleccionado en el formulario
@@ -928,12 +976,13 @@ function rowVisible(r){
   if (ui.mec === "__sin" ? s.mec : (ui.mec && s.mec !== ui.mec)) return false;
   if (ui.q){ const h = (r.a+" "+r.o+" "+r.e+" "+r.d+" "+(s.mec||"")+" "+(s.mot||"")).toLowerCase(); if (!h.includes(ui.q)) return false; }
   switch (ui.estado){
-    case "urg": return nivel(r.a) != null;
+    case "urg": return nivel(r.a) != null && s.est !== "finalizado";
     case "sinmec": return !s.mec;
     case "sinest": return !s.est;
     case "frep": return s.fre === "pendiente";
     case "freh": return s.fre === "hecho";
-    case "pendiente": case "proceso": case "pausa": case "finalizado": return s.est === ui.estado;
+    case "proceso": return s.est === "proceso" || s.est === "pausa";
+    case "pendiente": case "pausa": case "finalizado": return s.est === ui.estado;
   }
   return true;
 }
@@ -945,16 +994,16 @@ function render(){
     if (!GROUPS.has(n)) return;
     if (selResp.size && !selResp.has(key(n))) return;
     const pl = plan(n);
-    const hasUrg = pl.all.some(r => nivel(r.a) != null);
+    const hasUrg = pl.all.some(r => nivel(r.a) != null && seg(r.a).est !== "finalizado");
     pl.all.forEach(r => { if (ui.lab && r.l !== ui.lab) return; const s = seg(r.a);
       if (s.est === "finalizado") { kFin++; return; }
-      kAll++; if (nivel(r.a) != null) kUrg++; if (!s.mec) kSinMec++; if (s.est === "proceso") kProc++; if (!s.est) kCola++; if (s.est === "pendiente") kMat++; if (s.est === "pausa") kPau++; });
+      kAll++; if (nivel(r.a) != null) kUrg++; if (!s.mec) kSinMec++; if (s.est === "proceso") kProc++; if (!s.est) kCola++; if (s.est === "pendiente") kMat++; if (s.est === "pausa") kProc++; });
     if (ui.estado === "sinurg" && (hasUrg || !n)) return;
     const visible = pl.ordered.filter(rowVisible);
     if (!visible.length) return;
     blocks.push(groupHtml(n, pl, visible));
   });
-  $("#k-all").textContent = kAll; $("#k-urg").textContent = kUrg; $("#k-sinmec").textContent = kSinMec; $("#k-proc").textContent = kProc; $("#k-fin").textContent = kFin; $("#k-cola").textContent = kCola; $("#k-mat").textContent = kMat; $("#k-pau").textContent = kPau;
+  $("#k-all").textContent = kAll; $("#k-urg").textContent = kUrg; $("#k-sinmec").textContent = kSinMec; $("#k-proc").textContent = kProc; $("#k-fin").textContent = kFin; $("#k-cola").textContent = kCola; $("#k-mat").textContent = kMat;
   document.querySelectorAll(".kpi").forEach(k => k.setAttribute("aria-pressed", String(k.dataset.k === ui.estado)));
   document.getElementById("freCnt").textContent = DATA.filter(r => seg(r.a).fre === "pendiente").length;
   document.getElementById("vResp").setAttribute("aria-pressed", String(ui.vista === "resp"));
@@ -1047,7 +1096,8 @@ function workHtml(r){
 function rowHtml(r, pl, n, sep){
   const l = nivel(r.a), p = props.get(r.a), s = seg(r.a);
   const d = dias(r.c), pos = pl.pos.get(r.a), part = pl.part && pl.part.get(r.a);
-  return `<div class="row ${l ? "lv" + l : ""}${s.est === "finalizado" ? " fin-row" : ""}${sep ? " sep" : ""}">
+  const fin = s.est === "finalizado";
+  return `<div class="row ${l && !fin ? "lv" + l : ""}${fin ? " fin-row" : ""}${sep ? " sep" : ""}">
     <div class="pos" title="Posición en la cola">${s.est === "finalizado" ? `<span class="n fin">✓</span>` : l ? `<span class="n l${l}">${pos}</span>` : `<span class="n rest">${pos}</span>`}</div>
     <div class="desc">
       <div class="rhead">
@@ -1061,7 +1111,7 @@ function rowHtml(r, pl, n, sep){
         ${ui.vista === "tec" ? `<span>Supervisor: <b>${esc(r.n || "—")}</b></span>` : ""}
       </div>
       ${part ? `<div class="partic">🤝 ${part}</div>` : ""}
-      <div class="urg"><span class="wl">Urgencia</span>${optsHtml(r.a, p ? p.orden : null, canWrite && !!n)}</div>
+      ${fin ? "" : `<div class="urg"><span class="wl">Urgencia</span>${optsHtml(r.a, p ? p.orden : null, canWrite && !!n)}</div>`}
       ${r.t ? `<div class="circ"><span>Circunst.txt</span>${esc(r.t)}</div>` : ""}
       ${workHtml(r)}
       ${fechasHtml(r)}
@@ -1308,11 +1358,12 @@ let guardarNuevoRemoto = null;
     return out;
   };
   const llenar = x => {
-    const sel = q("cN");
-    sel.innerHTML = `<option value="">Elegir…</option>` + NAMES.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("") +
-      (x.nraw && !x.n ? `<option value="${esc(x.nraw)}">${esc(x.nraw)} (nuevo)</option>` : "");
+    const sel = q("cN"), lista = [...new Set([...NAMES, ...(window.PER_SUP || [])])].sort((a, b) => a.localeCompare(b, "es"));
+    sel.innerHTML = `<option value="">Elegir…</option>` + lista.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("") + `<option value="__otro">Otro (escribir nombre completo)…</option>`;
     q("cA").value = x.a || ""; q("cD").value = x.d || ""; q("cE").value = x.e || ""; q("cO").value = x.o || "";
-    q("cL").value = x.l || ""; sel.value = x.n || (x.nraw || ""); q("cF").value = x.f || ""; q("cC").value = x.c || "";
+    q("cL").value = x.l || ""; sel.value = x.n && lista.includes(x.n) ? x.n : (x.nraw ? "__otro" : "");
+    q("cNo").value = sel.value === "__otro" ? String(x.nraw || "").toUpperCase() : ""; q("cNo").hidden = sel.value !== "__otro";
+    q("cF").value = x.f || ""; q("cC").value = x.c || "";
     q("cS").value = x.s || ""; q("cT").value = x.t || "";
     ["cA", "cD", "cL", "cN"].forEach(id => q(id).classList.toggle("dudoso", !q(id).value));
     form.hidden = false;
@@ -1338,7 +1389,8 @@ let guardarNuevoRemoto = null;
     } catch (e) { decir((e && e.message) || "No se pudo leer la imagen.", true); llenar({}); }
     finally { bar.hidden = true; file.value = ""; }
   });
-  q("cN").addEventListener("change", () => { const n = q("cN").value; if (FICHA[n]) q("cF").value = FICHA[n]; });
+  q("cN").addEventListener("change", () => { const n = q("cN").value; q("cNo").hidden = n !== "__otro"; if (n === "__otro") q("cNo").focus(); if (FICHA[n]) q("cF").value = FICHA[n]; });
+  q("cNo").addEventListener("input", () => { const p = q("cNo").selectionStart; q("cNo").value = q("cNo").value.toUpperCase(); try { q("cNo").setSelectionRange(p, p); } catch(e){} });
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const a = q("cA").value.replace(/\D/g, "");
@@ -1346,7 +1398,9 @@ let guardarNuevoRemoto = null;
     if (DATA.some(z => z.a === a)) { decir("El aviso " + a + " ya está en la lista.", true); return; }
     if (!q("cL").value) { decir("Elige el laboratorio.", true); return; }
     if (!guardarNuevoRemoto) { decir("Sin conexión con la hoja de Google. No se guardó.", true); return; }
-    const n = q("cN").value, prev = DATA.find(z => z.n === n);
+    const n = q("cN").value === "__otro" ? q("cNo").value.trim().replace(/\s+/g, " ").toUpperCase() : q("cN").value, prev = DATA.find(z => z.n === n);
+    if (!n) { decir("Elige o escribe el responsable.", true); return; }
+    if (n.split(" ").length < 3 || /[^A-ZÁÉÍÓÚÑÜ ]/.test(n)) { decir("Escribe el nombre COMPLETO del responsable, en mayúsculas y sin números, como aparece en los Avisos (ej. SELVIN FERMIN LOPEZ GARCIA).", true); q("cNo").focus(); return; }
     const datos = { aviso: a, descripcion: q("cD").value.trim(), equipo: q("cE").value.trim(), orden: q("cO").value.trim(),
       laboratorio: q("cL").value, responsable: n, ficha: q("cF").value.trim(), proceso: prev ? prev.p : "",
       fecha: q("cC").value, status2: q("cS").value.trim(), detalle: q("cT").value.trim() };
@@ -1408,14 +1462,17 @@ function mecsHtml(){
     (sin.length ? `<div class="mlibres">Sin trabajo asignado: ${sin.map(esc).join(" · ")}</div>` : "");
 }
 function cierreHtml(r){
-  const f = fotos.get(r.a);
+  if (!canAssign) return "";
+  const f = fotos.get(r.a), lid = lidDe(r.n);
   return `<div class="cierre"><div class="ct">✓ Trabajo finalizado</div>
     <div class="fila"><label class="btn"><input type="file" accept="image/*" capture="environment" class="foto" data-fa2="${r.a}">📷 ${f ? "Cambiar foto" : "Tomar foto"}</label>
-    ${f ? `<img src="${f.url}" alt="Foto del trabajo terminado">` : `<small>Foto del trabajo terminado (opcional, no se guarda)</small>`}</div>
-    <div class="pie"><small>Pedir el cierre del aviso en SAP</small>
-      ${telDe(r.n) ? `<button type="button" class="btn wa" data-wa="${r.a}" data-dst="sup">Mandar a ${esc(nomCorto(r.n))}</button>` : ""}
-      ${lidDe(r.n) ? `<button type="button" class="btn wa" data-wa="${r.a}" data-dst="lid">Mandar a su mecánico líder${lidDe(r.n).n ? " (" + esc(nomCorto(lidDe(r.n).n)) + ")" : ""}</button>` : ""}
-      <button type="button" class="btn${telDe(r.n) || lidDe(r.n) ? "" : " wa"}" data-wa="${r.a}" data-dst="grupo">Mandar al grupo (etiqueta @${esc(etiquetaDe(r.n))})</button>
+    ${f ? `<button type="button" class="btn" data-fquita="${r.a}">✕ Quitar foto</button><img src="${f.url}" alt="Foto del trabajo terminado">` : `<small>Foto del trabajo terminado (opcional, no se guarda)</small>`}</div>
+    <div class="pie"><small>Pedir el cierre del aviso en SAP · enviar por WhatsApp a:</small>
+      <div class="wabtns">
+      ${telDe(r.n) ? `<button type="button" class="btn wa" data-wa="${r.a}" data-dst="sup">👤 ${esc(nomCorto(r.n))}<span>supervisor</span></button>` : ""}
+      ${lid ? `<button type="button" class="btn wa" data-wa="${r.a}" data-dst="lid">🔧 ${esc(nomCorto(lid.n) || "Mecánico líder")}<span>mecánico líder</span></button>` : ""}
+      <button type="button" class="btn wa2" data-wa="${r.a}" data-dst="grupo">👥 Grupo<span>luego etiqueta @${esc(etiquetaDe(r.n))}</span></button>
+      </div>
       ${telDe(r.n) ? "" : `<span class="nota">Para mandarlo directo al supervisor, agrega su teléfono en la hoja Personal.</span>`}</div></div>`;
 }
 const esMovil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
@@ -1438,8 +1495,8 @@ const lidDe = n => { const l = LID[n]; return l && l.tel ? { n: l.n, tel: String
 async function mandarCierre(a, destino){
   const r = DATA.find(x => x.a === a), s = seg(a), f = fotos.get(a);
   const tel = destino === "sup" && r ? telDe(r.n) : destino === "lid" && r && lidDe(r.n) ? lidDe(r.n).tel : "";
-  const recoger = destino === "grupo" && r && r.n ? `@${etiquetaDe(r.n)} Favor recoger el trabajo finalizado` : "Favor recoger el trabajo finalizado";
-  const texto = `Favor cerrar aviso *${a}*\n${r ? r.d : ""}${r && r.e ? `\nEquipo: ${r.e}` : ""}${r && r.o ? `\nOrden: ${r.o}` : ""}\nMecánico: ${s.mec || "-"}\nFinalizado: ${s.ff ? fmtDT(s.ff) : fmtDT(new Date())}\n\n${recoger}`;
+  const texto = `*CERRAR AVISO: ${a}*\n\n${r ? r.d : ""}${r && r.e ? `\nEquipo: ${r.e}` : ""}${r && r.o ? `\nOrden: ${r.o}` : ""}\nMecánico: ${s.mec || "-"}\nFinalizado: ${s.ff ? fmtDT(s.ff) : fmtDT(new Date())}\nFavor pasar a recoger el trabajo finalizado `;
+  if (destino === "grupo" && r && r.n) setTimeout(() => toast(`Antes de enviar: al final escribe @ y elige a "${etiquetaDe(r.n)}" de la lista. Así sí le llega la etiqueta.`, 12000), 300);
   if (f && esMovil) {
     try { if (navigator.canShare && navigator.canShare({ files: [f.file] })) { await navigator.share({ files: [f.file], text: texto }); return; } }
     catch (e) { if (e && e.name === "AbortError") return; }
@@ -1459,7 +1516,10 @@ document.getElementById("list").addEventListener("change", e => {
   const prev = fotos.get(a); if (prev) URL.revokeObjectURL(prev.url);
   fotos.set(a, { file, url: URL.createObjectURL(file) }); t.value = ""; render();
 });
-document.getElementById("list").addEventListener("click", e => { const w = e.target.closest("button[data-wa]"); if (w) mandarCierre(w.dataset.wa, w.dataset.dst || "grupo"); });
+document.getElementById("list").addEventListener("click", e => {
+  const w = e.target.closest("button[data-wa]"); if (w) { mandarCierre(w.dataset.wa, w.dataset.dst || "grupo"); return; }
+  const q = e.target.closest("button[data-fquita]"); if (q) { const f = fotos.get(q.dataset.fquita); if (f) URL.revokeObjectURL(f.url); fotos.delete(q.dataset.fquita); render(); }
+});
 
 
 /* ---------- Solicitud de trabajo ---------- */
@@ -1477,30 +1537,37 @@ let guardarSolicitudRemoto = null;
       <label>Unidad<select class="iU"><option>pza</option><option>juego</option><option>metro</option></select></label>
       <label>Trabajo<select class="iT">${opts(TRAB, "Fabricación")}</select></label>
       <label>Pieza<input class="iP" list="dlPieza" maxlength="60" placeholder="Nipple, buje, eje…" required></label>
-      <label>Medida<input class="iM" maxlength="30" placeholder='2"'></label>
+      <label>Medida<input class="iM" maxlength="30" placeholder='1x1, 2", 3/4"…' required></label>
       <label>Material<input class="iMa" list="dlMat" maxlength="40" placeholder="Acero al carbono"></label>
       <label>Rosca<select class="iR">${opts(ROS, "Sin rosca")}</select></label>
       <label class="obs">Medidas / detalle<input class="iO" maxlength="160" placeholder='Largo 6", rosca en ambos extremos, agujero de 3/4"'></label>`;
-    q("sItems").appendChild(d); renumerar();
+    q("sItems").appendChild(d); renumerar(); armarDesc();
   };
   const renumerar = () => [...q("sItems").children].forEach((d, i) => { d.querySelector(".num span").textContent = "Pieza " + (i + 1); d.querySelector(".del").hidden = q("sItems").children.length === 1; });
-  q("sItems").addEventListener("click", e => { if (e.target.classList.contains("del")) { e.target.closest(".item").remove(); renumerar(); } });
+  q("sItems").addEventListener("click", e => { if (e.target.classList.contains("del")) { e.target.closest(".item").remove(); renumerar(); armarDesc(); } });
+  /* Descripción SAP: PSAM-CNC- / PSAM-TORN- + verbo + cantidad + pieza + medida (máx. 40) */
+  const VERBO = { "Fabricación": "Fabricar", "Rectificación": "Rectificar", "Reparación": "Reparar", "Roscado": "Roscar", "Barrenado": "Barrenar", "Torneado": "Tornear", "Soldadura + maquinado": "Soldar y maquinar", "Otro": "" };
+  let descManual = false;
+  const descAuto = () => {
+    const L = q("sL").value; if (!L) return "";
+    const it = leerItems()[0] || {}, n = q("sItems").children.length;
+    const cuerpo = [VERBO[it.trabajo] || "", it.cant || "", it.pieza || "", it.medida ? "de " + it.medida : ""].filter(Boolean).join(" ") + (n > 1 ? " y otras" : "");
+    return ("PSAM-" + L + "-" + cuerpo).replace(/\s+/g, " ").trim().slice(0, 40);
+  };
+  const armarDesc = () => { if (!descManual) q("sD").value = descAuto(); };
+  q("sD").addEventListener("input", () => { descManual = q("sD").value !== descAuto(); });
+  q("sL").addEventListener("change", () => { const v = q("sD").value; if (descManual && v && !/^PSAM-(CNC|TORN)-/.test(v)) q("sD").value = ("PSAM-" + q("sL").value + "-" + v).slice(0, 40); else armarDesc(); });
+  q("sItems").addEventListener("input", armarDesc); q("sItems").addEventListener("change", armarDesc);
+  q("sE").addEventListener("input", () => { q("sE").value = q("sE").value.replace(/\D/g, "").slice(0, 6); });
   q("sAdd").addEventListener("click", addItem);
   const llenarNombres = () => { const v = q("sN").value; q("sN").innerHTML = `<option value="">Elegir…</option>` + NAMES.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join(""); };
   const info = (t, c) => { const i = q("sInfo"); i.textContent = t; i.className = "info" + (c ? " " + c : ""); };
-  q("sA").addEventListener("input", () => {
-    const a = q("sA").value.replace(/\D/g, ""); q("sA").value = a;
-    if (a.length < 8) { info("Escribe el aviso y se llenan solos el equipo, la descripción y el solicitante."); return; }
-    const r = DATA.find(x => x.a === a);
-    if (r) { q("sE").value = r.e || ""; q("sD").value = r.d || ""; llenarNombres(); if (r.n) q("sN").value = r.n; info("Aviso encontrado: " + (r.n || "sin responsable") + " · " + (r.l === "CNC" ? "CNC" : "Tornos"), "ok"); }
-    else info("Ese aviso no está en la lista de abiertos. Escribe el equipo y la descripción a mano.", "warn");
-  });
   const leerItems = () => [...q("sItems").children].map(d => ({ cant: d.querySelector(".iC").value, unidad: d.querySelector(".iU").value, trabajo: d.querySelector(".iT").value,
     pieza: d.querySelector(".iP").value.trim(), medida: d.querySelector(".iM").value.trim(), material: d.querySelector(".iMa").value.trim(), rosca: d.querySelector(".iR").value, obs: d.querySelector(".iO").value.trim() }));
   const fmtF = s => s ? s.split("-").reverse().join("/") : "";
   const armarTexto = s => {
-    const L = [`*SOLICITUD DE TRABAJO · Taller CNC y Tornos*`, `Folio: ${s.folio}`, ``, `*Aviso:* ${s.aviso}`, s.equipo ? `*Equipo:* ${s.equipo}` : "", s.descripcion ? `*Descripción SAP:* ${s.descripcion}` : "",
-      `*Solicitante:* ${s.solicitante}`, `*Prioridad:* ${s.prioridad}${s.para ? ` · *Para:* ${fmtF(s.para)}` : ""}`, ``, `*Detalle:*`];
+    const L = [`*SOLICITUD DE TRABAJO · ${s.taller === "CNC" ? "CNC" : "Tornos"}*`, `Folio: ${s.folio}`, ``, `*E.E:* ${s.equipo}`, `*Descripción SAP:* ${s.descripcion}`,
+      `*Solicitante:* ${s.solicitante}${s.para ? ` · *Para:* ${fmtF(s.para)}` : ""}`, ``, `*Detalle (texto largo):*`];
     s.items.forEach((it, i) => {
       L.push(`${i + 1}) ${it.cant} ${it.unidad} · ${it.trabajo} de ${it.pieza}${it.medida ? " " + it.medida : ""}`);
       const x = [it.material && `Material: ${it.material}`, it.rosca && it.rosca !== "Sin rosca" && `Rosca: ${it.rosca}`, it.obs].filter(Boolean);
@@ -1514,16 +1581,18 @@ let guardarSolicitudRemoto = null;
   q("solForm").addEventListener("submit", async e => {
     e.preventDefault();
     const msg = (t, err) => { q("sMsg").textContent = t; q("sMsg").className = "capmsg" + (err ? " err" : ""); };
-    const a = q("sA").value.replace(/\D/g, "");
-    if (a.length !== 8) return msg("El aviso debe tener 8 números.", true);
+    if (!q("sL").value) return msg("Elige si es para CNC o Tornos.", true);
+    const ee = q("sE").value.replace(/\D/g, "");
+    if (ee.length !== 6) return msg("El E.E debe tener 6 números.", true);
     if (!q("sN").value) return msg("Elige quién solicita.", true);
     const items = leerItems();
-    if (items.some(it => !it.cant || !it.pieza)) return msg("Cada pieza necesita cantidad y nombre de la pieza.", true);
+    if (items.some(it => !it.cant || !it.pieza || !it.medida)) return msg("Cada pieza necesita cantidad, pieza y medida.", true);
+    if (!/^PSAM-(CNC|TORN)-./.test(q("sD").value)) return msg("La descripción SAP debe empezar con PSAM-CNC- o PSAM-TORN-.", true);
     if (!q("sR").value) return msg("Indica la referencia: muestra, plano o medidas.", true);
     if (!q("sM").value) return msg("Indica quién pone el material.", true);
     const d = new Date(), p = x => String(x).padStart(2, "0");
-    const s = { folio: `SOL-${d.getFullYear() % 100}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}-${a.slice(-4)}`,
-      aviso: a, equipo: q("sE").value.trim(), descripcion: q("sD").value.trim(), solicitante: q("sN").value, prioridad: q("sP").value, para: q("sF").value,
+    const s = { folio: `SOL-${d.getFullYear() % 100}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}-${ee.slice(-4)}`,
+      taller: q("sL").value, equipo: ee, descripcion: q("sD").value.trim(), solicitante: q("sN").value, para: q("sF").value,
       items, referencia: q("sR").value, materialPone: q("sM").value, notas: q("sT").value.trim() };
     q("sSave").disabled = true; msg("Guardando…");
     let guardado = false, error = "";
@@ -1539,7 +1608,7 @@ let guardarSolicitudRemoto = null;
   });
   q("sWa").addEventListener("click", () => abrirWA("", ultimo));
   q("sCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(ultimo); toast("Mensaje copiado"); } catch (e) { toast("No se pudo copiar"); } });
-  const limpiar = () => { q("solForm").reset(); q("sItems").innerHTML = ""; addItem(); info("Escribe el aviso y se llenan solos el equipo, la descripción y el solicitante."); q("solForm").hidden = false; q("sOk").hidden = true; };
+  const limpiar = () => { q("solForm").reset(); descManual = false; q("sItems").innerHTML = ""; addItem(); q("solForm").hidden = false; q("sOk").hidden = true; };
   q("sNew").addEventListener("click", limpiar);
   q("sReset").addEventListener("click", e => { e.preventDefault(); limpiar(); });
   document.getElementById("vSol").addEventListener("click", () => { llenarNombres(); setVista("sol"); });
@@ -1548,54 +1617,104 @@ let guardarSolicitudRemoto = null;
 
 
 /* ---------- Material disponible ---------- */
-const PROCESOS = ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "Malezas", "Riegos", "Fertilización", "Siembra", "Implementos", "Control quemas"];
-const MATERIALES = ["Barra sólida", "Barra perforada", "Barra cuadrada", "Barra hexagonal"];
-const DIAM_PULG = ["1/4", "5/16", "3/8", "7/16", "1/2", "9/16", "5/8", "3/4", "7/8", "1", "1 1/8", "1 1/4", "1 3/8", "1 1/2", "1 5/8", "1 3/4", "2",
-  "2 1/4", "2 1/2", "2 3/4", "3", "3 1/4", "3 1/2", "4", "4 1/2", "5", "5 1/2", "6", "7", "8", "9", "10", "12"];
+let LISTAS = { procesos: ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "Malezas", "Riegos", "Fertilización", "Siembra", "Implementos", "Control quemas"],
+  materiales: ["Barra sólida", "Barra perforada", "Barra cuadrada", "Barra hexagonal"],
+  diametros: ["1/4", "5/16", "3/8", "7/16", "1/2", "9/16", "5/8", "3/4", "7/8", "1", "1 1/8", "1 1/4", "1 3/8", "1 1/2", "1 5/8", "1 3/4", "2",
+    "2 1/4", "2 1/2", "2 3/4", "3", "3 1/4", "3 1/2", "4", "4 1/2", "5", "5 1/2", "6", "7", "8", "9", "10", "12"] };
+try { const L = JSON.parse(store.get("prio.listas") || "null"); if (L && L.procesos) LISTAS = L; } catch(e){}
 let MATS = [], guardarMaterialRemoto = null;
+let matOpen; try { matOpen = new Set(JSON.parse(store.get("prio.matopen") || "[]")); } catch(e){ matOpen = new Set(); }
+function cargarXLSX(){
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+    s.onload = ok; s.onerror = () => no(new Error("No se pudo cargar el generador de Excel (revisa la conexión).")); document.head.appendChild(s); });
+}
 (() => {
-  const q = id => document.getElementById(id), opt = (l, ph) => (ph ? `<option value="">${ph}</option>` : "") + l.map(x => `<option>${esc(x)}</option>`).join("");
-  q("mP").innerHTML = opt(PROCESOS, "Elegir…"); q("mM").innerHTML = opt(MATERIALES, "Elegir…");
-  q("mDp").innerHTML = opt(DIAM_PULG.map(x => x + '"'), "Elegir…"); q("mF").innerHTML = opt(PROCESOS, "Todos");
+  const q = id => document.getElementById(id), OTRO = "__otro";
+  const opt = (l, ph, otro) => (ph ? `<option value="">${ph}</option>` : "") + l.map(x => `<option>${esc(x)}</option>`).join("") + (otro ? `<option value="${OTRO}">Otro (escribir)…</option>` : "");
+  const llenar = () => {
+    [["mP", LISTAS.procesos], ["mM", LISTAS.materiales], ["mDp", LISTAS.diametros.map(x => x + '"')]].forEach(([id, l]) => { const s = q(id), v = s.value; s.innerHTML = opt(l, "Elegir…", true); if (v) s.value = v; });
+    const vf = q("mF").value; q("mF").innerHTML = opt(LISTAS.procesos, "Todos"); q("mF").value = vf;
+  };
+  window.aplicarListas = L => { if (!L || !Array.isArray(L.procesos)) return; LISTAS = L; store.set("prio.listas", JSON.stringify(L)); llenar(); };
   const sups = () => { const s = [...new Set(DATA.map(r => r.n).filter(Boolean))].sort(); const v = q("mS").value;
     q("mS").innerHTML = opt(s, "Elegir…"); if (v && !s.includes(v)) q("mS").insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`); q("mS").value = v; };
-  const unidad = () => { const mm = q("mDiu").value === "mm"; q("mDp").hidden = mm; q("mDm").hidden = !mm; q("mDp").required = !mm; q("mDm").required = mm; };
-  q("mDiu").addEventListener("change", unidad);
+  const otros = () => { q("mPo").hidden = q("mP").value !== OTRO; q("mMo").hidden = q("mM").value !== OTRO;
+    const mm = q("mDiu").value === "mm"; q("mDp").hidden = mm; q("mDm").hidden = !mm; q("mDp").required = !mm; q("mDm").required = mm;
+    q("mDpo").hidden = mm || q("mDp").value !== OTRO; };
+  ["mP", "mM", "mDp", "mDiu"].forEach(id => q(id).addEventListener("change", otros));
   const msg = (m, mal) => { q("mMsg").textContent = m; q("mMsg").style.color = mal ? "#c8352b" : ""; };
+  const ordenP = p => { const i = LISTAS.procesos.indexOf(p); return i < 0 ? 999 : i; };
   window.renderMat = () => {
+    q("matForm").hidden = !canAssign;
     const fp = q("mF").value, l = MATS.filter(x => !fp || x.p === fp);
     const tot = {}; l.forEach(x => tot[x.m] = (tot[x.m] || 0) + (+x.mt || 0));
-    q("mTot").innerHTML = Object.keys(tot).length ? Object.entries(tot).map(([m, v]) => `<span>${esc(m)}: <b>${(+v).toFixed(2)} m</b></span>`).join("") : "";
-    q("mList").innerHTML = l.length ? `<table class="mtab"><thead><tr><th>Proceso</th><th>Supervisor</th><th>Material</th><th>Dimensión</th><th>Diámetro</th><th style="text-align:right">Metros</th><th>Actualizado</th><th></th></tr></thead><tbody>${
-      l.map((x, i) => `<tr class="${+x.mt > 0 ? "" : "cero"}"><td>${esc(x.p)}</td><td>${esc(x.s)}</td><td>${esc(x.m)}</td><td>${esc(x.dim)}</td><td>${esc(x.d)}</td><td class="n">${(+x.mt || 0).toFixed(2)}</td><td>${x.f ? fmtDT(x.f) : ""}</td><td><button class="btn" type="button" data-medit="${MATS.indexOf(x)}">Editar</button></td></tr>`).join("")}</tbody></table>`
+    q("mTot").innerHTML = Object.keys(tot).length ? `<span><b>Total</b></span>` + Object.entries(tot).map(([m, v]) => `<span>${esc(m)}: <b>${(+v).toFixed(2)} m</b></span>`).join("") : "";
+    const procs = [...new Set(l.map(x => x.p))].sort((a, b) => ordenP(a) - ordenP(b) || a.localeCompare(b));
+    q("mList").innerHTML = procs.length ? procs.map(p => {
+      const lp = l.filter(x => x.p === p), tp = {}; lp.forEach(x => tp[x.m] = (tp[x.m] || 0) + (+x.mt || 0));
+      const ss = [...new Set(lp.map(x => x.s))].sort();
+      return `<details class="mgrp" data-mk="${esc(p)}"${matOpen.has(p) ? " open" : ""}><summary><span class="car">▶</span><b>${esc(p)}</b>
+        <span class="mtot">${Object.entries(tp).map(([m, v]) => `<span>${esc(m)}: <b>${(+v).toFixed(2)} m</b></span>`).join("")}</span><span class="num">${lp.length} ${lp.length === 1 ? "barra" : "barras"}</span></summary>
+        ${ss.map(s => `<div class="msup"><h4>👤 ${esc(s)}</h4><div class="mtabw"><table class="mtab"><thead><tr><th>Material</th><th>Dimensión</th><th>Diámetro</th><th style="text-align:right">Metros</th><th>Actualizado</th>${canAssign ? "<th></th>" : ""}</tr></thead><tbody>${
+          lp.filter(x => x.s === s).map(x => `<tr class="${+x.mt > 0 ? "" : "cero"}"><td>${esc(x.m)}</td><td>${esc(x.dim)}</td><td>${esc(x.d)}</td><td class="n">${(+x.mt || 0).toFixed(2)}</td><td>${x.f ? fmtDT(x.f) : ""}</td>${canAssign ? `<td><button class="btn" type="button" data-medit="${MATS.indexOf(x)}">Editar</button></td>` : ""}</tr>`).join("")}</tbody></table></div></div>`).join("")}
+      </details>`; }).join("")
       : `<div class="empty">Aún no hay material registrado${fp ? " para " + esc(fp) : ""}.</div>`;
   };
   q("mF").addEventListener("change", renderMat);
+  q("mList").addEventListener("toggle", e => { const d = e.target; if (!d.matches || !d.matches("details.mgrp")) return; d.open ? matOpen.add(d.dataset.mk) : matOpen.delete(d.dataset.mk); store.set("prio.matopen", JSON.stringify([...matOpen])); }, true);
+  q("mExp").addEventListener("click", () => { document.querySelectorAll("details.mgrp").forEach(d => { d.open = true; matOpen.add(d.dataset.mk); }); store.set("prio.matopen", JSON.stringify([...matOpen])); });
+  q("mCol").addEventListener("click", () => { document.querySelectorAll("details.mgrp").forEach(d => { d.open = false; matOpen.delete(d.dataset.mk); }); store.set("prio.matopen", JSON.stringify([...matOpen])); });
   q("mList").addEventListener("click", e => {
-    const b = e.target.closest("[data-medit]"); if (!b) return; const x = MATS[+b.dataset.medit]; if (!x) return;
-    sups(); q("mP").value = x.p; if (![...q("mS").options].some(o => o.value === x.s)) q("mS").insertAdjacentHTML("beforeend", `<option>${esc(x.s)}</option>`); q("mS").value = x.s; q("mM").value = x.m;
+    const b = e.target.closest("[data-medit]"); if (!b || !canAssign) return; const x = MATS[+b.dataset.medit]; if (!x) return;
+    sups(); const sel = (id, v) => { const s = q(id); if (![...s.options].some(o => o.value === v)) s.insertAdjacentHTML("afterbegin", `<option>${esc(v)}</option>`); s.value = v; };
+    sel("mP", x.p); sel("mS", x.s); sel("mM", x.m);
     const dm = String(x.dim).match(/^([\d.]+)\s*(pulg|m|mm)$/); if (dm) { q("mDv").value = dm[1]; q("mDu").value = dm[2]; }
-    if (/"$/.test(x.d)) { q("mDiu").value = "pulg"; q("mDp").value = x.d; } else { q("mDiu").value = "mm"; q("mDm").value = parseFloat(x.d) || ""; }
-    unidad(); q("mMt").value = x.mt; msg("Editando: cambia los metros y toca Guardar."); q("mat").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (/"$/.test(x.d)) { q("mDiu").value = "pulg"; sel("mDp", x.d); } else { q("mDiu").value = "mm"; q("mDm").value = parseFloat(x.d) || ""; }
+    otros(); q("mMt").value = x.mt; msg("Editando: cambia los metros y toca Guardar."); q("mat").scrollIntoView({ behavior: "smooth", block: "start" });
   });
-  q("mReset").addEventListener("click", () => setTimeout(() => { unidad(); msg(""); }, 0));
+  q("mReset").addEventListener("click", () => setTimeout(() => { otros(); msg(""); }, 0));
   q("matForm").addEventListener("submit", async e => {
     e.preventDefault();
+    if (!canAssign) { msg("Solo el Líder registra material.", true); return; }
     if (!guardarMaterialRemoto) { msg("Sin conexión con la hoja de Google.", true); return; }
+    const val = (id, idO) => q(id).value === OTRO ? q(idO).value.trim() : q(id).value;
     const pul = q("mDiu").value === "pulg";
-    const m = { proceso: q("mP").value, supervisor: q("mS").value, material: q("mM").value,
+    const m = { proceso: val("mP", "mPo"), supervisor: q("mS").value, material: val("mM", "mMo"),
       dimension: +q("mDv").value, dimUnidad: q("mDu").value,
-      diametro: pul ? q("mDp").value.replace(/"$/, "") : +q("mDm").value, diamUnidad: q("mDiu").value, metros: +q("mMt").value };
+      diametro: pul ? val("mDp", "mDpo").replace(/"$/, "").replace(/\s+/g, " ").trim() : +q("mDm").value, diamUnidad: q("mDiu").value, metros: +q("mMt").value };
     if (!m.proceso || !m.supervisor || !m.material || !(m.dimension > 0) || !m.diametro || !(m.metros >= 0)) { msg("Completa todos los campos.", true); return; }
     q("mSave").disabled = true; msg("Guardando…");
     try { const r = await guardarMaterialRemoto(m);
-      if (!r.ok) { msg(r.error || "No se pudo guardar", true); return; }
-      if (Array.isArray(r.mat)) MATS = r.mat; renderMat(); msg("✓ Guardado"); toast(r.nuevo ? "Material registrado" : "Material actualizado"); q("mMt").value = "";
+      if (!r.ok) { msg(r.error === "pin" ? "Vuelve a entrar como Líder." : (r.error || r.msg || "No se pudo guardar"), true); return; }
+      if (Array.isArray(r.mat)) MATS = r.mat; if (r.listas) aplicarListas(r.listas); renderMat(); msg("✓ Guardado"); toast(r.nuevo ? "Material registrado" : "Material actualizado"); q("mMt").value = "";
     } catch (x) { msg("No se pudo guardar: " + (x && x.message || "sin conexión"), true); }
     finally { q("mSave").disabled = false; }
   });
-  document.getElementById("vMat").addEventListener("click", () => { sups(); setVista("mat"); });
-  unidad(); sups(); renderMat();
+  /* Informe en Excel: en teléfono se comparte directo a WhatsApp; en PC se descarga y se abre WhatsApp Web */
+  q("mXls").addEventListener("click", async () => {
+    if (!MATS.length) { toast("No hay material registrado."); return; }
+    if (!window.XLSX) { toast("Preparando el Excel… toca otra vez en un momento."); cargarXLSX().catch(e => toast(e.message, 5000)); return; }
+    const fp = q("mF").value, l = MATS.filter(x => !fp || x.p === fp).slice().sort((a, b) => ordenP(a.p) - ordenP(b.p) || a.s.localeCompare(b.s) || a.m.localeCompare(b.m) || a.mm - b.mm);
+    const d = new Date(), hoy = d.toLocaleDateString("es-GT"), fn = `Material_disponible_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.xlsx`;
+    const ws = XLSX.utils.json_to_sheet(l.map(x => ({ "Proceso": x.p, "Supervisor": x.s, "Material": x.m, "Dimensión": x.dim, "Diámetro": x.d, "Diámetro (mm)": x.mm, "Metros disponibles": +(+x.mt).toFixed(2), "Actualizado": x.f ? fmtDT(x.f) : "" })));
+    ws["!cols"] = [16, 34, 18, 12, 10, 12, 18, 16].map(w => ({ wch: w })); ws["!autofilter"] = { ref: ws["!ref"] };
+    const res = {}; l.forEach(x => { const k = x.p + "|" + x.m; res[k] = (res[k] || 0) + (+x.mt || 0); });
+    const ws2 = XLSX.utils.json_to_sheet(Object.entries(res).map(([k, v]) => ({ "Proceso": k.split("|")[0], "Material": k.split("|")[1], "Metros totales": +v.toFixed(2) })));
+    ws2["!cols"] = [16, 18, 16].map(w => ({ wch: w }));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws2, "Resumen"); XLSX.utils.book_append_sheet(wb, ws, "Detalle");
+    const file = new File([XLSX.write(wb, { type: "array", bookType: "xlsx" })], fn, { type: XLSX_MIME });
+    const porP = {}; l.forEach(x => { (porP[x.p] = porP[x.p] || {})[x.m] = ((porP[x.p] || {})[x.m] || 0) + (+x.mt || 0); });
+    const texto = `*MATERIAL DISPONIBLE* · ${hoy}${fp ? " · " + fp : ""}\n` + Object.entries(porP).map(([p, o]) => `\n*${p}*\n` + Object.entries(o).map(([m, v]) => `• ${m}: ${v.toFixed(2)} m`).join("\n")).join("\n") + `\n\nDetalle en el Excel adjunto.`;
+    if (esMovil && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], text: texto }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    const u = URL.createObjectURL(file), a = document.createElement("a"); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+    abrirWA("", texto); toast("📎 Se descargó el Excel: en WhatsApp elige el chat y adjúntalo con el clip.", 10000);
+  });
+  document.getElementById("vMat").addEventListener("click", () => { sups(); setVista("mat"); cargarXLSX().catch(() => {}); });
+  llenar(); otros(); sups(); renderMat();
+  if (ui.vista === "mat") cargarXLSX().catch(() => {});
 })();
 
 /* ---------- conexión ---------- */
@@ -1627,13 +1746,13 @@ render();
     const espera = ms => new Promise(ok => setTimeout(ok, ms));
     guardarSolicitudRemoto = async sol => {
       let res = null, err = null;
-      for (let i = 0; i < 3 && !res; i++) { try { res = await post({ tipo: "solicitud", aviso: sol.aviso, solicitud: sol }); } catch(e) { err = e; await espera(1500 * (i + 1)); } }
+      for (let i = 0; i < 3 && !res; i++) { try { res = await post({ tipo: "solicitud", solicitud: sol }); } catch(e) { err = e; await espera(1500 * (i + 1)); } }
       if (!res) throw err || new Error("sin conexión");
       return res;
     };
     guardarMaterialRemoto = async m => {
       let res = null, err = null;
-      for (let i = 0; i < 3 && !res; i++) { try { res = await post({ tipo: "material", material: m }); } catch(e) { err = e; await espera(1500 * (i + 1)); } }
+      for (let i = 0; i < 3 && !res; i++) { try { res = await post({ tipo: "material", material: m, pin }); } catch(e) { err = e; await espera(1500 * (i + 1)); } }
       if (!res) throw err || new Error("sin conexión");
       return res;
     };
@@ -1710,10 +1829,11 @@ render();
         if (Array.isArray(r.avisos)) {
           ultimaLista = Date.now();
           const f = r.avisos.map(x => x.a + x.n + (x.pe || "")).join("|");
-          if (r.avisos.length && f !== firma) { firma = f; rebuildData(r.avisos); }
+          if (f !== firma) { firma = f; rebuildData(r.avisos); }   // también si la hoja quedó vacía
         }
         if (Array.isArray(r.mat)) { MATS = r.mat; if (ui.vista === "mat" && window.renderMat) renderMat(); }
         if (r.per) aplicarPersonal(r.per);
+        if (r.listas && window.aplicarListas) aplicarListas(r.listas);
         aplicarFilas(r.rows); schedule();
         try { localStorage.setItem("prio.cache", JSON.stringify({ avisos: ALLAV, rows: r.rows })); } catch(e){}
         fallos = 0; syncMsg("Actualizado " + hora());
