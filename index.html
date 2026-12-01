@@ -296,7 +296,7 @@ details.group[open] .caret{transform:rotate(90deg)}
 
 .vistas button#vMat[aria-pressed="true"]{border-color:#3d5a73;background:#3d5a73;color:#fff}
 .sol.mat{border-color:#3d5a73} .sol.mat h2,.sol.mat legend{color:#3d5a73}
-.mat .unit{display:flex;gap:6px} .mat .unit input,.mat .unit select{flex:1} .mat .unit select.un{flex:0 0 92px}
+.mat .unit{display:flex;gap:6px} .mat .unit input,.mat .unit select{flex:1} .mat .unit select.un{flex:0 0 96px}
 .mtab{width:100%;border-collapse:collapse;font-size:14px}
 .mtab th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#3d5a73;background:#eef2f6;padding:8px;border-bottom:2px solid #3d5a73}
 .mtab td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
@@ -394,6 +394,8 @@ details.group[open] .caret{transform:rotate(90deg)}
 .mtools label{flex:0 1 240px}
 .mpriv{grid-column:1/-1;font-size:13.5px;color:var(--muted);background:var(--panel2);border:1px dashed var(--line);border-radius:6px;padding:8px 10px}
 .mat .otro{margin-top:4px}
+.xlsbox{background:#e8f6ec;border:2px solid #25a244;border-radius:8px;padding:10px 12px;font-size:14px;display:flex;flex-direction:column;gap:8px}
+.xlsbox .xsteps{display:flex;flex-wrap:wrap;gap:8px} .xlsbox small{color:#2e5a3a}
 @media (max-width:560px){
   .wabtns .btn{flex:1 1 100%;min-width:0}
   .mtab th:nth-child(5),.mtab td:nth-child(5){display:none}
@@ -456,6 +458,23 @@ details.group[open] .caret{transform:rotate(90deg)}
   .cncreq button{flex:1 1 auto}
   .cierre .pie .btn{flex:1 1 100%;text-align:center}
 }
+
+/* ---- Bordes más marcados ---- */
+:root{--line:#b4c4b9}
+details.group{border:2px solid #a9bcae;border-left:6px solid var(--brand)}
+details.group[open]>summary{border-bottom:2px solid #a9bcae}
+.row{border-top:2px solid #c9d6cd}
+.work{border:2px solid #b4c4b9}
+.est{border:2px solid #b4c4b9} .est button+button{border-left:1.5px solid #b4c4b9}
+.circ{border:1.5px dashed #a9bcae}
+.tools,.banner{border:2px solid #c3d1c7}
+select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,.capform input,.capform select,.capform textarea{border-width:1.5px;border-color:#a9bcae}
+.opts button{border-width:2px;border-color:#b4c4b9}
+.cierre{border-width:2.5px}
+.kpi{border-width:1.5px}
+.sol{border-width:2.5px} .sol fieldset{border:1.5px solid #b4c4b9}
+.mgrp{border:2px solid #b4c4b9} .mtab td{border-bottom:1.5px solid #d3ddd2}
+.frerow{border-top:1.5px dashed #9fb6cc}
 </style>
 </head>
 <body>
@@ -471,7 +490,7 @@ details.group[open] .caret{transform:rotate(90deg)}
 
   <section class="kpis" aria-label="Resumen">
     <button class="kpi k1" data-k="" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M8 4.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5.5a1 1 0 0 0-1-1h-2"/><path d="M9 11h6M9 15h4"/></svg></span><span class="v" id="k-all">0</span><span class="l">Avisos abiertos</span></button>
-    <button class="kpi k2" data-k="urg" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg></span><span class="v" id="k-urg">0</span><span class="l">Urgentes marcados</span></button>
+    <button class="kpi k2" data-k="alta" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17v.5"/></svg></span><span class="v" id="k-urg">0</span><span class="l">Urgentes<small>solo Alta</small></span></button>
     <button class="kpi k4" data-k="sinmec" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/><path d="M3 3l18 18"/></svg></span><span class="v" id="k-sinmec">0</span><span class="l">Sin mecánico</span></button>
     <button class="kpi k6" data-k="sinest" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="v" id="k-cola">0</span><span class="l">En cola</span></button>
     <button class="kpi k7" data-k="pendiente" type="button"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></span><span class="v" id="k-mat">0</span><span class="l">Necesita material</span></button>
@@ -599,18 +618,17 @@ details.group[open] .caret{transform:rotate(90deg)}
     <datalist id="dlMat"><option value="Acero al carbono"></option><option value="Acero 1045"></option><option value="Acero 4140"></option><option value="Acero inoxidable"></option><option value="Bronce"></option><option value="Aluminio"></option><option value="Hierro fundido"></option><option value="Nylon / teflón"></option><option value="Igual a la muestra"></option></datalist>
   </section>
   <section class="sol mat" id="mat" hidden>
-    <div><h2>Material disponible</h2>
-    <p class="sub">Existencias de barras por proceso y supervisor. Toca un proceso para ver el detalle. El informe en Excel se puede mandar por WhatsApp.</p></div>
+    <div><h2>Material disponible</h2></div>
     <form id="matForm" autocomplete="off" hidden>
       <fieldset><legend>Registrar / actualizar (Líder)</legend>
         <label>Proceso<select id="mP" required></select><input id="mPo" class="otro" maxlength="40" placeholder="Escribe el proceso" hidden></label>
         <label class="w2">Supervisor<select id="mS" required></select></label>
         <label>Material<select id="mM" required></select><input id="mMo" class="otro" maxlength="40" placeholder="Escribe el material" hidden></label>
-        <label>Dimensión (lo que se recibió)<span class="unit"><input id="mDv" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="6" required><select id="mDu" class="un"><option value="pulg">pulg</option><option value="m">m</option><option value="mm">mm</option></select></span></label>
-        <label>Diámetro<span class="unit"><select id="mDp"></select><input id="mDm" type="number" min="1" max="1000" step="0.1" inputmode="decimal" placeholder="mm" hidden><select id="mDiu" class="un"><option value="pulg">pulg</option><option value="mm">mm</option></select></span><input id="mDpo" class="otro" maxlength="12" placeholder='Ej. 1 7/8' hidden></label>
-        <label>Metros disponibles<input id="mMt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" required></label>
+        <label>Tipo de material<select id="mT"></select><input id="mTo" class="otro" maxlength="40" placeholder="Escribe el tipo" hidden></label>
+        <label>Dimensión (lo que se recibió)<span class="unit"><input id="mDv" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="6" required><select id="mDu" class="un"><option value="pulg">" pulg</option><option value="m">m</option><option value="mm">mm</option></select></span></label>
+        <label><span id="mDlbl">Diámetro</span><span class="unit"><select id="mDp"></select><input id="mDm" type="number" min="1" max="1000" step="0.1" inputmode="decimal" placeholder="mm" hidden><select id="mDiu" class="un"><option value="pulg">pulg</option><option value="mm">mm</option></select></span><input id="mDpo" class="otro" maxlength="12" placeholder='Ej. 1 7/8' hidden></label>
+        <label>Disponible<span class="unit"><input id="mMt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" required><select id="mU" class="un"><option value="m">m</option><option value="pulg">" pulg</option><option value="mm">mm</option></select></span></label>
         <div class="w4" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center"><span class="capmsg" id="mMsg"></span><button class="btn" type="reset" id="mReset">Limpiar</button><button class="btn ok" type="submit" id="mSave">Guardar</button></div>
-        <div class="w4 mpriv">Si algo no está en la lista elige <b>Otro (escribir)…</b>: se agrega a la hoja <b>Listas</b> (el maestro) para que quede estándar. También puedes agregarlo directo en esa hoja.</div>
       </fieldset>
     </form>
     <fieldset><legend>Existencias</legend>
@@ -620,6 +638,7 @@ details.group[open] .caret{transform:rotate(90deg)}
         <button class="btn wa" type="button" id="mXls">📊 Enviar informe Excel</button>
       </div>
       <div class="w4 mtot" id="mTot"></div>
+      <div class="w4 xlsbox" id="mXbox" hidden></div>
       <div class="w4" id="mList"></div>
     </fieldset>
   </section>
@@ -977,6 +996,7 @@ function rowVisible(r){
   if (ui.q){ const h = (r.a+" "+r.o+" "+r.e+" "+r.d+" "+(s.mec||"")+" "+(s.mot||"")).toLowerCase(); if (!h.includes(ui.q)) return false; }
   switch (ui.estado){
     case "urg": return nivel(r.a) != null && s.est !== "finalizado";
+    case "alta": return nivel(r.a) === 1 && s.est !== "finalizado";
     case "sinmec": return !s.mec;
     case "sinest": return !s.est;
     case "frep": return s.fre === "pendiente";
@@ -997,7 +1017,7 @@ function render(){
     const hasUrg = pl.all.some(r => nivel(r.a) != null && seg(r.a).est !== "finalizado");
     pl.all.forEach(r => { if (ui.lab && r.l !== ui.lab) return; const s = seg(r.a);
       if (s.est === "finalizado") { kFin++; return; }
-      kAll++; if (nivel(r.a) != null) kUrg++; if (!s.mec) kSinMec++; if (s.est === "proceso") kProc++; if (!s.est) kCola++; if (s.est === "pendiente") kMat++; if (s.est === "pausa") kProc++; });
+      kAll++; if (nivel(r.a) === 1) kUrg++; if (!s.mec) kSinMec++; if (s.est === "proceso") kProc++; if (!s.est) kCola++; if (s.est === "pendiente") kMat++; if (s.est === "pausa") kProc++; });
     if (ui.estado === "sinurg" && (hasUrg || !n)) return;
     const visible = pl.ordered.filter(rowVisible);
     if (!visible.length) return;
@@ -1076,7 +1096,7 @@ function workHtml(r){
         ${s.mec && !MECANICOS.includes(s.mec) ? `<option value="${esc(s.mec)}" selected>${esc(s.mec)}</option>` : ""}
       </select>${quien}</div>
       <div class="wrow"><span class="wl">Estado</span>
-      <div class="est" role="group">${(() => { const no = puedeEstado(r.a, ""); return `<button type="button" data-a="${r.a}" data-v="cola" aria-pressed="${!s.est}"${no ? ` class="lock" title="${no}"` : ""}>En cola</button>`; })()}${Object.keys(EST).map(v => { const no = puedeEstado(r.a, v); return `<button type="button" data-a="${r.a}" data-v="${v}" aria-pressed="${s.est === v}"${no ? ` class="lock" title="${no}"` : ""}>${EST[v]}</button>`; }).join("")}</div>
+      <div class="est" role="group">${fin ? `<button type="button" data-a="${r.a}" data-v="finalizado" aria-pressed="true">Finalizado</button>` : (() => { const no = puedeEstado(r.a, ""); return `<button type="button" data-a="${r.a}" data-v="cola" aria-pressed="${!s.est}"${no ? ` class="lock" title="${no}"` : ""}>En cola</button>`; })() + Object.keys(EST).map(v => { const no = puedeEstado(r.a, v); return `<button type="button" data-a="${r.a}" data-v="${v}" aria-pressed="${s.est === v}"${no ? ` class="lock" title="${no}"` : ""}>${EST[v]}</button>`; }).join("")}</div>
       ${act && s.mec ? `<button type="button" class="relbtn" data-relopen="m:${r.a}">⇄ Pasar a otro técnico</button>` : ""}</div>
       ${s.est === "pendiente" ? `<div class="wrow"><span class="wl">Material</span><input class="mot" id="t-${r.a}" data-a="${r.a}" list="motivos" maxlength="160" placeholder="¿Qué material necesita?" value="${esc(s.mot || "")}" aria-label="Motivo pendiente aviso ${r.a}"></div>` : ""}
       ${s.est === "pausa" ? `<div class="wrow"><span class="wl">Motivo</span><input class="mot" id="t-${r.a}" data-a="${r.a}" list="dlPausa" maxlength="160" placeholder="¿Por qué se detiene? (material, urgencia…)" value="${esc(s.mot || "")}" aria-label="Motivo de pausa aviso ${r.a}"></div>` : ""}
@@ -1466,14 +1486,14 @@ function cierreHtml(r){
   const f = fotos.get(r.a), lid = lidDe(r.n);
   return `<div class="cierre"><div class="ct">✓ Trabajo finalizado</div>
     <div class="fila"><label class="btn"><input type="file" accept="image/*" capture="environment" class="foto" data-fa2="${r.a}">📷 ${f ? "Cambiar foto" : "Tomar foto"}</label>
-    ${f ? `<button type="button" class="btn" data-fquita="${r.a}">✕ Quitar foto</button><img src="${f.url}" alt="Foto del trabajo terminado">` : `<small>Foto del trabajo terminado (opcional, no se guarda)</small>`}</div>
-    <div class="pie"><small>Pedir el cierre del aviso en SAP · enviar por WhatsApp a:</small>
+    ${f ? `<button type="button" class="btn" data-fquita="${r.a}">✕ Quitar foto</button><img src="${f.url}" alt="Foto del trabajo terminado">` : ""}</div>
+    <div class="pie">
       <div class="wabtns">
       ${telDe(r.n) ? `<button type="button" class="btn wa" data-wa="${r.a}" data-dst="sup">👤 ${esc(nomCorto(r.n))}<span>supervisor</span></button>` : ""}
       ${lid ? `<button type="button" class="btn wa" data-wa="${r.a}" data-dst="lid">🔧 ${esc(nomCorto(lid.n) || "Mecánico líder")}<span>mecánico líder</span></button>` : ""}
       <button type="button" class="btn wa2" data-wa="${r.a}" data-dst="grupo">👥 Grupo<span>luego etiqueta @${esc(etiquetaDe(r.n))}</span></button>
       </div>
-      ${telDe(r.n) ? "" : `<span class="nota">Para mandarlo directo al supervisor, agrega su teléfono en la hoja Personal.</span>`}</div></div>`;
+      </div></div>`;
 }
 const esMovil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 const telDe = n => { const t = String(TEL[n] || "").replace(/\D/g, ""); return t ? (t.length === 8 ? "502" + t : t) : ""; };
@@ -1618,7 +1638,8 @@ let guardarSolicitudRemoto = null;
 
 /* ---------- Material disponible ---------- */
 let LISTAS = { procesos: ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "Malezas", "Riegos", "Fertilización", "Siembra", "Implementos", "Control quemas"],
-  materiales: ["Barra sólida", "Barra perforada", "Barra cuadrada", "Barra hexagonal"],
+  materiales: ["Barra sólida", "Barra perforada", "Barra cuadrada", "Barra hexagonal", "Plancha"],
+  tipos: ["Bronce", "Inoxidable", "705", "1045", "1018", "Cromado", "Arguto"],
   diametros: ["1/4", "5/16", "3/8", "7/16", "1/2", "9/16", "5/8", "3/4", "7/8", "1", "1 1/8", "1 1/4", "1 3/8", "1 1/2", "1 5/8", "1 3/4", "2",
     "2 1/4", "2 1/2", "2 3/4", "3", "3 1/4", "3 1/2", "4", "4 1/2", "5", "5 1/2", "6", "7", "8", "9", "10", "12"] };
 try { const L = JSON.parse(store.get("prio.listas") || "null"); if (L && L.procesos) LISTAS = L; } catch(e){}
@@ -1633,31 +1654,34 @@ function cargarXLSX(){
   const q = id => document.getElementById(id), OTRO = "__otro";
   const opt = (l, ph, otro) => (ph ? `<option value="">${ph}</option>` : "") + l.map(x => `<option>${esc(x)}</option>`).join("") + (otro ? `<option value="${OTRO}">Otro (escribir)…</option>` : "");
   const llenar = () => {
-    [["mP", LISTAS.procesos], ["mM", LISTAS.materiales], ["mDp", LISTAS.diametros.map(x => x + '"')]].forEach(([id, l]) => { const s = q(id), v = s.value; s.innerHTML = opt(l, "Elegir…", true); if (v) s.value = v; });
+    [["mP", LISTAS.procesos, "Elegir…"], ["mM", LISTAS.materiales, "Elegir…"], ["mT", LISTAS.tipos || [], "— (sin tipo)"], ["mDp", LISTAS.diametros.map(x => x + '"'), "Elegir…"]].forEach(([id, l, ph]) => { const s = q(id), v = s.value; s.innerHTML = opt(l, ph, true); if (v) s.value = v; });
     const vf = q("mF").value; q("mF").innerHTML = opt(LISTAS.procesos, "Todos"); q("mF").value = vf;
   };
   window.aplicarListas = L => { if (!L || !Array.isArray(L.procesos)) return; LISTAS = L; store.set("prio.listas", JSON.stringify(L)); llenar(); };
   const sups = () => { const s = [...new Set(DATA.map(r => r.n).filter(Boolean))].sort(); const v = q("mS").value;
     q("mS").innerHTML = opt(s, "Elegir…"); if (v && !s.includes(v)) q("mS").insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`); q("mS").value = v; };
-  const otros = () => { q("mPo").hidden = q("mP").value !== OTRO; q("mMo").hidden = q("mM").value !== OTRO;
+  const otros = () => { q("mPo").hidden = q("mP").value !== OTRO; q("mMo").hidden = q("mM").value !== OTRO; q("mTo").hidden = q("mT").value !== OTRO;
+    const matTxt = q("mM").value === OTRO ? q("mMo").value : q("mM").value; q("mDlbl").textContent = /plancha|l[aá]mina/i.test(matTxt) ? "Espesor" : "Diámetro";
     const mm = q("mDiu").value === "mm"; q("mDp").hidden = mm; q("mDm").hidden = !mm; q("mDp").required = !mm; q("mDm").required = mm;
     q("mDpo").hidden = mm || q("mDp").value !== OTRO; };
-  ["mP", "mM", "mDp", "mDiu"].forEach(id => q(id).addEventListener("change", otros));
+  ["mP", "mM", "mT", "mDp", "mDiu"].forEach(id => q(id).addEventListener("change", otros)); q("mMo").addEventListener("input", otros);
+  const dispTxt = x => `${(+x.mt || 0).toLocaleString("es-GT", { maximumFractionDigits: 2 })}${x.u === "pulg" ? '"' : " " + (x.u || "m")}`;
+  const totTxt = l => { const o = {}; l.forEach(x => { const k = x.m + "|" + (x.u || "m"); o[k] = (o[k] || 0) + (+x.mt || 0); });
+    return Object.entries(o).map(([k, v]) => { const [m, u] = k.split("|"); return `<span>${esc(m)}: <b>${dispTxt({ mt: v, u })}</b></span>`; }).join(""); };
   const msg = (m, mal) => { q("mMsg").textContent = m; q("mMsg").style.color = mal ? "#c8352b" : ""; };
   const ordenP = p => { const i = LISTAS.procesos.indexOf(p); return i < 0 ? 999 : i; };
   window.renderMat = () => {
     q("matForm").hidden = !canAssign;
     const fp = q("mF").value, l = MATS.filter(x => !fp || x.p === fp);
-    const tot = {}; l.forEach(x => tot[x.m] = (tot[x.m] || 0) + (+x.mt || 0));
-    q("mTot").innerHTML = Object.keys(tot).length ? `<span><b>Total</b></span>` + Object.entries(tot).map(([m, v]) => `<span>${esc(m)}: <b>${(+v).toFixed(2)} m</b></span>`).join("") : "";
+    q("mTot").innerHTML = l.length ? `<span><b>Total</b></span>` + totTxt(l) : "";
     const procs = [...new Set(l.map(x => x.p))].sort((a, b) => ordenP(a) - ordenP(b) || a.localeCompare(b));
     q("mList").innerHTML = procs.length ? procs.map(p => {
-      const lp = l.filter(x => x.p === p), tp = {}; lp.forEach(x => tp[x.m] = (tp[x.m] || 0) + (+x.mt || 0));
+      const lp = l.filter(x => x.p === p);
       const ss = [...new Set(lp.map(x => x.s))].sort();
       return `<details class="mgrp" data-mk="${esc(p)}"${matOpen.has(p) ? " open" : ""}><summary><span class="car">▶</span><b>${esc(p)}</b>
-        <span class="mtot">${Object.entries(tp).map(([m, v]) => `<span>${esc(m)}: <b>${(+v).toFixed(2)} m</b></span>`).join("")}</span><span class="num">${lp.length} ${lp.length === 1 ? "barra" : "barras"}</span></summary>
-        ${ss.map(s => `<div class="msup"><h4>👤 ${esc(s)}</h4><div class="mtabw"><table class="mtab"><thead><tr><th>Material</th><th>Dimensión</th><th>Diámetro</th><th style="text-align:right">Metros</th><th>Actualizado</th>${canAssign ? "<th></th>" : ""}</tr></thead><tbody>${
-          lp.filter(x => x.s === s).map(x => `<tr class="${+x.mt > 0 ? "" : "cero"}"><td>${esc(x.m)}</td><td>${esc(x.dim)}</td><td>${esc(x.d)}</td><td class="n">${(+x.mt || 0).toFixed(2)}</td><td>${x.f ? fmtDT(x.f) : ""}</td>${canAssign ? `<td><button class="btn" type="button" data-medit="${MATS.indexOf(x)}">Editar</button></td>` : ""}</tr>`).join("")}</tbody></table></div></div>`).join("")}
+        <span class="mtot">${totTxt(lp)}</span><span class="num">${lp.length} ${lp.length === 1 ? "registro" : "registros"}</span></summary>
+        ${ss.map(s => `<div class="msup"><h4>👤 ${esc(s)}</h4><div class="mtabw"><table class="mtab"><thead><tr><th>Material</th><th>Tipo</th><th>Dimensión</th><th>Diám. / Espesor</th><th style="text-align:right">Disponible</th><th>Actualizado</th>${canAssign ? "<th></th>" : ""}</tr></thead><tbody>${
+          lp.filter(x => x.s === s).map(x => `<tr class="${+x.mt > 0 ? "" : "cero"}"><td>${esc(x.m)}</td><td>${esc(x.t || "—")}</td><td>${esc(x.dim)}</td><td>${esc(x.d)}</td><td class="n">${dispTxt(x)}</td><td>${x.f ? fmtDT(x.f) : ""}</td>${canAssign ? `<td><button class="btn" type="button" data-medit="${MATS.indexOf(x)}">Editar</button></td>` : ""}</tr>`).join("")}</tbody></table></div></div>`).join("")}
       </details>`; }).join("")
       : `<div class="empty">Aún no hay material registrado${fp ? " para " + esc(fp) : ""}.</div>`;
   };
@@ -1668,10 +1692,11 @@ function cargarXLSX(){
   q("mList").addEventListener("click", e => {
     const b = e.target.closest("[data-medit]"); if (!b || !canAssign) return; const x = MATS[+b.dataset.medit]; if (!x) return;
     sups(); const sel = (id, v) => { const s = q(id); if (![...s.options].some(o => o.value === v)) s.insertAdjacentHTML("afterbegin", `<option>${esc(v)}</option>`); s.value = v; };
-    sel("mP", x.p); sel("mS", x.s); sel("mM", x.m);
-    const dm = String(x.dim).match(/^([\d.]+)\s*(pulg|m|mm)$/); if (dm) { q("mDv").value = dm[1]; q("mDu").value = dm[2]; }
+    sel("mP", x.p); sel("mS", x.s); sel("mM", x.m); if (x.t) sel("mT", x.t); else q("mT").value = "";
+    const dm = String(x.dim).match(/^([\d.]+)\s*(pulg|"|m|mm)$/); if (dm) { q("mDv").value = dm[1]; q("mDu").value = dm[2] === '"' ? "pulg" : dm[2]; }
+    q("mU").value = x.u || "m";
     if (/"$/.test(x.d)) { q("mDiu").value = "pulg"; sel("mDp", x.d); } else { q("mDiu").value = "mm"; q("mDm").value = parseFloat(x.d) || ""; }
-    otros(); q("mMt").value = x.mt; msg("Editando: cambia los metros y toca Guardar."); q("mat").scrollIntoView({ behavior: "smooth", block: "start" });
+    otros(); q("mMt").value = x.mt; msg("Editando: cambia lo disponible y toca Guardar."); q("mat").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   q("mReset").addEventListener("click", () => setTimeout(() => { otros(); msg(""); }, 0));
   q("matForm").addEventListener("submit", async e => {
@@ -1680,10 +1705,10 @@ function cargarXLSX(){
     if (!guardarMaterialRemoto) { msg("Sin conexión con la hoja de Google.", true); return; }
     const val = (id, idO) => q(id).value === OTRO ? q(idO).value.trim() : q(id).value;
     const pul = q("mDiu").value === "pulg";
-    const m = { proceso: val("mP", "mPo"), supervisor: q("mS").value, material: val("mM", "mMo"),
+    const m = { proceso: val("mP", "mPo"), supervisor: q("mS").value, material: val("mM", "mMo"), tipo: val("mT", "mTo"), unidad: q("mU").value,
       dimension: +q("mDv").value, dimUnidad: q("mDu").value,
-      diametro: pul ? val("mDp", "mDpo").replace(/"$/, "").replace(/\s+/g, " ").trim() : +q("mDm").value, diamUnidad: q("mDiu").value, metros: +q("mMt").value };
-    if (!m.proceso || !m.supervisor || !m.material || !(m.dimension > 0) || !m.diametro || !(m.metros >= 0)) { msg("Completa todos los campos.", true); return; }
+      diametro: pul ? val("mDp", "mDpo").replace(/"$/, "").replace(/\s+/g, " ").trim() : +q("mDm").value, diamUnidad: q("mDiu").value, disponible: q("mMt").value === "" ? NaN : +q("mMt").value };
+    if (!m.proceso || !m.supervisor || !m.material || !(m.dimension > 0) || !m.diametro || !(m.disponible >= 0)) { msg("Completa todos los campos.", true); return; }
     q("mSave").disabled = true; msg("Guardando…");
     try { const r = await guardarMaterialRemoto(m);
       if (!r.ok) { msg(r.error === "pin" ? "Vuelve a entrar como Líder." : (r.error || r.msg || "No se pudo guardar"), true); return; }
@@ -1694,23 +1719,32 @@ function cargarXLSX(){
   /* Informe en Excel: en teléfono se comparte directo a WhatsApp; en PC se descarga y se abre WhatsApp Web */
   q("mXls").addEventListener("click", async () => {
     if (!MATS.length) { toast("No hay material registrado."); return; }
-    if (!window.XLSX) { toast("Preparando el Excel… toca otra vez en un momento."); cargarXLSX().catch(e => toast(e.message, 5000)); return; }
+    if (!window.XLSX) { toast("Preparando el Excel…", 4000); try { await cargarXLSX(); } catch (e) { toast(e.message, 5000); return; } }
     const fp = q("mF").value, l = MATS.filter(x => !fp || x.p === fp).slice().sort((a, b) => ordenP(a.p) - ordenP(b.p) || a.s.localeCompare(b.s) || a.m.localeCompare(b.m) || a.mm - b.mm);
     const d = new Date(), hoy = d.toLocaleDateString("es-GT"), fn = `Material_disponible_${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}.xlsx`;
-    const ws = XLSX.utils.json_to_sheet(l.map(x => ({ "Proceso": x.p, "Supervisor": x.s, "Material": x.m, "Dimensión": x.dim, "Diámetro": x.d, "Diámetro (mm)": x.mm, "Metros disponibles": +(+x.mt).toFixed(2), "Actualizado": x.f ? fmtDT(x.f) : "" })));
-    ws["!cols"] = [16, 34, 18, 12, 10, 12, 18, 16].map(w => ({ wch: w })); ws["!autofilter"] = { ref: ws["!ref"] };
-    const res = {}; l.forEach(x => { const k = x.p + "|" + x.m; res[k] = (res[k] || 0) + (+x.mt || 0); });
-    const ws2 = XLSX.utils.json_to_sheet(Object.entries(res).map(([k, v]) => ({ "Proceso": k.split("|")[0], "Material": k.split("|")[1], "Metros totales": +v.toFixed(2) })));
-    ws2["!cols"] = [16, 18, 16].map(w => ({ wch: w }));
+    const ws = XLSX.utils.json_to_sheet(l.map(x => ({ "Proceso": x.p, "Supervisor": x.s, "Material": x.m, "Tipo de material": x.t || "", "Dimensión": x.dim, "Diámetro / Espesor": x.d, "Diám./Esp. (mm)": x.mm, "Disponible": +(+x.mt).toFixed(2), "Unidad": x.u || "m", "Actualizado": x.f ? fmtDT(x.f) : "" })));
+    ws["!cols"] = [16, 34, 18, 16, 12, 16, 14, 12, 8, 16].map(w => ({ wch: w })); ws["!autofilter"] = { ref: ws["!ref"] };
+    const res = {}; l.forEach(x => { const k = [x.p, x.m, x.t || "", x.u || "m"].join("|"); res[k] = (res[k] || 0) + (+x.mt || 0); });
+    const ws2 = XLSX.utils.json_to_sheet(Object.entries(res).map(([k, v]) => { const [p, m, tp, u] = k.split("|"); return { "Proceso": p, "Material": m, "Tipo": tp, "Disponible total": +v.toFixed(2), "Unidad": u }; }));
+    ws2["!cols"] = [16, 18, 14, 16, 8].map(w => ({ wch: w }));
     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws2, "Resumen"); XLSX.utils.book_append_sheet(wb, ws, "Detalle");
     const file = new File([XLSX.write(wb, { type: "array", bookType: "xlsx" })], fn, { type: XLSX_MIME });
-    const porP = {}; l.forEach(x => { (porP[x.p] = porP[x.p] || {})[x.m] = ((porP[x.p] || {})[x.m] || 0) + (+x.mt || 0); });
-    const texto = `*MATERIAL DISPONIBLE* · ${hoy}${fp ? " · " + fp : ""}\n` + Object.entries(porP).map(([p, o]) => `\n*${p}*\n` + Object.entries(o).map(([m, v]) => `• ${m}: ${v.toFixed(2)} m`).join("\n")).join("\n") + `\n\nDetalle en el Excel adjunto.`;
-    if (esMovil && navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], text: texto }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+    const porP = {}; l.forEach(x => { const o = porP[x.p] = porP[x.p] || {}, k = x.m + (x.t ? " " + x.t : "") + "|" + (x.u || "m"); o[k] = (o[k] || 0) + (+x.mt || 0); });
+    const texto = `*MATERIAL DISPONIBLE* · ${hoy}${fp ? " · " + fp : ""}\n` + Object.entries(porP).map(([p, o]) => `\n*${p}*\n` + Object.entries(o).map(([k, v]) => { const [m, u] = k.split("|"); return `• ${m}: ${dispTxt({ mt: v, u })}`; }).join("\n")).join("\n") + `\n\nDetalle en el Excel adjunto.`;
+    /* 1) Compartir el archivo de verdad (teléfono, y PC con Windows/Chrome que lo permita): aparece WhatsApp en la lista */
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: fn, text: texto }); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
     }
-    const u = URL.createObjectURL(file), a = document.createElement("a"); a.href = u; a.download = fn; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000);
-    abrirWA("", texto); toast("📎 Se descargó el Excel: en WhatsApp elige el chat y adjúntalo con el clip.", 10000);
+    /* 2) Si el navegador no deja adjuntar: se descarga el Excel y se muestran los pasos */
+    const u = URL.createObjectURL(file);
+    const box = q("mXbox"); box.hidden = false;
+    box.innerHTML = `<b>Este navegador no deja adjuntar el Excel directo.</b> Hazlo en 2 pasos:
+      <div class="xsteps"><a class="btn ok" href="${u}" download="${fn}">1 · ⬇ Descargar Excel</a><button type="button" class="btn wa" id="mXwa">2 · Abrir WhatsApp y adjuntar 📎</button><button type="button" class="btn" id="mXx">Cerrar</button></div>
+      <small>En WhatsApp: elige el chat → 📎 → <b>Documento</b> → busca <b>${fn}</b> en Descargas.</small>`;
+    box.querySelector("a").click();
+    q("mXwa").onclick = () => abrirWA("", texto);
+    q("mXx").onclick = () => { box.hidden = true; URL.revokeObjectURL(u); };
   });
   document.getElementById("vMat").addEventListener("click", () => { sups(); setVista("mat"); cargarXLSX().catch(() => {}); });
   llenar(); otros(); sups(); renderMat();
