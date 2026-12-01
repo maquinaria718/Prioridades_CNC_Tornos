@@ -310,7 +310,16 @@ details.group[open] .caret{transform:rotate(90deg)}
 .sol .info.ok{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
 .sol .info.warn{border-color:var(--u2);color:#8a4b00;background:#fff4e6}
 .items{grid-column:1/-1;display:flex;flex-direction:column;gap:10px}
-.item{border:1px solid #e3c6a8;border-left:5px solid #b5651d;border-radius:8px;padding:10px;background:#fffaf4;display:grid;grid-template-columns:70px 90px 1.2fr 1.4fr 90px 1.2fr 1fr;gap:8px;align-items:end}
+.item{border:1px solid #e3c6a8;border-left:5px solid #b5651d;border-radius:8px;padding:10px;background:#fffaf4;display:grid;grid-template-columns:80px 1.3fr 1.4fr 1.2fr 1fr;gap:8px;align-items:end}
+.item .meds{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;background:#fff;border:1.5px dashed #e0b98f;border-radius:8px;padding:8px 10px}
+.item .meds .mg{flex-basis:100%;font-size:12px;font-weight:700;color:#7a3f0d}
+.item .meds label{flex:0 1 150px}
+.item .guia{font-size:12px;text-transform:none;letter-spacing:0;font-weight:500;color:#8a5a2b;margin-top:3px}
+.item .otro{margin-top:4px}
+.frecs{display:flex;flex-direction:column;gap:6px} .frecs .fl{font-size:12px;font-weight:700;color:#b5651d;text-transform:uppercase;letter-spacing:.05em}
+#sFrec{display:flex;flex-wrap:wrap;gap:6px}
+#sFrec .chip{font:inherit;font-size:13.5px;font-weight:600;border:1.5px solid #e0b98f;background:#fff6ec;color:#7a3f0d;border-radius:999px;padding:6px 12px;cursor:pointer}
+#sFrec .chip:hover{background:#b5651d;color:#fff;border-color:#b5651d}
 .item .num{font-family:var(--f-mono);font-weight:700;color:#b5651d;grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
 .item .obs{grid-column:1/-1}
 .item .del{border:0;background:none;color:var(--bad);font-weight:600;cursor:pointer;font:inherit;font-size:13px}
@@ -586,15 +595,15 @@ select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,
 
   <section class="sol" id="sol" hidden>
     <div><h2>Solicitud de trabajo al taller</h2>
-    <p class="sub">Elige el taller, escribe el E.E y detalla cada pieza (cantidad, trabajo, pieza y medida). La <b>Descripción SAP</b> se arma sola. Se guarda en la hoja <b>Solicitudes</b> para Planificación y se envía por WhatsApp.</p></div>
+    <p class="sub">Elige el taller, escribe el E.E y detalla cada pieza. La <b>Descripción SAP</b> se arma sola.</p></div>
     <form id="solForm" autocomplete="off">
       <fieldset><legend>1 · Taller y equipo</legend>
         <label>¿Para qué taller?<select id="sL" required><option value="">Elegir…</option><option value="TORN">Tornos</option><option value="CNC">CNC</option></select></label>
-        <label>E.E (equipo, 6 dígitos)<input id="sE" inputmode="numeric" maxlength="6" pattern="\d{6}" placeholder="100208" required></label>
+        <label>E.E (equipo, 8 dígitos)<input id="sE" inputmode="numeric" maxlength="8" pattern="\d{8}" placeholder="10020089" required></label>
         <label class="w2">Nombre del solicitante<select id="sN" required></select></label>
-        <label>Lo necesita para<input id="sF" type="date"></label>
       </fieldset>
       <fieldset><legend>2 · Qué necesita</legend>
+        <div class="w4 frecs"><span class="fl">⚡ Lo más pedido (toca para llenar):</span><div id="sFrec"></div></div>
         <div class="items" id="sItems"></div>
         <div class="w4"><button class="btn" type="button" id="sAdd">+ Agregar otra pieza</button></div>
       </fieldset>
@@ -602,9 +611,7 @@ select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,
         <label class="w4">Descripción SAP (se arma sola, máx. 40 letras)<input id="sD" maxlength="40" required></label>
         <div class="info" id="sInfo">Elige el taller y llena la pieza: aquí aparece algo como <b>PSAM-TORN-Fabricar 2 fitting de 1x1</b>. Puedes corregirla.</div>
       </fieldset>
-      <fieldset><legend>4 · Referencia y material</legend>
-        <label class="w2">Referencia para fabricar<select id="sR"><option value="">Elegir…</option><option>Entrega pieza de muestra</option><option>Entrega plano / dibujo con medidas</option><option>Medidas escritas en esta solicitud</option><option>Pasar a medir al equipo</option></select></label>
-        <label class="w2">Material lo pone<select id="sM"><option value="">Elegir…</option><option>Taller (bodega)</option><option>Solicitante</option><option>Hay que comprarlo</option></select></label>
+      <fieldset><legend>4 · Notas (opcional)</legend>
         <label class="w4">Notas generales<textarea id="sT" maxlength="400" placeholder="Ej. es para el camión cisterna, urge para el turno de la noche…"></textarea></label>
       </fieldset>
       <div class="acts"><span class="capmsg" id="sMsg"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="reset" id="sReset">Limpiar</button><button class="btn nar" type="submit" id="sSave">Guardar y preparar WhatsApp</button></div></div>
@@ -614,7 +621,7 @@ select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,
       <pre id="sTxt"></pre>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn wa" type="button" id="sWa">Enviar por WhatsApp</button><button class="btn" type="button" id="sCopy">Copiar mensaje</button><button class="btn" type="button" id="sNew">Nueva solicitud</button></div>
     </div>
-    <datalist id="dlPieza"><option value="Nipple"></option><option value="Escamoso"></option><option value="Buje"></option><option value="Pasador"></option><option value="Eje"></option><option value="Tuerca"></option><option value="Tornillo"></option><option value="Arandela"></option><option value="Polea"></option><option value="Flange / brida"></option><option value="Acople"></option><option value="Fitting"></option><option value="Espárrago"></option><option value="Tapón"></option><option value="Camisa"></option><option value="Barra roscada"></option></datalist>
+    <datalist id="dlMed"><option value='3/4"'></option><option value='1/2"'></option><option value='2"'></option><option value='1"'></option><option value='1/4"'></option><option value='1 1/4"'></option><option value='5/8"'></option><option value='1 1/2"'></option><option value='3/8"'></option><option value='1/8"'></option><option value='2 1/2"'></option><option value='3"'></option><option value='4"'></option><option value='6"'></option></datalist><datalist id="dlPieza"><option value="Buje"></option><option value="Pasador"></option><option value="Flange / brida"></option><option value="Candado"></option><option value="Bisagra"></option><option value="Tapón"></option><option value="Eje"></option><option value="Fitting"></option><option value="Base"></option><option value="Barra roscada"></option><option value="Dado"></option><option value="Roldana"></option><option value="Tornillo"></option><option value="Niple"></option><option value="Barra"></option><option value="Pin master"></option><option value="Pin"></option><option value="Camisa"></option><option value="Reducidor"></option><option value="Piso"></option><option value="Tambor"></option><option value="Acople"></option><option value="Pasamuro"></option><option value="Escamoso"></option><option value="Mordaza"></option><option value="Punta"></option><option value="Balancín (valancín)"></option><option value="Tuerca"></option><option value="Oreja"></option><option value="Espárrago"></option><option value="Lámina"></option><option value="Faldón"></option><option value="Pista"></option><option value="Rodo"></option><option value="Pin bola"></option><option value="Arandela"></option><option value="Portaplato"></option><option value="Plato"></option><option value="Polea"></option><option value="Tapadera"></option><option value="Blindaje"></option><option value="Coplín"></option><option value="Eses (S)"></option><option value="Adaptador"></option><option value="Pierna"></option><option value="Tapón hembra"></option><option value="Peineta"></option><option value="Protector"></option><option value="Muñón"></option><option value="Pechera"></option><option value="Almohadilla"></option><option value="Volante"></option><option value="Platina"></option><option value="Cartucho"></option><option value="Base de anclaje"></option><option value="Bufa"></option><option value="Anillo"></option><option value="Gancho"></option><option value="Rodillo"></option><option value="Aro"></option><option value="Canasta"></option><option value="Cuña"></option><option value="Medidor"></option><option value="Disco"></option><option value="Espejo"></option><option value="Ojo"></option><option value="Barbatana"></option><option value="Listón"></option><option value="Instalador"></option><option value="Tubo"></option><option value="Sección"></option><option value="Plancha"></option><option value="Abrazadera"></option><option value="Seguro"></option><option value="Divisor"></option><option value="Tensor"></option><option value="Splock"></option><option value="Segmento"></option><option value="Cargador"></option><option value="Vástago"></option><option value="Espaciador"></option><option value="Brazo"></option><option value="Tornameza"></option><option value="Soporte"></option><option value="Yugo"></option><option value="Perno"></option><option value="Tope"></option><option value="Molino"></option><option value="Fusible"></option><option value="Deflector"></option><option value="Caja"></option><option value="Chasis"></option><option value="Parabrisas"></option><option value="Limpiador"></option><option value="Placa"></option><option value="Guía"></option><option value="Trunio"></option><option value="Inserto"></option><option value="Teja"></option><option value="Grasera"></option><option value="Pitón"></option><option value="Manguera"></option><option value="Refuerzo"></option><option value="Sprocket"></option><option value="Barra cuadrada"></option><option value="Eje propulsor"></option><option value="Codo"></option><option value="Cartabón"></option><option value="Colector"></option><option value="Tablero"></option><option value="Pitoreta"></option><option value="Collarín"></option><option value="Válvula"></option><option value="Boquilla"></option><option value="Corona"></option><option value="Housing"></option><option value="Zapata"></option><option value="Zapato"></option><option value="Florero"></option><option value="Jalador"></option><option value="Freno"></option><option value="Portaclanes"></option><option value="Angular"></option><option value="Machete"></option><option value="Travesía"></option><option value="Cajuela"></option><option value="Aletón"></option><option value="Muñeco"></option><option value="Chumacera"></option><option value="Damper"></option><option value="Tapa"></option><option value="Canoa"></option><option value="Lateral"></option><option value="Shim (laina)"></option><option value="Férula"></option><option value="Tanque"></option><option value="Extensión"></option><option value="Acomodador"></option><option value="Extractor"></option><option value="Diamante"></option><option value="Pivote"></option><option value="Bracket"></option><option value="Émbolo"></option><option value="Piecito"></option><option value="Tolva"></option><option value="Enganche"></option><option value="Bomba"></option><option value="Ficha"></option><option value="Castigador"></option><option value="Piñón"></option><option value="Tubería"></option><option value="Pistilo"></option><option value="Sinfín"></option><option value="Carcasa"></option><option value="Trapecio"></option><option value="Tenedor"></option><option value="Pata"></option><option value="Medialuna"></option><option value="Garra"></option><option value="Probador"></option><option value="Funda"></option><option value="Resorte"></option><option value="King pin"></option><option value="Barrena"></option><option value="Pistón"></option><option value="Capuchón"></option><option value="Amortiguador"></option><option value="Pasamanos"></option><option value="Traba"></option><option value="Perilla"></option><option value="Triángulo"></option><option value="Guarda"></option><option value="Maza"></option><option value="Cincel"></option><option value="Portapeineta"></option><option value="Despuntador"></option><option value="Argollón"></option><option value="Cabeza"></option><option value="Mando"></option><option value="Sello"></option><option value="Aspa"></option><option value="Patón"></option><option value="Paleta"></option><option value="Estrella"></option><option value="Mango"></option></datalist>
     <datalist id="dlMat"><option value="Acero al carbono"></option><option value="Acero 1045"></option><option value="Acero 4140"></option><option value="Acero inoxidable"></option><option value="Bronce"></option><option value="Aluminio"></option><option value="Hierro fundido"></option><option value="Nylon / teflón"></option><option value="Igual a la muestra"></option></datalist>
   </section>
   <section class="sol mat" id="mat" hidden>
@@ -622,12 +629,12 @@ select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,
     <form id="matForm" autocomplete="off" hidden>
       <fieldset><legend>Registrar / actualizar (Líder)</legend>
         <label>Proceso<select id="mP" required></select><input id="mPo" class="otro" maxlength="40" placeholder="Escribe el proceso" hidden></label>
-        <label class="w2">Supervisor<select id="mS" required></select></label>
+        <label class="w2">Supervisor<select id="mS" required></select><input id="mSo" class="otro" maxlength="80" placeholder="NOMBRE COMPLETO" style="text-transform:uppercase" hidden></label>
         <label>Material<select id="mM" required></select><input id="mMo" class="otro" maxlength="40" placeholder="Escribe el material" hidden></label>
         <label>Tipo de material<select id="mT"></select><input id="mTo" class="otro" maxlength="40" placeholder="Escribe el tipo" hidden></label>
-        <label>Dimensión (lo que se recibió)<span class="unit"><input id="mDv" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="6" required><select id="mDu" class="un"><option value="pulg">" pulg</option><option value="m">m</option><option value="mm">mm</option></select></span></label>
+        <label>Dimensión (lo que se recibió)<span class="unit"><input id="mDv" type="text" maxlength="12" placeholder='Ej. 5 1/2' required><select id="mDu" class="un"><option value="pulg">pulg</option><option value="m">m</option><option value="mm">mm</option></select></span></label>
         <label><span id="mDlbl">Diámetro</span><span class="unit"><select id="mDp"></select><input id="mDm" type="number" min="1" max="1000" step="0.1" inputmode="decimal" placeholder="mm" hidden><select id="mDiu" class="un"><option value="pulg">pulg</option><option value="mm">mm</option></select></span><input id="mDpo" class="otro" maxlength="12" placeholder='Ej. 1 7/8' hidden></label>
-        <label>Disponible<span class="unit"><input id="mMt" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" required><select id="mU" class="un"><option value="m">m</option><option value="pulg">" pulg</option><option value="mm">mm</option></select></span></label>
+        <label>Disponible<span class="unit"><input id="mMt" type="text" maxlength="12" placeholder="0" required><select id="mU" class="un"><option value="m">m</option><option value="pulg">pulg</option><option value="mm">mm</option></select></span></label>
         <div class="w4" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center"><span class="capmsg" id="mMsg"></span><button class="btn" type="reset" id="mReset">Limpiar</button><button class="btn ok" type="submit" id="mSave">Guardar</button></div>
       </fieldset>
     </form>
@@ -1546,7 +1553,9 @@ document.getElementById("list").addEventListener("click", e => {
 let guardarSolicitudRemoto = null;
 (function(){
   const q = id => document.getElementById(id);
-  const TRAB = ["Fabricación", "Rectificación", "Reparación", "Roscado", "Barrenado", "Torneado", "Soldadura + maquinado", "Otro"];
+  /* Ordenados por lo que más se repite en el historial de trabajos (4,244 avisos) */
+  const TRAB = ["Fabricación", "Rectificación", "Perforar", "Corte", "Correr rosca", "Avellanar", "Modificación", "Balanceo", "Reparación",
+                "Extraer tornillo quebrado", "Ensamble / armado", "Refrentar", "Rebajar medida"];
   const ROS = ["Sin rosca", "NPT (tubería)", "NPS", "UNC (estándar)", "UNF (fina)", "Métrica", "Igual a muestra"];
   const opts = (l, sel) => l.map(x => `<option${x === sel ? " selected" : ""}>${esc(x)}</option>`).join("");
   let n = 0;
@@ -1554,47 +1563,102 @@ let guardarSolicitudRemoto = null;
     n++; const d = document.createElement("div"); d.className = "item"; d.dataset.i = n;
     d.innerHTML = `<div class="num"><span>Pieza</span><button type="button" class="del">Quitar</button></div>
       <label>Cantidad<input class="iC" type="number" min="1" step="1" inputmode="numeric" required></label>
-      <label>Unidad<select class="iU"><option>pza</option><option>juego</option><option>metro</option></select></label>
-      <label>Trabajo<select class="iT">${opts(TRAB, "Fabricación")}</select></label>
-      <label>Pieza<input class="iP" list="dlPieza" maxlength="60" placeholder="Nipple, buje, eje…" required></label>
-      <label>Medida<input class="iM" maxlength="30" placeholder='1x1, 2", 3/4"…' required></label>
+      <label>Trabajo<select class="iT">${opts(TRAB, "Fabricación")}<option value="__otro">Otro (escribir)…</option></select><input class="iTo otro" maxlength="30" placeholder="Escribe el trabajo" hidden></label>
+      <label>Pieza<input class="iP" list="dlPieza" maxlength="60" placeholder="Elige o escribe: buje, pasador…" required></label>
       <label>Material<input class="iMa" list="dlMat" maxlength="40" placeholder="Acero al carbono"></label>
-      <label>Rosca<select class="iR">${opts(ROS, "Sin rosca")}</select></label>
-      <label class="obs">Medidas / detalle<input class="iO" maxlength="160" placeholder='Largo 6", rosca en ambos extremos, agujero de 3/4"'></label>`;
-    q("sItems").appendChild(d); renumerar(); armarDesc();
+      <label><span class="rlbl">Rosca</span><select class="iR">${opts(ROS, "Sin rosca")}</select></label>
+      <div class="meds"></div>
+      <label class="obs">Medidas / detalle<input class="iO" maxlength="160" placeholder="Escribe aquí las medidas y detalles"><span class="guia">Guía: largo, diámetro, tipo de rosca, agujeros, chaflanes… Ej. <b>Largo 6", rosca en ambos extremos, agujero de 3/4"</b></span></label>`;
+    q("sItems").appendChild(d); pintarMedidas(d); renumerar(); armarDesc();
   };
+  /* Medidas según la pieza:
+     H = hueca (buje, camisa, roldana…): Ø interno, Ø externo, largo · rosca interna
+     D = disco / flange: Ø externo, Ø interno, espesor
+     S = sólida (pasador, eje, pin, tornillo…): Ø externo, largo · rosca externa
+     P = plancha / corte CNC (lámina, base, oreja…): largo, ancho, espesor
+     O = otras: medida externa (largo opcional) */
+  const GRUPO = {"buje":"H","pasador":"S","flange / brida":"D","candado":"O","bisagra":"O","tapón":"S","eje":"S","fitting":"H","base":"P","barra roscada":"S","dado":"O","roldana":"H","tornillo":"S","niple":"H","barra":"S","pin master":"S","pin":"S","camisa":"H","reducidor":"H","piso":"P","tambor":"H","acople":"H","pasamuro":"H","escamoso":"H","mordaza":"O","punta":"S","balancín (valancín)":"O","tuerca":"H","oreja":"P","espárrago":"S","lámina":"P","faldón":"P","pista":"H","rodo":"H","pin bola":"S","arandela":"H","portaplato":"O","plato":"D","polea":"H","tapadera":"P","blindaje":"P","coplín":"H","eses (s)":"O","adaptador":"H","pierna":"O","tapón hembra":"S","peineta":"P","protector":"P","muñón":"S","pechera":"P","almohadilla":"O","volante":"H","platina":"P","cartucho":"H","base de anclaje":"P","bufa":"H","anillo":"H","gancho":"O","rodillo":"H","aro":"H","canasta":"O","cuña":"P","medidor":"O","disco":"D","espejo":"P","ojo":"O","barbatana":"P","listón":"P","instalador":"O","tubo":"H","sección":"O","plancha":"P","abrazadera":"H","seguro":"O","divisor":"O","tensor":"O","splock":"O","segmento":"O","cargador":"O","vástago":"S","espaciador":"H","brazo":"O","tornameza":"O","soporte":"O","yugo":"O","perno":"S","tope":"O","molino":"O","fusible":"O","deflector":"P","caja":"O","chasis":"O","parabrisas":"O","limpiador":"O","placa":"P","guía":"O","trunio":"S","inserto":"H","teja":"P","grasera":"S","pitón":"S","manguera":"H","refuerzo":"P","sprocket":"D","barra cuadrada":"S","eje propulsor":"S","codo":"H","cartabón":"P","colector":"O","tablero":"P","pitoreta":"O","collarín":"H","válvula":"O","boquilla":"H","corona":"D","housing":"H","zapata":"P","zapato":"O","florero":"O","jalador":"O","freno":"O","portaclanes":"O","angular":"P","machete":"P","travesía":"P","cajuela":"O","aletón":"P","muñeco":"O","chumacera":"H","damper":"O","tapa":"P","canoa":"P","lateral":"P","shim (laina)":"P","férula":"H","tanque":"O","extensión":"S","acomodador":"O","extractor":"O","diamante":"P","pivote":"S","bracket":"P","émbolo":"S","piecito":"O","tolva":"P","enganche":"O","bomba":"O","ficha":"O","castigador":"O","piñón":"D","tubería":"H","pistilo":"S","sinfín":"S","carcasa":"O","trapecio":"P","tenedor":"O","pata":"O","medialuna":"P","garra":"O","probador":"O","funda":"H","resorte":"O","king pin":"S","barrena":"S","pistón":"S","capuchón":"O","amortiguador":"O","pasamanos":"S","traba":"O","perilla":"O","triángulo":"P","guarda":"P","maza":"H","cincel":"S","portapeineta":"P","despuntador":"O","argollón":"H","cabeza":"O","mando":"O","sello":"H","aspa":"P","patón":"O","paleta":"P","estrella":"P","mango":"O","juego de bujes":"H","angular":"P","lámina":"P"};
+  const grupoDe = p => { const k = String(p || "").trim().toLowerCase(); if (GRUPO[k]) return GRUPO[k];
+    if (/buje|bushing|camisa|roldana|arandela|niple|nipple|fitt?ing|acople|tuerca|reducidor|pasamuro|cartucho|bufa|polea|rodillo|aro\b/.test(k)) return "H";
+    if (/flange|flansh|brida|disco|plato/.test(k)) return "D";
+    if (/pasador|\bpin|eje|tornillo|esp[aá]rrago|punta|tap[oó]n|mu[nñ][oó]n|perno|barra/.test(k)) return "S";
+    if (/l[aá]mina|plancha|platina|base|oreja|fald[oó]n|peineta|blindaje|tapadera|list[oó]n|piso|cu[nñ]a|[aá]ngulo|angular/.test(k)) return "P";
+    return "O"; };
+  const CAMPOS = { H: [["mi", "Ø interno"], ["me", "Ø externo"], ["ml", "Largo"]], D: [["me", "Ø externo"], ["mi", "Ø interno"], ["mes", "Espesor"]],
+    S: [["me", "Ø externo"], ["ml", "Largo"]], P: [["ml", "Largo"], ["ma", "Ancho"], ["mes", "Espesor"]], O: [["me", "Medida externa"], ["ml", "Largo (opcional)"]] };
+  const NOMG = { H: "Pieza hueca", D: "Disco / flange", S: "Pieza sólida", P: "Plancha / corte", O: "Medida" };
+  const pintarMedidas = d => {
+    const g = grupoDe(d.querySelector(".iP").value), box = d.querySelector(".meds");
+    if (box.dataset.g === g) return;
+    const prev = {}; box.querySelectorAll("input").forEach(i => prev[i.dataset.k] = i.value);
+    box.dataset.g = g;
+    box.innerHTML = `<span class="mg">📏 ${NOMG[g]}</span>` + CAMPOS[g].map(([k, l]) => `<label>${l}<input class="mm" data-k="${k}" list="dlMed" maxlength="14" placeholder='ej. 1 1/2"' value="${esc(prev[k] || "")}"></label>`).join("");
+    d.querySelector(".rlbl").textContent = g === "H" ? "Rosca interna" : g === "S" ? "Rosca externa" : "Rosca";
+  };
+  const pulgada = v => { v = String(v || "").trim(); return /^(\d+(\.\d+)?|\d+ \d+\/\d+|\d+\/\d+)$/.test(v) ? v + '"' : v; };
+  const medidasDe = d => { const g = d.querySelector(".meds").dataset.g || "O", v = {}; d.querySelectorAll(".meds input").forEach(i => v[i.dataset.k] = pulgada(i.value));
+    const falta = CAMPOS[g].filter(([k, l]) => !/opcional/.test(l) && !v[k]).map(([, l]) => l);
+    let largo = "", corto = "";
+    if (g === "H") { largo = [v.mi && "Ø int " + v.mi, v.me && "Ø ext " + v.me, v.ml && "largo " + v.ml].filter(Boolean).join(" x "); corto = [v.mi, v.me, v.ml].filter(Boolean).join("x"); }
+    else if (g === "D") { largo = [v.me && "Ø ext " + v.me, v.mi && "Ø int " + v.mi, v.mes && "esp " + v.mes].filter(Boolean).join(" x "); corto = [v.me, v.mi, v.mes].filter(Boolean).join("x"); }
+    else if (g === "S") { largo = [v.me && "Ø " + v.me, v.ml && "largo " + v.ml].filter(Boolean).join(" x "); corto = [v.me, v.ml].filter(Boolean).join("x"); }
+    else if (g === "P") { largo = [v.ml, v.ma, v.mes].filter(Boolean).join(" x ") + (v.mes ? " (largo x ancho x espesor)" : ""); corto = [v.ml, v.ma, v.mes].filter(Boolean).join("x"); }
+    else { largo = [v.me, v.ml && "largo " + v.ml].filter(Boolean).join(" x "); corto = [v.me, v.ml].filter(Boolean).join("x"); }
+    return { largo, corto: corto.replace(/"/g, '"'), falta };
+  };
+  q("sItems").addEventListener("input", e => { const it = e.target.closest(".item"); if (it && e.target.classList.contains("iP")) pintarMedidas(it); }, true);
+  q("sItems").addEventListener("change", e => { if (e.target.classList.contains("mm")) e.target.value = pulgada(e.target.value); }, true);
   const renumerar = () => [...q("sItems").children].forEach((d, i) => { d.querySelector(".num span").textContent = "Pieza " + (i + 1); d.querySelector(".del").hidden = q("sItems").children.length === 1; });
   q("sItems").addEventListener("click", e => { if (e.target.classList.contains("del")) { e.target.closest(".item").remove(); renumerar(); armarDesc(); } });
   /* Descripción SAP: PSAM-CNC- / PSAM-TORN- + verbo + cantidad + pieza + medida (máx. 40) */
-  const VERBO = { "Fabricación": "Fabricar", "Rectificación": "Rectificar", "Reparación": "Reparar", "Roscado": "Roscar", "Barrenado": "Barrenar", "Torneado": "Tornear", "Soldadura + maquinado": "Soldar y maquinar", "Otro": "" };
+  const VERBO = { "Fabricación": "Fabricar", "Rectificación": "Rectificar", "Perforar": "Perforar", "Corte": "Cortar", "Correr rosca": "Correr rosca",
+    "Avellanar": "Avellanar", "Modificación": "Modificar", "Balanceo": "Balancear", "Reparación": "Reparar", "Extraer tornillo quebrado": "Extraer",
+    "Ensamble / armado": "Ensamblar", "Refrentar": "Refrentar", "Rebajar medida": "Rebajar" };
   let descManual = false;
   const descAuto = () => {
-    const L = q("sL").value; if (!L) return "";
+    const L = q("sL").value;
     const it = leerItems()[0] || {}, n = q("sItems").children.length;
-    const cuerpo = [VERBO[it.trabajo] || "", it.cant || "", it.pieza || "", it.medida ? "de " + it.medida : ""].filter(Boolean).join(" ") + (n > 1 ? " y otras" : "");
-    return ("PSAM-" + L + "-" + cuerpo).replace(/\s+/g, " ").trim().slice(0, 40);
+    const cuerpo = [VERBO[it.trabajo] || it.trabajo || "", it.cant || "", it.pieza || "", it.medCorta ? "de " + it.medCorta : ""].filter(Boolean).join(" ") + (n > 1 ? " y otras" : "");
+    if (!cuerpo.trim()) return "";
+    return ((L ? "PSAM-" + L + "-" : "") + cuerpo).replace(/\s+/g, " ").trim().slice(0, 40);
   };
   const armarDesc = () => { if (!descManual) q("sD").value = descAuto(); };
   q("sD").addEventListener("input", () => { descManual = q("sD").value !== descAuto(); });
   q("sL").addEventListener("change", () => { const v = q("sD").value; if (descManual && v && !/^PSAM-(CNC|TORN)-/.test(v)) q("sD").value = ("PSAM-" + q("sL").value + "-" + v).slice(0, 40); else armarDesc(); });
-  q("sItems").addEventListener("input", armarDesc); q("sItems").addEventListener("change", armarDesc);
-  q("sE").addEventListener("input", () => { q("sE").value = q("sE").value.replace(/\D/g, "").slice(0, 6); });
+  q("sItems").addEventListener("input", armarDesc);
+  q("sItems").addEventListener("change", e => { const s = e.target.closest(".iT"); if (s) { const o = s.parentElement.querySelector(".iTo"); o.hidden = s.value !== "__otro"; if (!o.hidden) o.focus(); } armarDesc(); });
+  q("sE").addEventListener("input", () => { q("sE").value = q("sE").value.replace(/\D/g, "").slice(0, 8); });
   q("sAdd").addEventListener("click", addItem);
-  const llenarNombres = () => { const v = q("sN").value; q("sN").innerHTML = `<option value="">Elegir…</option>` + NAMES.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join(""); };
+  /* Lo más pedido según el historial de 4,244 avisos: un toque llena trabajo y pieza */
+  const FREC = { TORN: [["Fabricación", "Buje"], ["Fabricación", "Pasador"], ["Rectificación", "Candado"], ["Rectificación", "Pin master"], ["Fabricación", "Bisagra"], ["Fabricación", "Dado"],
+      ["Fabricación", "Pin"], ["Fabricación", "Fitting"], ["Rectificación", "Eje propulsor"], ["Fabricación", "Tapón"], ["Fabricación", "Juego de bujes"], ["Fabricación", "Brida"],
+      ["Fabricación", "Niple"], ["Fabricación", "Pasamuro"], ["Fabricación", "Roldana"], ["Fabricación", "Reducidor"], ["Fabricación", "Cartucho"], ["Perforar", "Base"]],
+    CNC: [["Corte", "Lámina"], ["Corte", "Piso"], ["Fabricación", "Base"], ["Fabricación", "Base de anclaje"], ["Fabricación", "Flange"], ["Fabricación", "Faldón"], ["Fabricación", "Oreja"], ["Fabricación", "Peineta"], ["Fabricación", "Blindaje"], ["Corte", "Platina"]] };
+  const pintarFrec = () => { const L = q("sL").value, l = L ? FREC[L] : FREC.TORN.slice(0, 10).concat(FREC.CNC.slice(0, 5));
+    q("sFrec").innerHTML = l.map(([tr, pz]) => `<button type="button" class="chip" data-tr="${esc(tr)}" data-pz="${esc(pz)}">${esc((VERBO[tr] || tr) + " " + pz.toLowerCase())}</button>`).join(""); };
+  q("sFrec").addEventListener("click", e => { const b = e.target.closest("button[data-pz]"); if (!b) return;
+    if (!q("sL").value) q("sL").value = FREC.CNC.some(([a, p]) => a === b.dataset.tr && p === b.dataset.pz) && !FREC.TORN.some(([a, p]) => a === b.dataset.tr && p === b.dataset.pz) ? "CNC" : "TORN";
+    let it = [...q("sItems").children].find(d => !d.querySelector(".iP").value.trim()); if (!it) { addItem(); it = q("sItems").lastElementChild; }
+    const s = it.querySelector(".iT"); s.value = TRAB.includes(b.dataset.tr) ? b.dataset.tr : "__otro"; it.querySelector(".iTo").hidden = s.value !== "__otro"; if (s.value === "__otro") it.querySelector(".iTo").value = b.dataset.tr;
+    it.querySelector(".iP").value = b.dataset.pz; pintarMedidas(it); pintarFrec(); armarDesc(); it.querySelector(".iC").focus(); });
+  q("sL").addEventListener("change", pintarFrec);
+  const llenarNombres = () => { const v = q("sN").value, l = [...new Set([...NAMES, ...(window.PER_SUP || [])])].sort((a, b) => a.localeCompare(b, "es"));
+    q("sN").innerHTML = `<option value="">Elegir…</option>` + l.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join(""); };
+  q("sN").addEventListener("focus", llenarNombres); q("sN").addEventListener("mousedown", llenarNombres);
   const info = (t, c) => { const i = q("sInfo"); i.textContent = t; i.className = "info" + (c ? " " + c : ""); };
-  const leerItems = () => [...q("sItems").children].map(d => ({ cant: d.querySelector(".iC").value, unidad: d.querySelector(".iU").value, trabajo: d.querySelector(".iT").value,
-    pieza: d.querySelector(".iP").value.trim(), medida: d.querySelector(".iM").value.trim(), material: d.querySelector(".iMa").value.trim(), rosca: d.querySelector(".iR").value, obs: d.querySelector(".iO").value.trim() }));
+  const leerItems = () => [...q("sItems").children].map(d => ({ cant: d.querySelector(".iC").value, unidad: "", trabajo: d.querySelector(".iT").value === "__otro" ? d.querySelector(".iTo").value.trim() : d.querySelector(".iT").value,
+    pieza: d.querySelector(".iP").value.trim(), medida: medidasDe(d).largo, medCorta: medidasDe(d).corto, falta: medidasDe(d).falta, material: d.querySelector(".iMa").value.trim(),
+    rosca: d.querySelector(".iR").value === "Sin rosca" ? "Sin rosca" : d.querySelector(".rlbl").textContent + ": " + d.querySelector(".iR").value, obs: d.querySelector(".iO").value.trim() }));
   const fmtF = s => s ? s.split("-").reverse().join("/") : "";
   const armarTexto = s => {
     const L = [`*SOLICITUD DE TRABAJO · ${s.taller === "CNC" ? "CNC" : "Tornos"}*`, `Folio: ${s.folio}`, ``, `*E.E:* ${s.equipo}`, `*Descripción SAP:* ${s.descripcion}`,
-      `*Solicitante:* ${s.solicitante}${s.para ? ` · *Para:* ${fmtF(s.para)}` : ""}`, ``, `*Detalle (texto largo):*`];
+      `*Solicitante:* ${s.solicitante}`, ``, `*Detalle (texto largo):*`];
     s.items.forEach((it, i) => {
-      L.push(`${i + 1}) ${it.cant} ${it.unidad} · ${it.trabajo} de ${it.pieza}${it.medida ? " " + it.medida : ""}`);
-      const x = [it.material && `Material: ${it.material}`, it.rosca && it.rosca !== "Sin rosca" && `Rosca: ${it.rosca}`, it.obs].filter(Boolean);
+      L.push(`${i + 1}) ${it.cant} · ${it.trabajo} de ${it.pieza}${it.medida ? " " + it.medida : ""}`);
+      const x = [it.material && `Material: ${it.material}`, it.rosca && it.rosca !== "Sin rosca" && it.rosca, it.obs].filter(Boolean);
       if (x.length) L.push(`   ${x.join(" · ")}`);
     });
-    L.push(``, `*Referencia:* ${s.referencia}`, `*Material lo pone:* ${s.materialPone}`);
-    if (s.notas) L.push(`*Notas:* ${s.notas}`);
+    if (s.notas) L.push(``, `*Notas:* ${s.notas}`);
     return L.filter((x, i, a) => !(x === "" && a[i - 1] === "")).filter(x => x !== null).join("\n");
   };
   let ultimo = "";
@@ -1603,17 +1667,17 @@ let guardarSolicitudRemoto = null;
     const msg = (t, err) => { q("sMsg").textContent = t; q("sMsg").className = "capmsg" + (err ? " err" : ""); };
     if (!q("sL").value) return msg("Elige si es para CNC o Tornos.", true);
     const ee = q("sE").value.replace(/\D/g, "");
-    if (ee.length !== 6) return msg("El E.E debe tener 6 números.", true);
+    if (ee.length !== 8) return msg("El E.E debe tener 8 números.", true);
     if (!q("sN").value) return msg("Elige quién solicita.", true);
     const items = leerItems();
-    if (items.some(it => !it.cant || !it.pieza || !it.medida)) return msg("Cada pieza necesita cantidad, pieza y medida.", true);
+    if (items.some(it => !it.cant || !it.pieza)) return msg("Cada pieza necesita cantidad y pieza.", true);
+    const sinMed = items.findIndex(it => it.falta.length); if (sinMed >= 0) return msg(`Pieza ${sinMed + 1}: falta ${items[sinMed].falta.join(", ")}.`, true);
     if (!/^PSAM-(CNC|TORN)-./.test(q("sD").value)) return msg("La descripción SAP debe empezar con PSAM-CNC- o PSAM-TORN-.", true);
-    if (!q("sR").value) return msg("Indica la referencia: muestra, plano o medidas.", true);
-    if (!q("sM").value) return msg("Indica quién pone el material.", true);
+    if (items.some(it => !it.trabajo)) return msg("Escribe el trabajo de cada pieza.", true);
     const d = new Date(), p = x => String(x).padStart(2, "0");
     const s = { folio: `SOL-${d.getFullYear() % 100}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}-${ee.slice(-4)}`,
-      taller: q("sL").value, equipo: ee, descripcion: q("sD").value.trim(), solicitante: q("sN").value, para: q("sF").value,
-      items, referencia: q("sR").value, materialPone: q("sM").value, notas: q("sT").value.trim() };
+      taller: q("sL").value, equipo: ee, descripcion: q("sD").value.trim(), solicitante: q("sN").value, para: "",
+      items, referencia: "", materialPone: "", notas: q("sT").value.trim() };
     q("sSave").disabled = true; msg("Guardando…");
     let guardado = false, error = "";
     try { if (guardarSolicitudRemoto) { const r = await guardarSolicitudRemoto(s); guardado = !!(r && r.ok); if (!guardado) error = (r && r.error) || "error"; } else error = "sin conexión con la hoja"; }
@@ -1632,15 +1696,15 @@ let guardarSolicitudRemoto = null;
   q("sNew").addEventListener("click", limpiar);
   q("sReset").addEventListener("click", e => { e.preventDefault(); limpiar(); });
   document.getElementById("vSol").addEventListener("click", () => { llenarNombres(); setVista("sol"); });
-  llenarNombres(); addItem();
+  llenarNombres(); addItem(); pintarFrec();
 })();
 
 
 /* ---------- Material disponible ---------- */
 let LISTAS = { procesos: ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "Malezas", "Riegos", "Fertilización", "Siembra", "Implementos", "Control quemas"],
   materiales: ["Barra sólida", "Barra perforada", "Barra cuadrada", "Barra hexagonal", "Plancha"],
-  tipos: ["Bronce", "Inoxidable", "705", "1045", "1018", "Cromado", "Arguto"],
-  diametros: ["1/4", "5/16", "3/8", "7/16", "1/2", "9/16", "5/8", "3/4", "7/8", "1", "1 1/8", "1 1/4", "1 3/8", "1 1/2", "1 5/8", "1 3/4", "2",
+  tipos: ["Bronce", "705", "1045", "1016", "Arguto", "Inoxidable", "Aluminio"],
+  diametros: ["1/8", "3/16", "1/4", "5/16", "3/8", "7/16", "1/2", "9/16", "5/8", "3/4", "7/8", "1", "1 1/8", "1 1/4", "1 3/8", "1 1/2", "1 5/8", "1 3/4", "2",
     "2 1/4", "2 1/2", "2 3/4", "3", "3 1/4", "3 1/2", "4", "4 1/2", "5", "5 1/2", "6", "7", "8", "9", "10", "12"] };
 try { const L = JSON.parse(store.get("prio.listas") || "null"); if (L && L.procesos) LISTAS = L; } catch(e){}
 let MATS = [], guardarMaterialRemoto = null;
@@ -1653,19 +1717,26 @@ function cargarXLSX(){
 (() => {
   const q = id => document.getElementById(id), OTRO = "__otro";
   const opt = (l, ph, otro) => (ph ? `<option value="">${ph}</option>` : "") + l.map(x => `<option>${esc(x)}</option>`).join("") + (otro ? `<option value="${OTRO}">Otro (escribir)…</option>` : "");
+  const valFr = s => String(s).trim().split(/\s+/).reduce((t, p) => { const f = p.split("/"); return t + (f.length === 2 ? +f[0] / +f[1] : +p || 0); }, 0);
   const llenar = () => {
-    [["mP", LISTAS.procesos, "Elegir…"], ["mM", LISTAS.materiales, "Elegir…"], ["mT", LISTAS.tipos || [], "— (sin tipo)"], ["mDp", LISTAS.diametros.map(x => x + '"'), "Elegir…"]].forEach(([id, l, ph]) => { const s = q(id), v = s.value; s.innerHTML = opt(l, ph, true); if (v) s.value = v; });
+    [["mP", LISTAS.procesos, "Elegir…"], ["mM", LISTAS.materiales, "Elegir…"], ["mT", LISTAS.tipos || [], "— (sin tipo)"], ["mDp", LISTAS.diametros.slice().sort((a, b) => valFr(a) - valFr(b)).map(x => x + '"'), "Elegir…"]].forEach(([id, l, ph]) => { const s = q(id), v = s.value; s.innerHTML = opt(l, ph, true); if (v) s.value = v; });
     const vf = q("mF").value; q("mF").innerHTML = opt(LISTAS.procesos, "Todos"); q("mF").value = vf;
   };
   window.aplicarListas = L => { if (!L || !Array.isArray(L.procesos)) return; LISTAS = L; store.set("prio.listas", JSON.stringify(L)); llenar(); };
   const sups = () => { const s = [...new Set(DATA.map(r => r.n).filter(Boolean))].sort(); const v = q("mS").value;
-    q("mS").innerHTML = opt(s, "Elegir…"); if (v && !s.includes(v)) q("mS").insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`); q("mS").value = v; };
-  const otros = () => { q("mPo").hidden = q("mP").value !== OTRO; q("mMo").hidden = q("mM").value !== OTRO; q("mTo").hidden = q("mT").value !== OTRO;
+    q("mS").innerHTML = opt(s, "Elegir…", true); if (v && v !== OTRO && !s.includes(v)) q("mS").insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`); q("mS").value = v; };
+  const otros = () => { q("mPo").hidden = q("mP").value !== OTRO; q("mSo").hidden = q("mS").value !== OTRO;
+    q("mDv").placeholder = q("mDu").value === "pulg" ? "Ej. 5 1/2" : "Ej. 6"; q("mMt").placeholder = q("mU").value === "pulg" ? "Ej. 12 3/4" : "0"; q("mMo").hidden = q("mM").value !== OTRO; q("mTo").hidden = q("mT").value !== OTRO;
     const matTxt = q("mM").value === OTRO ? q("mMo").value : q("mM").value; q("mDlbl").textContent = /plancha|l[aá]mina/i.test(matTxt) ? "Espesor" : "Diámetro";
     const mm = q("mDiu").value === "mm"; q("mDp").hidden = mm; q("mDm").hidden = !mm; q("mDp").required = !mm; q("mDm").required = mm;
     q("mDpo").hidden = mm || q("mDp").value !== OTRO; };
-  ["mP", "mM", "mT", "mDp", "mDiu"].forEach(id => q(id).addEventListener("change", otros)); q("mMo").addEventListener("input", otros);
-  const dispTxt = x => `${(+x.mt || 0).toLocaleString("es-GT", { maximumFractionDigits: 2 })}${x.u === "pulg" ? '"' : " " + (x.u || "m")}`;
+  ["mP", "mS", "mM", "mT", "mDp", "mDiu", "mDu", "mU"].forEach(id => q(id).addEventListener("change", otros));
+  q("mSo").addEventListener("input", () => { q("mSo").value = q("mSo").value.toUpperCase(); });
+  /* números con fracción para pulgadas: 5 1/2 · 3/4 · 6 · 5.5 */
+  const numPulg = s => { s = String(s || "").replace(/"/g, "").replace(/,/g, ".").replace(/\s+/g, " ").trim(); if (!s) return NaN;
+    if (!/^(\d+(\.\d+)?|\d+ \d+\/\d+|\d+\/\d+)$/.test(s)) return NaN; return s.split(" ").reduce((t, p) => { const f = p.split("/"); return t + (f.length === 2 ? +f[0] / +f[1] : +p); }, 0); }; q("mMo").addEventListener("input", otros);
+  const frac = v => { const e = Math.floor(v + 1e-9), r = Math.round((v - e) * 16); if (!r) return String(e); if (r === 16) return String(e + 1); let n = r, d = 16; while (n % 2 === 0) { n /= 2; d /= 2; } return (e ? e + " " : "") + n + "/" + d; };
+  const dispTxt = x => x.u === "pulg" ? frac(+x.mt || 0) + '"' : `${(+x.mt || 0).toLocaleString("es-GT", { maximumFractionDigits: 2 })} ${x.u || "m"}`;
   const totTxt = l => { const o = {}; l.forEach(x => { const k = x.m + "|" + (x.u || "m"); o[k] = (o[k] || 0) + (+x.mt || 0); });
     return Object.entries(o).map(([k, v]) => { const [m, u] = k.split("|"); return `<span>${esc(m)}: <b>${dispTxt({ mt: v, u })}</b></span>`; }).join(""); };
   const msg = (m, mal) => { q("mMsg").textContent = m; q("mMsg").style.color = mal ? "#c8352b" : ""; };
@@ -1695,6 +1766,7 @@ function cargarXLSX(){
     sel("mP", x.p); sel("mS", x.s); sel("mM", x.m); if (x.t) sel("mT", x.t); else q("mT").value = "";
     const dm = String(x.dim).match(/^([\d.]+)\s*(pulg|"|m|mm)$/); if (dm) { q("mDv").value = dm[1]; q("mDu").value = dm[2] === '"' ? "pulg" : dm[2]; }
     q("mU").value = x.u || "m";
+    const dmP = String(x.dim).match(/^(.+)"$/); if (dmP) { q("mDv").value = dmP[1]; q("mDu").value = "pulg"; }
     if (/"$/.test(x.d)) { q("mDiu").value = "pulg"; sel("mDp", x.d); } else { q("mDiu").value = "mm"; q("mDm").value = parseFloat(x.d) || ""; }
     otros(); q("mMt").value = x.mt; msg("Editando: cambia lo disponible y toca Guardar."); q("mat").scrollIntoView({ behavior: "smooth", block: "start" });
   });
@@ -1705,10 +1777,16 @@ function cargarXLSX(){
     if (!guardarMaterialRemoto) { msg("Sin conexión con la hoja de Google.", true); return; }
     const val = (id, idO) => q(id).value === OTRO ? q(idO).value.trim() : q(id).value;
     const pul = q("mDiu").value === "pulg";
-    const m = { proceso: val("mP", "mPo"), supervisor: q("mS").value, material: val("mM", "mMo"), tipo: val("mT", "mTo"), unidad: q("mU").value,
-      dimension: +q("mDv").value, dimUnidad: q("mDu").value,
-      diametro: pul ? val("mDp", "mDpo").replace(/"$/, "").replace(/\s+/g, " ").trim() : +q("mDm").value, diamUnidad: q("mDiu").value, disponible: q("mMt").value === "" ? NaN : +q("mMt").value };
-    if (!m.proceso || !m.supervisor || !m.material || !(m.dimension > 0) || !m.diametro || !(m.disponible >= 0)) { msg("Completa todos los campos.", true); return; }
+    const sup = q("mS").value === OTRO ? q("mSo").value.trim().replace(/\s+/g, " ").toUpperCase() : q("mS").value;
+    if (q("mS").value === OTRO && sup.split(" ").length < 3) { msg("Escribe el nombre completo del supervisor.", true); return; }
+    const dimV = q("mDu").value === "pulg" ? numPulg(q("mDv").value) : +String(q("mDv").value).replace(",", ".");
+    const dispV = q("mU").value === "pulg" ? numPulg(q("mMt").value) : (q("mMt").value.trim() === "" ? NaN : +String(q("mMt").value).replace(",", "."));
+    if (!(dimV > 0)) { msg(q("mDu").value === "pulg" ? 'Dimensión inválida: escribe como 6, 5 1/2 o 3/4' : "Dimensión inválida.", true); return; }
+    if (!(dispV >= 0)) { msg(q("mU").value === "pulg" ? 'Disponible inválido: escribe como 12, 5 1/2 o 3/4' : "Disponible inválido.", true); return; }
+    const m = { proceso: val("mP", "mPo"), supervisor: sup, material: val("mM", "mMo"), tipo: val("mT", "mTo"), unidad: q("mU").value,
+      dimension: q("mDu").value === "pulg" ? q("mDv").value.replace(/"/g, "").replace(/\s+/g, " ").trim() : dimV, dimUnidad: q("mDu").value,
+      diametro: pul ? val("mDp", "mDpo").replace(/"$/, "").replace(/\s+/g, " ").trim() : +q("mDm").value, diamUnidad: q("mDiu").value, disponible: Math.round(dispV * 1000) / 1000 };
+    if (!m.proceso || !m.supervisor || !m.material || !m.diametro) { msg("Completa todos los campos.", true); return; }
     q("mSave").disabled = true; msg("Guardando…");
     try { const r = await guardarMaterialRemoto(m);
       if (!r.ok) { msg(r.error === "pin" ? "Vuelve a entrar como Líder." : (r.error || r.msg || "No se pudo guardar"), true); return; }
