@@ -1,5 +1,5 @@
 // Siempre busca la versión más nueva; si no hay internet, abre la última guardada.
-const CACHE = "prioridades-v42";
+const CACHE = "prioridades-v43";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "index.html", "manifest.webmanifest", "icon-192.png"]))); });
 self.addEventListener("activate", e => { e.waitUntil(self.clients.claim()); });
 self.addEventListener("fetch", e => {
