@@ -558,7 +558,7 @@ select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,
       <label class="lbl" for="fper">Periodo</label>
       <select id="fper"><option value="">Todos</option></select>
     </div>
-    <div class="field">
+    <div class="field" hidden style="display:none">
       <label class="lbl" for="estado">Mostrar</label>
       <select id="estado">
         <option value="">Todos los avisos</option>
@@ -623,7 +623,7 @@ select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,
       <fieldset><legend>1 · Taller y equipo</legend>
         <label>¿Para qué taller?<select id="sL" required><option value="">Elegir…</option><option value="TORN">Tornos</option><option value="CNC">CNC</option></select></label>
         <label>E.E (equipo, 8 dígitos)<input id="sE" inputmode="numeric" maxlength="8" pattern="\d{8}" placeholder="10020089" required></label>
-        <label class="w2">Nombre de supervisor<select id="sN" required></select></label>
+        <label class="w2">Nombre de supervisor<select id="sN" required></select><input id="sNo" class="otro" maxlength="80" placeholder="NOMBRE COMPLETO DEL SUPERVISOR" style="text-transform:uppercase" hidden></label>
       </fieldset>
       <fieldset><legend>2 · Qué necesita</legend>
         <div class="w4 frecs" style="display:none"><span class="fl">⚡ Lo más pedido (toca para llenar):</span><div id="sFrec"></div></div>
@@ -1183,8 +1183,8 @@ let servidorPromueve = false;
 const DEV = (() => { let d = store.get("prio.dev"); if (!d) { d = Math.random().toString(36).slice(2, 10); store.set("prio.dev", d); } return d; })();
 function altaActiva(sup, salvo){ return DATA.find(x => x.n === sup && x.a !== salvo && nivel(x.a) === 1 && seg(x.a).est !== "finalizado"); }
 function bloqueoUrg(a){ const p = props.get(a); return p && p.dev && p.dev !== DEV && !canAssign; }
-function escribirUrg(a, nv, dev, msg){
-  const body = nv == null ? null : { orden: nv, by: uid, dev: dev || DEV, at: Date.now() };
+function escribirUrg(a, nv, dev, msg, at){
+  const body = nv == null ? null : { orden: nv, by: uid, dev: dev || DEV, at: at || Date.now() };
   const m = new Map(props); body ? m.set(a, body) : m.delete(a); props = m;
   commit("propuestas/" + a, body, msg);
 }
@@ -1194,7 +1194,10 @@ function setProp(a, v){
   if (nv === 1) {
     const r = DATA.find(x => x.a === a), otra = r && altaActiva(r.n, a);
     if (otra && !canAssign) { toast(`Este supervisor ya tiene una urgencia Alta (aviso ${otra.a}). Finalízala o pide al Líder que la cambie.`); return; }
-    if (otra) escribirUrg(otra.a, 2, props.get(otra.a)?.dev, `Aviso ${otra.a} pasa a Media`);
+    if (otra) {   // la Alta anterior baja a Media pero queda PRIMERA de las medias (2º lugar)
+      const ts = DATA.filter(x => x.n === r.n && x.a !== otra.a && nivel(x.a) === 2 && seg(x.a).est !== "finalizado").map(x => props.get(x.a)?.at || Date.now());
+      escribirUrg(otra.a, 2, props.get(otra.a)?.dev, `Aviso ${otra.a} pasa a Media (queda 2º)`, Math.min(Date.now(), ...ts) - 1000);
+    }
   }
   escribirUrg(a, nv, null, nv == null ? "Urgencia quitada" : `Urgencia ${NIV[nv]} marcada`); render();
 }
@@ -1754,13 +1757,25 @@ let guardarSolicitudRemoto = null;
     "Revisión / evaluación": "Revisar", "Calzar": "Calzar", "Tornear / maquinar": "Tornear", "Encamisar": "Encamisar", "Mandrinar": "Mandrinar", "Prensar": "Prensar",
     "Ajuste": "Ajustar", "Centrado": "Centrar", "Agrandar agujero": "Agrandar", "Atornillar": "Atornillar", "Pulir": "Pulir", "Vaciado": "Vaciar", "Alineación": "Alinear",
     "Lubricar": "Lubricar", "Desinstalación": "Desinstalar", "Reconstrucción": "Reconstruir", "Diseño": "Diseñar" };
-  /* Descripción SAP (resumen de 40 letras, no se edita): PSAM-TORN-Fabricar 1 Fitting de 1"x1 1/4" */
+  /* Descripción SAP (resumen de máx. 40 letras, no se edita): pone lo más importante y agrega detalles mientras quepan, sin cortar palabras */
+  const ROS_C = { "NPT (Rosca para tubería)": "NPT", "UNC Ordinaria": "UNC", "UNF (Rosca fina)": "UNF", "Milimétrica fina": "rosca mm fina", "Milimétrica ordinaria": "rosca mm" };
+  const MAT_C = { "Inoxidable": "inox", "Hierro fundido": "H.fundido", "Aluminio": "alum." };
   const descAuto = () => {
     const L = q("sL").value, its = [...q("sItems").children], d = its[0];
     if (!d || !d.querySelector(".iP").value.trim()) return "";
-    const tr = trabajoDe(d), m = medidasDe(d);
-    const cuerpo = [VERBO[tr] || tr || "", d.querySelector(".iC").value || "", d.querySelector(".iP").value.trim(), m.corto ? "de " + m.corto : ""].filter(Boolean).join(" ") + (its.length > 1 ? " y otras" : "");
-    return ((L ? "PSAM-" + L + "-" : "PSAM-…-") + cuerpo).replace(/\s+/g, " ").trim().slice(0, 40);
+    const tr = trabajoDe(d), m = medidasDe(d), v = m.v, ros = d.querySelector(".iR").value, rc = ROS_C[ros] || "", mat = materialDe(d);
+    let txt = ((L ? "PSAM-" + L + "-" : "PSAM-…-") + [VERBO[tr] || tr || "", d.querySelector(".iC").value || "", plural(d.querySelector(".iP").value.trim(), d.querySelector(".iC").value)].filter(Boolean).join(" ")).replace(/\s+/g, " ");
+    const extra = [];
+    if (m.corto) extra.push("de " + m.corto);
+    if (m.g === "F" && v.mh) extra.push(v.mh.replace("Macho", "M").replace("macho", "M").replace("Hembra", "H").replace("hembra", "H").replace(/ /g, ""));
+    if (its.length > 1) extra.push("y otras");
+    if (m.g === "S") { if (v.rp && v.rp !== "Sin rosca") extra.push(v.rp === "Ambas puntas" ? "rosca 2 puntas" : v.rp === "Una punta" ? "rosca 1 punta" : "roscado"); if (rc) extra.push(rc);
+      if (v.gra) extra.push("c/grasera"); if (v.buj) extra.push("c/buje"); if (v.seg) extra.push("c/seguro"); }
+    else { if (rc) extra.push(m.g === "H" ? "rosca int " + rc : rc); if (v.gra) extra.push("c/grasera"); if (v.agn) extra.push(`c/${v.agn} agujeros`); }
+    if (mat) extra.push(MAT_C[mat] || mat.toLowerCase());
+    if (txt.length > 40) return txt.slice(0, 40).replace(/\s+\S*$/, "");
+    extra.forEach(x => { if ((txt + " " + x).length <= 40) txt += " " + x; });
+    return txt;
   };
   const armarDesc = () => { [...q("sItems").children].forEach(armarTrabajo); q("sD").value = descAuto(); };
   q("sL").addEventListener("change", armarDesc);
@@ -1797,7 +1812,10 @@ let guardarSolicitudRemoto = null;
     it.querySelector(".iP").value = b.dataset.pz; pintarMedidas(it); pintarFrec(); armarDesc(); it.querySelector(".iC").focus(); });
   q("sL").addEventListener("change", pintarFrec);
   const llenarNombres = () => { const v = q("sN").value, l = [...new Set([...NAMES, ...(window.PER_SUP || [])])].sort((a, b) => a.localeCompare(b, "es"));
-    q("sN").innerHTML = `<option value="">Elegir…</option>` + l.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join(""); };
+    q("sN").innerHTML = `<option value="">Elegir…</option>` + l.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join("") + `<option value="__otro"${v === "__otro" ? " selected" : ""}>Otro (escribir)…</option>`; };
+  q("sN").addEventListener("change", () => { q("sNo").hidden = q("sN").value !== "__otro"; if (!q("sNo").hidden) q("sNo").focus(); });
+  q("sNo").addEventListener("input", () => { const p = q("sNo").selectionStart; q("sNo").value = q("sNo").value.toUpperCase(); q("sNo").setSelectionRange(p, p); });
+  const supervisorSol = () => q("sN").value === "__otro" ? q("sNo").value.trim().replace(/\s+/g, " ").toUpperCase() : q("sN").value;
   q("sN").addEventListener("focus", llenarNombres); q("sN").addEventListener("mousedown", llenarNombres);
   const leerItems = () => [...q("sItems").children].map(d => ({ cant: d.querySelector(".iC").value, unidad: "", trabajo: d.querySelector(".iT").value === "__otro" ? d.querySelector(".iTo").value.trim() : d.querySelector(".iT").value,
     pieza: d.querySelector(".iP").value.trim(), medida: medidasDe(d).largo, medCorta: medidasDe(d).corto, falta: medidasDe(d).falta, material: materialDe(d),
@@ -1820,7 +1838,7 @@ let guardarSolicitudRemoto = null;
     if (!q("sL").value) return msg("Elige si es para CNC o Tornos.", true);
     const ee = q("sE").value.replace(/\D/g, "");
     if (ee.length !== 8) return msg("El E.E debe tener 8 números.", true);
-    if (!q("sN").value) return msg("Elige el nombre del supervisor.", true);
+    if (!supervisorSol()) return msg(q("sN").value === "__otro" ? "Escribe el nombre del supervisor." : "Elige el nombre del supervisor.", true);
     const items = leerItems();
     if (items.some(it => !it.cant || !it.pieza)) return msg("Cada pieza necesita cantidad y pieza.", true);
     const sinMed = items.findIndex(it => it.falta.length); if (sinMed >= 0) return msg(`Pieza ${sinMed + 1}: falta ${items[sinMed].falta.join(", ")}.`, true);
@@ -1828,7 +1846,7 @@ let guardarSolicitudRemoto = null;
     if (items.some(it => !it.trabajo)) return msg("Escribe el trabajo de cada pieza.", true);
     const d = new Date(), p = x => String(x).padStart(2, "0");
     const s = { folio: `SOL-${d.getFullYear() % 100}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}-${ee.slice(-4)}`,
-      taller: q("sL").value, equipo: ee, descripcion: q("sD").value.trim(), solicitante: q("sN").value, para: "",
+      taller: q("sL").value, equipo: ee, descripcion: q("sD").value.trim(), solicitante: supervisorSol(), para: "",
       items, referencia: "", materialPone: "", notas: "" };
     q("sSave").disabled = true; msg("Guardando…");
     let guardado = false, error = "";
@@ -1846,7 +1864,7 @@ let guardarSolicitudRemoto = null;
   });
   q("sWa").addEventListener("click", () => abrirWA("", ultimo));
   q("sCopy").addEventListener("click", async () => { try { await navigator.clipboard.writeText(ultimo); toast("Mensaje copiado"); } catch (e) { toast("No se pudo copiar"); } });
-  const limpiar = () => { q("solForm").reset(); q("sItems").innerHTML = ""; addItem(); q("solForm").hidden = false; q("sOk").hidden = true; };
+  const limpiar = () => { q("solForm").reset(); q("sNo").hidden = true; q("sItems").innerHTML = ""; addItem(); q("solForm").hidden = false; q("sOk").hidden = true; };
   q("sNew").addEventListener("click", limpiar);
   q("sReset").addEventListener("click", e => { e.preventDefault(); limpiar(); });
   document.getElementById("vSol").addEventListener("click", () => { llenarNombres(); setVista("sol"); });
