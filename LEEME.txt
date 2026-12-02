@@ -1,0 +1,42 @@
+BOT DE WHATSAPP - etiquetas reales (@ en verde) en el grupo "Trabajos tornos"
+============================================================================
+
+QUE HACE
+- En la app, el lider toca "🤖 Enviar al grupo: etiqueta automatica".
+- El mensaje queda en la hoja "EnviosWhatsApp" (Pendiente).
+- Este bot lo publica en el grupo en menos de 1 minuto, con la foto, etiquetando:
+    * Primera linea: a los de Planificacion que se marcaron en la app.
+    * Ultima linea: al supervisor del aviso (siempre).
+  Busca a cada persona por su NUMERO de la hoja Personal, no importa con que nombre la tenga guardada cada celular.
+- La app muestra "✓ Enviado al grupo con etiquetas" cuando ya salio.
+
+LO QUE NECESITAS
+1. Un numero de WhatsApp para el bot (de preferencia un chip solo para esto) que este DENTRO del grupo "Trabajos tornos".
+2. Una computadora que se quede encendida con internet (Windows).
+3. Node.js version LTS: https://nodejs.org (instalar con "Siguiente, Siguiente").
+
+INSTALAR (una sola vez)
+1. Copia esta carpeta "bot_whatsapp" a la computadora (por ejemplo en Documentos).
+2. Abre config.json con el Bloc de notas y revisa:
+     "apiUrl" : el link de tu Apps Script (el mismo /exec de la app)
+     "clave"  : TornosBot2026 (igual que BOT_CLAVE en el Apps Script)
+     "grupo"  : Trabajos tornos (nombre exacto del grupo)
+3. Doble clic en INICIAR_BOT.bat. La primera vez instala (tarda unos minutos).
+4. Sale un codigo QR. En el celular del bot: WhatsApp > Dispositivos vinculados > Vincular un dispositivo > escanea.
+5. Cuando diga "Bot conectado" y "Grupo encontrado", ya esta listo. Deja la ventana abierta (puedes minimizarla).
+   La sesion queda guardada: la proxima vez no pide QR.
+
+PARA QUE ARRANQUE SOLO AL PRENDER LA PC
+Win + R > escribe  shell:startup  > Enter > pega ahi un ACCESO DIRECTO a INICIAR_BOT.bat
+
+SI ALGO FALLA
+- "No encuentro el grupo": el bot muestra la lista de grupos; copia el nombre exacto en config.json.
+- "la clave no es igual": revisa clave en config.json y BOT_CLAVE en el Apps Script.
+- "No estan en el grupo: 502...": esa persona no esta en el grupo o su numero en la hoja Personal esta mal.
+- Pide QR otra vez: borra la carpeta "sesion" y vuelve a escanear.
+- La hoja EnviosWhatsApp muestra cada envio: Pendiente / Enviado / Error y el detalle.
+
+IMPORTANTE
+Este bot usa WhatsApp Web (no es la API oficial de Meta, que no deja entrar a grupos ya existentes con mas de 8 personas).
+WhatsApp puede bloquear numeros que mandan mensajes masivos; para pocos mensajes al dia a un solo grupo el riesgo es bajo,
+pero por eso se recomienda un chip solo para el bot.
