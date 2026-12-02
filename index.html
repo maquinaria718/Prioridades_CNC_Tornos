@@ -701,8 +701,8 @@ const NONE = "__none";
 const key = n => n || NONE;
 let ALLKEYS = [...NAMES, NONE];
 const EST = { pendiente:"Necesita material", proceso:"En proceso", pausa:"En pausa", finalizado:"Finalizado" };
-let TEL = {}, TAG = {}, LID = {}, PLAN = [];   // hoja Personal: teléfonos, nombre para etiquetar, mecánico líder del supervisor
-function aplicarPersonal(p, guardar){ if (!p) return; window.PER_SUP = p.sup || []; if (Array.isArray(p.tec) && p.tec.length) MECANICOS = p.tec; TEL = p.tel || {}; TAG = p.tag || {}; LID = p.lid || {}; PLAN = Array.isArray(p.plan) ? p.plan : []; if (guardar !== false) store.set("prio.personal", JSON.stringify(p)); }
+let TEL = {}, LID = {}, PLAN = [];   // hoja Personal: teléfonos, mecánico líder del supervisor, Planificación
+function aplicarPersonal(p, guardar){ if (!p) return; window.PER_SUP = p.sup || []; if (Array.isArray(p.tec) && p.tec.length) MECANICOS = p.tec; TEL = p.tel || {}; LID = p.lid || {}; PLAN = Array.isArray(p.plan) ? p.plan : []; if (guardar !== false) store.set("prio.personal", JSON.stringify(p)); }
 try { aplicarPersonal(JSON.parse(store.get("prio.personal") || "null"), false); } catch(e){}
 const relAbierto = new Set();   // formularios "Pasar a otro técnico" abiertos
 const relPre = new Map();       // técnico preseleccionado en el formulario
@@ -1502,12 +1502,12 @@ function cierreHtml(r){
     ${f ? `<button type="button" class="btn" data-fquita="${r.a}">✕ Quitar foto</button><img src="${f.url}" alt="Foto del trabajo terminado">` : ""}</div>
     <div class="pie">
       <div class="wabtns">
-      <button type="button" class="btn wa${paso2 ? " hecho" : ""}" data-wa="${r.a}" data-dst="grupo">👥 ${paso2 ? "✓ " : "1 · "}Grupo con etiquetas<span>${[...PLAN.map(x => "@" + x.tag), "@" + etiquetaDe(r.n)].map(esc).join(" · ")}</span></button>
+      <button type="button" class="btn wa${paso2 ? " hecho" : ""}" data-wa="${r.a}" data-dst="grupo">👥 ${paso2 ? "✓ " : "1 · "}Grupo con etiquetas<span>${tagsGrupo(r).length ? tagsGrupo(r).map(x => "@" + x.tag + " " + nomCorto(x.n)).map(esc).join(" · ") : "sin teléfonos en la hoja Personal"}</span></button>
       ${telDe(r.n) ? `<button type="button" class="btn wa${paso2 ? " siguiente" : " wa2"}" data-wa="${r.a}" data-dst="sup">👤 ${paso2 ? "2 · " : ""}Personal de ${esc(nomCorto(r.n))}<span>supervisor · sin etiqueta</span></button>` : ""}
       ${PLAN.filter(x => x.tel).map((x, i) => `<button type="button" class="btn wa2" data-wa="${r.a}" data-dst="plan${i}">📋 ${esc(nomCorto(x.n))}<span>Planificación · sin etiqueta</span></button>`).join("")}
       ${lid ? `<button type="button" class="btn wa2" data-wa="${r.a}" data-dst="lid">🔧 ${esc(nomCorto(lid.n) || "Mecánico líder")}<span>mecánico líder · sin etiqueta</span></button>` : ""}
       </div>
-      ${paso2 ? ayudaEtiquetaHtml([...PLAN.map(x => ({ nom: x.tag, tel: x.tel, rol: "Planificación" })), { nom: etiquetaDe(r.n), tel: telDe(r.n), rol: "Supervisor" }]) : ""}
+      ${paso2 ? ayudaEtiquetaHtml(tagsGrupo(r)) : ""}
       </div></div>`;
 }
 const enGrupo = new Set();   // avisos ya mandados al grupo (para mostrar el paso 2: personal)
@@ -1525,7 +1525,10 @@ function fotoPng(file){
     c.width = Math.round(bm.width * k); c.height = Math.round(bm.height * k); c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height); c.toBlob(b => ok(b), "image/png"); }));
 }
 function bajarFoto(a, f){ const l = document.createElement("a"); l.href = f.url; l.download = "aviso-" + a + "." + ((f.file.type.split("/")[1] || "jpg").replace("jpeg", "jpg")); document.body.appendChild(l); l.click(); l.remove(); }
-const etiquetaDe = n => TAG[n] || (() => { const p = String(n || "").trim().split(/\s+/), c = x => x ? x[0] + x.slice(1).toLowerCase() : ""; return p.length >= 4 ? c(p[0]) + " " + c(p[2]) : p.length >= 2 ? c(p[0]) + " " + c(p[1]) : c(p[0]); })();
+/* Etiqueta por NÚMERO: @59462425 (no depende de cómo tenga guardado el contacto quien envía) */
+const num8 = tel => String(tel || "").replace(/\D/g, "").replace(/^502(?=\d{8}$)/, "");
+const etiquetaDe = n => telDe(n) ? num8(telDe(n)) : "";
+const tagsGrupo = r => [...PLAN.filter(x => x.tel).map(x => ({ tag: num8(x.tel), n: x.n, rol: "Planificación" })), ...(telDe(r.n) ? [{ tag: num8(telDe(r.n)), n: r.n, rol: "Supervisor" }] : [])];
 const lidDe = n => { const l = LID[n]; return l && l.tel ? { n: l.n, tel: String(l.tel).replace(/\D/g, "").replace(/^(\d{8})$/, "502$1") } : null; };
 /* destino: "sup" = número del supervisor, "lid" = su mecánico líder (sin etiqueta) · "grupo" = elegir chat, con @etiqueta */
 async function mandarCierre(a, destino){
@@ -1534,7 +1537,10 @@ async function mandarCierre(a, destino){
   const tel = destino === "sup" && r ? telDe(r.n) : destino === "lid" && r && lidDe(r.n) ? lidDe(r.n).tel : pl ? String(pl.tel).replace(/\D/g, "").replace(/^(\d{8})$/, "502$1") : "";
   const grupo = destino === "grupo" && r && r.n;
   /* En grupo la etiqueta va al FINAL (donde queda el cursor): solo se borra 1 letra, se vuelve a escribir y se elige el contacto */
-  const texto = `*CERRAR AVISO: ${a}*\n\n${r ? r.d : ""}${r && r.e ? `\nEquipo: ${r.e}` : ""}${r && r.o ? `\nOrden: ${r.o}` : ""}\nMecánico: ${s.mec || "-"}\nFinalizado: ${s.ff ? fmtDT(s.ff) : fmtDT(new Date())}${grupo && PLAN.length ? "\n" + PLAN.map(x => "@" + x.tag).join(" ") + " favor cerrar aviso" : pl ? "\nFavor cerrar aviso en SAP" : ""}\nFavor pasar a recoger el trabajo finalizado${grupo ? " @" + etiquetaDe(r.n) : ""}`;
+  const tagsPlan = grupo ? PLAN.filter(x => x.tel).map(x => "@" + num8(x.tel)).join(" ") : "";
+  /* Primera línea: a quién se le pide cerrar (Planificación etiquetada en el grupo) */
+  const cab = tagsPlan ? `${tagsPlan} Favor cerrar aviso *${a}*` : pl ? `Favor cerrar aviso *${a}*` : `*CERRAR AVISO: ${a}*`;
+  const texto = `${cab}\n\n${r ? r.d : ""}${r && r.e ? `\nEquipo: ${r.e}` : ""}${r && r.o ? `\nOrden: ${r.o}` : ""}\nMecánico: ${s.mec || "-"}\nFinalizado: ${s.ff ? fmtDT(s.ff) : fmtDT(new Date())}\n${grupo && telDe(r.n) ? "@" + num8(telDe(r.n)) + " " : ""}Favor pasar a recoger el trabajo finalizado`;
   if (grupo) {
     enGrupo.add(a); setTimeout(render, 500);
   }
@@ -1553,11 +1559,11 @@ async function mandarCierre(a, destino){
 }
 /* Ayuda fija (no se borra sola) para dejar la etiqueta real en el grupo */
 function ayudaEtiquetaHtml(lista){
-  const num = t => t ? ` (${esc(String(t).replace(/^502/, ""))})` : "";
-  return `<div class="ayudaTag"><b>Para que les llegue la etiqueta en el grupo:</b>
-    <ol><li>En cada <b>@nombre</b> del mensaje pon el cursor al final del nombre, borra la última letra con <b>⌫</b> y vuelve a escribirla.</li>
-    <li>En la lista que sale toca a la persona: queda en <span style="color:#1b7a34;font-weight:700">verde</span>. Luego envía.</li></ol>
-    <div class="quien">${lista.map(x => `<span>• <b>@${esc(x.nom)}</b>${num(x.tel)} <small>${esc(x.rol)}</small></span>`).join("")}</div></div>`;
+  if (!lista.length) return `<div class="ayudaTag"><b>No hay teléfonos para etiquetar.</b> Agrega el teléfono del supervisor y de Planificación en la hoja <b>Personal</b>.</div>`;
+  return `<div class="ayudaTag"><b>Para que les llegue la etiqueta en el grupo (funciona desde cualquier celular):</b>
+    <ol><li>En cada <b>@número</b> del mensaje pon el cursor al final, borra el último número con <b>⌫</b> y vuelve a escribirlo.</li>
+    <li>WhatsApp muestra a la persona de ese número en el grupo: tócala y queda en <span style="color:#1b7a34;font-weight:700">verde</span>. Luego envía.</li></ol>
+    <div class="quien">${lista.map(x => `<span>• <b>@${esc(x.tag)}</b> ${esc(x.n)} <small>${esc(x.rol)}</small></span>`).join("")}</div></div>`;
 }
 document.getElementById("list").addEventListener("change", e => {
   const t = e.target; if (!t.classList.contains("foto")) return;
