@@ -393,6 +393,8 @@ details.group[open] .caret{transform:rotate(90deg)}
 .wabtns .btn span{font-size:11.5px;font-weight:500;opacity:.85}
 .btn.wa2{background:#fff;border:2px solid #25a244;color:#1b7a34}
 .btn.wa.hecho{background:#dff1e5;border-color:#25a244;color:#1b7a34}
+.wsub{font-weight:700;color:#1b5e33;margin:10px 0 4px}
+.btn.wa2.hecho{background:#dff1e5}
 .btn.wa.siguiente{box-shadow:0 0 0 3px #f2b705;animation:latido 1.2s ease-in-out 3}
 @keyframes latido{50%{transform:scale(1.04)}}
 .ayudaTag{flex-basis:100%;margin-top:8px;background:#fff;border:2px solid #25a244;border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.4}
@@ -1496,21 +1498,36 @@ function mecsHtml(){
 }
 function cierreHtml(r){
   if (!canAssign) return "";
-  const f = fotos.get(r.a), lid = lidDe(r.n), paso2 = enGrupo.has(r.a);
+  const f = fotos.get(r.a), lid = lidDe(r.n), env = enviados.get(r.a) || new Set(), tg = tagsGrupo(r);
+  const ok = d => env.has(d) ? " hecho" : "", ck = d => env.has(d) ? "✓ " : "";
+  const pers = personalesDe(r), sig = pers.find(x => !env.has(x.dst));
   return `<div class="cierre"><div class="ct">✓ Trabajo finalizado</div>
     <div class="fila"><label class="btn"><input type="file" accept="image/*" capture="environment" class="foto" data-fa2="${r.a}">📷 ${f ? "Cambiar foto" : "Tomar foto"}</label>
     ${f ? `<button type="button" class="btn" data-fquita="${r.a}">✕ Quitar foto</button><img src="${f.url}" alt="Foto del trabajo terminado">` : ""}</div>
     <div class="pie">
+      <div class="wsub">👥 Al grupo</div>
       <div class="wabtns">
-      <button type="button" class="btn wa${paso2 ? " hecho" : ""}" data-wa="${r.a}" data-dst="grupo">👥 ${paso2 ? "✓ " : "1 · "}Grupo con etiquetas<span>${tagsGrupo(r).length ? tagsGrupo(r).map(x => "@" + x.tag + " " + nomCorto(x.n)).map(esc).join(" · ") : "sin teléfonos en la hoja Personal"}</span></button>
-      ${telDe(r.n) ? `<button type="button" class="btn wa${paso2 ? " siguiente" : " wa2"}" data-wa="${r.a}" data-dst="sup">👤 ${paso2 ? "2 · " : ""}Personal de ${esc(nomCorto(r.n))}<span>supervisor · sin etiqueta</span></button>` : ""}
-      ${PLAN.filter(x => x.tel).map((x, i) => `<button type="button" class="btn wa2" data-wa="${r.a}" data-dst="plan${i}">📋 ${esc(nomCorto(x.n))}<span>Planificación · sin etiqueta</span></button>`).join("")}
-      ${lid ? `<button type="button" class="btn wa2" data-wa="${r.a}" data-dst="lid">🔧 ${esc(nomCorto(lid.n) || "Mecánico líder")}<span>mecánico líder · sin etiqueta</span></button>` : ""}
+      <button type="button" class="btn wa${ok("grupo")}" data-wa="${r.a}" data-dst="grupo">${ck("grupo")}Con @número<span>${tg.length ? tg.map(x => "@" + x.tag + " " + nomCorto(x.n)).map(esc).join(" · ") : "sin teléfonos en la hoja Personal"}</span></button>
+      <button type="button" class="btn wa${ok("garroba")}" data-wa="${r.a}" data-dst="garroba">${ck("garroba")}Termina en @<span>escribes 2 letras y eliges</span></button>
+      <button type="button" class="btn wa${ok("gsin")}" data-wa="${r.a}" data-dst="gsin">${ck("gsin")}Sin @<span>tú etiquetas a mano</span></button>
       </div>
-      ${paso2 ? ayudaEtiquetaHtml(tagsGrupo(r)) : ""}
+      ${pers.length ? `<div class="wsub">👤 A cada uno por separado (sin etiqueta)</div>
+      <div class="wabtns">
+      <button type="button" class="btn wa${sig ? " siguiente" : " hecho"}" data-wa="${r.a}" data-dst="todos">📨 ${sig ? `A todos, uno por uno<span>siguiente: ${esc(nomCorto(sig.n))} (${pers.indexOf(sig) + 1} de ${pers.length})</span>` : `✓ Enviado a todos<span>${pers.length} personas</span>`}</button>
+      ${pers.map(x => `<button type="button" class="btn wa2${ok(x.dst)}" data-wa="${r.a}" data-dst="${x.dst}">${ck(x.dst)}${x.ic} ${esc(nomCorto(x.n))}<span>${x.rol}</span></button>`).join("")}
+      </div>` : ""}
+      ${env.has("grupo") ? ayudaEtiquetaHtml(tg) : env.has("garroba") ? `<div class="ayudaTag"><b>El mensaje termina en @:</b> escribe 2 letras del nombre y toca a la persona (queda en <span style="color:#1b7a34;font-weight:700">verde</span>). Para otra persona escribe @ otra vez.<div class="quien">${tg.map(x => `<span>• ${esc(x.n)} <small>${esc(x.rol)}</small></span>`).join("")}</div></div>` : ""}
       </div></div>`;
 }
-const enGrupo = new Set();   // avisos ya mandados al grupo (para mostrar el paso 2: personal)
+/* Personas a las que se manda directo (sin grupo) */
+function personalesDe(r){
+  const l = [], lid = lidDe(r.n);
+  if (telDe(r.n)) l.push({ dst: "sup", n: r.n, rol: "supervisor", ic: "👤" });
+  PLAN.filter(x => x.tel).forEach((x, i) => l.push({ dst: "plan" + i, n: x.n, rol: "Planificación", ic: "📋" }));
+  if (lid) l.push({ dst: "lid", n: lid.n || "Mecánico líder", rol: "mecánico líder", ic: "🔧" });
+  return l;
+}
+const enviados = new Map();  // aviso -> destinos ya enviados
 const esMovil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
 const telDe = n => { const t = String(TEL[n] || "").replace(/\D/g, ""); return t ? (t.length === 8 ? "502" + t : t) : ""; };
 /* En teléfono abre la app; en computadora abre WhatsApp Web (no necesita la app instalada) */
@@ -1533,17 +1550,17 @@ const lidDe = n => { const l = LID[n]; return l && l.tel ? { n: l.n, tel: String
 /* destino: "sup" = número del supervisor, "lid" = su mecánico líder (sin etiqueta) · "grupo" = elegir chat, con @etiqueta */
 async function mandarCierre(a, destino){
   const r = DATA.find(x => x.a === a), s = seg(a), f = fotos.get(a);
+  if (destino === "todos") { const sig = r && personalesDe(r).find(x => !(enviados.get(a) || new Set()).has(x.dst)); if (!sig) return; destino = sig.dst; }
   const pl = /^plan\d+$/.test(destino) ? PLAN.filter(x => x.tel)[+destino.slice(4)] : null;
   const tel = destino === "sup" && r ? telDe(r.n) : destino === "lid" && r && lidDe(r.n) ? lidDe(r.n).tel : pl ? String(pl.tel).replace(/\D/g, "").replace(/^(\d{8})$/, "502$1") : "";
-  const grupo = destino === "grupo" && r && r.n;
-  /* En grupo la etiqueta va al FINAL (donde queda el cursor): solo se borra 1 letra, se vuelve a escribir y se elige el contacto */
-  const tagsPlan = grupo ? PLAN.filter(x => x.tel).map(x => "@" + num8(x.tel)).join(" ") : "";
-  /* Primera línea: a quién se le pide cerrar (Planificación etiquetada en el grupo) */
-  const cab = tagsPlan ? `${tagsPlan} Favor cerrar aviso *${a}*` : pl ? `Favor cerrar aviso *${a}*` : `*CERRAR AVISO: ${a}*`;
-  const texto = `${cab}\n\n${r ? r.d : ""}${r && r.e ? `\nEquipo: ${r.e}` : ""}${r && r.o ? `\nOrden: ${r.o}` : ""}\nMecánico: ${s.mec || "-"}\nFinalizado: ${s.ff ? fmtDT(s.ff) : fmtDT(new Date())}\n${grupo && telDe(r.n) ? "@" + num8(telDe(r.n)) + " " : ""}Favor pasar a recoger el trabajo finalizado`;
-  if (grupo) {
-    enGrupo.add(a); setTimeout(render, 500);
-  }
+  const conNum = destino === "grupo" && r && r.n, arroba = destino === "garroba";
+  /* Primera línea: Planificación etiquetada (por número) · última línea: supervisor */
+  const tagsPlan = conNum ? PLAN.filter(x => x.tel).map(x => "@" + num8(x.tel)).join(" ") : "";
+  const cab = tagsPlan ? `${tagsPlan} Favor cerrar aviso *${a}*` : `Favor cerrar aviso *${a}*`;
+  const fin = conNum && telDe(r.n) ? `@${num8(telDe(r.n))} Favor pasar a recoger el trabajo finalizado` : arroba ? `Favor pasar a recoger el trabajo finalizado @` : `Favor pasar a recoger el trabajo finalizado`;
+  const texto = `${cab}\n\n${r ? r.d : ""}${r && r.e ? `\nEquipo: ${r.e}` : ""}${r && r.o ? `\nOrden: ${r.o}` : ""}\nMecánico: ${s.mec || "-"}\nFinalizado: ${s.ff ? fmtDT(s.ff) : fmtDT(new Date())}\n${fin}`;
+  if (!enviados.has(a)) enviados.set(a, new Set());
+  enviados.get(a).add(destino); setTimeout(render, 500);
   if (f && esMovil) {
     try { if (navigator.canShare && navigator.canShare({ files: [f.file] })) { await navigator.share({ files: [f.file], text: texto }); return; } }
     catch (e) { if (e && e.name === "AbortError") return; }
@@ -2037,6 +2054,9 @@ render();
     banner.innerHTML = "<b>Archivo local.</b> Los cambios se guardan solo en este teléfono o computadora. Para compartir con todos, pega la URL de la hoja de Google: <input id=\"apiIn\" type=\"url\" placeholder=\"https://script.google.com/macros/s/…/exec\" style=\"font:inherit;padding:5px 8px;border:1px solid var(--line);border-radius:6px;width:min(100%,420px)\"> <button class=\"btn ok\" id=\"apiOk\" type=\"button\">Conectar</button>";
     document.getElementById("apiOk").addEventListener("click", () => { const v = document.getElementById("apiIn").value.trim(); if (/^https:\/\/script\.google\.com\/.*\/exec(\?.*)?$/.test(v)) { store.set("prio.api", v); location.reload(); } else toast("Pega la URL que termina en /exec"); });
     render();
+<script>
+if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(function(){}); }
+</script>
     return;
   }
   uid = user ? await user.id() : null;
@@ -2054,8 +2074,5 @@ render();
 })();
 </script>
 
-<script>
-if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(function(){}); }
-</script>
 </body>
 </html>
