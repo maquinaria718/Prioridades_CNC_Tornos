@@ -333,7 +333,12 @@ details.group[open] .caret{transform:rotate(90deg)}
 .item .obs{grid-column:1/-1} .item .obs textarea{font:inherit;font-size:15px;text-transform:none;letter-spacing:0;color:var(--fg);resize:vertical;min-height:58px}
 .item .meds .mchk{flex-direction:row;align-items:center;gap:6px;flex:0 1 auto;text-transform:none;letter-spacing:0;font-size:14px;color:var(--fg);background:#fff6ec;border:1.5px solid #e0b98f;border-radius:999px;padding:7px 12px;cursor:pointer}
 .item .meds .mchk input{width:17px;height:17px;accent-color:#b5651d}
-.sapres input{font-weight:800;font-size:17px;background:#f6f1ea;border-style:dashed;color:#5a2f0a;cursor:default}
+.sapres .sapv{font-weight:800;font-size:17px;background:#f6f1ea;border:1.5px dashed #c9b39b;border-radius:8px;padding:10px 12px;color:#5a2f0a;white-space:normal;word-break:break-word;line-height:1.35}
+.sapres .sapv.vacia{color:#9a8a78;font-weight:600}
+.sapres .sapn{display:block;font-size:12px;color:var(--muted);margin-top:4px;text-align:right}
+.item .obs textarea{overflow:hidden;min-height:64px}
+.item .meds .mm.bad{border-color:#c0392b;background:#fdecea}
+@media (max-width:560px){ .item{grid-template-columns:1fr !important} .item .meds label,.item .meds label.mmed{flex:1 1 100%} }
 .item .del{border:0;background:none;color:var(--bad);font-weight:600;cursor:pointer;font:inherit;font-size:13px}
 .sol .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
 .sol .acts .btn{font-size:15px;padding:10px 16px}
@@ -631,7 +636,7 @@ select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,
         <div class="w4" style="display:none"><button class="btn" type="button" id="sAdd">+ Agregar otra pieza</button></div>
       </fieldset>
       <fieldset><legend>3 · Descripción para SAP</legend>
-        <div class="w4 sapres"><input id="sD" readonly tabindex="-1" placeholder="Se arma sola al llenar la pieza"></div>
+        <div class="w4 sapres"><input id="sD" type="hidden"><div id="sDv" class="sapv">Se arma sola al llenar la pieza</div><span class="sapn" id="sDn"></span></div>
       </fieldset>
       <div class="acts"><span class="capmsg" id="sMsg"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="reset" id="sReset">Limpiar</button><button class="btn nar" type="submit" id="sSave">Guardar y preparar WhatsApp</button></div></div>
     </form>
@@ -992,7 +997,7 @@ function saveSel(){ store.set("prio.resp2", JSON.stringify([...selResp])); saveO
 
 /* Nombre corto del técnico: un nombre y un apellido (JEINER OBDULIO CRISOSTOMO ROSALES → JEINER CRISOSTOMO) */
 function nomTec(n){ const w = []; String(n || "").trim().split(/\s+/).forEach(x => { const p = w[w.length - 1]; if (p && /^(DE|DEL|LA|LAS|LOS|SAN)$/i.test(p.split(" ").pop())) w[w.length - 1] = p + " " + x; else w.push(x); });
-  return w.length >= 4 ? w[0] + " " + w[w.length - 2] : w.length === 3 ? w[0] + " " + w[2] : w.join(" "); }
+  return w.length >= 4 ? w[0] + " " + w[w.length - 2] : w.join(" "); }   // con 3 palabras no se sabe cuál es el apellido: va completo
 function renderMecFilter(){
   const c = {}; DATA.forEach(r => { const m = seg(r.a).mec || ""; c[m] = (c[m]||0) + 1; });
   const sel = $("#fmec");
@@ -1653,9 +1658,15 @@ let guardarSolicitudRemoto = null;
     q("sItems") && [...q("sItems").children].forEach(d => {   // las listas abiertas se actualizan sin perder lo elegido
       const t = d.querySelector(".iT"), r = d.querySelector(".iR"), tv = t.value, rv = r.value;
       t.innerHTML = opts(TRAB, tv) + `<option value="__otro">Otro (escribir)…</option>`; if (tv && !TRAB.includes(tv) && tv !== "__otro") { t.value = "__otro"; d.querySelector(".iTo").hidden = false; d.querySelector(".iTo").value = d.querySelector(".iTo").value || tv; } else t.value = tv || "Fabricación";
-      r.innerHTML = opts(ROS, rv); r.value = ROS.includes(rv) ? rv : "Sin rosca"; });
+      r.innerHTML = opts(ROS, rv); r.value = ROS.includes(rv) ? rv : "Sin rosca";
+      const ps = d.querySelector(".iP"), pv = ps.value; ps.innerHTML = pzOpts(pv === "__otro" ? "" : pv); if (pv === "__otro") ps.value = "__otro"; });
   };
   window.solMaestros = usarMaestros;
+  /* Pieza: lista desplegable (funciona igual en celular) en orden alfabético + "Otro" para escribir */
+  const pzLista = () => [...q("dlPieza").options].map(o => o.value).filter(Boolean).sort((a, b) => a.localeCompare(b, "es"));
+  const pzOpts = v => { const l = pzLista(), otro = v && !l.includes(v);
+    return `<option value="">Elegir…</option>` + l.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join("") + `<option value="__otro"${otro ? " selected" : ""}>Otro (escribir)…</option>`; };
+  const piezaDe = d => { const s = d.querySelector(".iP"); return s.value === "__otro" ? capMat(d.querySelector(".iPo").value) : s.value; };
   const MAT_DEF = ["Hierro", "Inoxidable", "Bronce", "Aluminio", "Hierro fundido", "Arguto"];
   const matLista = () => { let l = window.MAT_TRAB_L; if (!Array.isArray(l) || !l.length) try { l = JSON.parse(store.get("prio.matTrab") || "null"); } catch(e){}
     return Array.isArray(l) && l.length ? l : MAT_DEF; };
@@ -1668,7 +1679,7 @@ let guardarSolicitudRemoto = null;
     d.innerHTML = `<div class="num"><span>Pieza</span><button type="button" class="del">Quitar</button></div>
       <label>Cantidad<input class="iC" type="number" min="1" step="1" inputmode="numeric" required></label>
       <label>Trabajo<select class="iT">${opts(TRAB, "Fabricación")}<option value="__otro">Otro (escribir)…</option></select><input class="iTo otro" maxlength="30" placeholder="Escribe el trabajo" hidden></label>
-      <label>Pieza<input class="iP" list="dlPieza" maxlength="60" placeholder="Elige o escribe: buje, pasador…" required></label>
+      <label>Pieza<select class="iP" required>${pzOpts("")}</select><input class="iPo otro" maxlength="60" placeholder="Escribe la pieza" hidden></label>
       <label>Material<select class="iMa">${matOpts("")}</select><input class="iMao otro" maxlength="40" placeholder="Escribe el material" hidden></label>
       <label><span class="rlbl">Tipo de rosca</span><select class="iR">${opts(ROS, "Sin rosca")}</select></label>
       <div class="meds"></div>
@@ -1711,7 +1722,7 @@ let guardarSolicitudRemoto = null;
     mm: { min: 1, max: 1000, step: 1, list: "dlMm", ph: "ej. 25", a: n => String(+n), desde: v => Math.round(parseFloat(String(v).replace(",", ".")) || 0) },
     m: { min: 0.05, max: 12, step: 0.05, list: "", ph: "ej. 1.5", a: n => String(Math.round(n * 100) / 100), desde: v => parseFloat(String(v).replace(",", ".")) || 0 } };
   const pintarMedidas = d => {
-    const g = grupoDe(d.querySelector(".iP").value), box = d.querySelector(".meds");
+    const g = grupoDe(piezaDe(d)), box = d.querySelector(".meds");
     if (box.dataset.g === g) return;
     const prev = {}; box.querySelectorAll("[data-k]").forEach(i => prev[i.dataset.k] = i.type === "checkbox" ? i.checked : i.value);
     box.querySelectorAll("[data-u]").forEach(u => prev["u_" + u.dataset.u] = u.value);
@@ -1721,7 +1732,7 @@ let guardarSolicitudRemoto = null;
       : t === "s" ? `<label>${l}<select data-k="${k}">${op.map(o => `<option${prev[k] === o ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`
       : t === "n" ? `<label>${l}<input class="mn" data-k="${k}" type="number" min="0" step="1" inputmode="numeric" value="${esc(prev[k] || "")}"></label>`
       : (() => { const u = prev["u_" + k] || "pulg", R = RANGO[u];
-          return `<label class="mmed">${l}<span class="unit"><input class="mm" data-k="${k}" list="${R.list}" maxlength="14" placeholder="${R.ph}" value="${esc(prev[k] || "")}"><select class="mu" data-u="${k}">${["pulg", "mm", "m"].map(x => `<option value="${x}"${x === u ? " selected" : ""}>${x}</option>`).join("")}</select></span>
+          return `<label class="mmed">${l}<span class="unit"><input class="mm" data-k="${k}" list="${R.list}" inputmode="${u === "pulg" ? "text" : "decimal"}" maxlength="14" placeholder="${R.ph}" value="${esc(prev[k] || "")}"><select class="mu" data-u="${k}" data-prev="${u}">${["pulg", "mm", "m"].map(x => `<option value="${x}"${x === u ? " selected" : ""}>${x}</option>`).join("")}</select></span>
             <input type="range" class="msl" data-s="${k}" min="${R.min}" max="${R.max}" step="${R.step}" value="${R.desde(prev[k] || "") || R.min}" aria-label="Deslizar ${l}"></label>`; })()).join("");
     d.querySelector(".rlbl").textContent = RLBL[g];
   };
@@ -1731,7 +1742,8 @@ let guardarSolicitudRemoto = null;
   const conU = (v, u) => { v = String(v || "").trim().replace(/\s*(mm|m)$/i, "").replace(/"/g, ""); return v ? v + " " + u : ""; };
   const vals = d => { const v = {}; d.querySelectorAll(".meds [data-k]").forEach(i => v[i.dataset.k] = i.type === "checkbox" ? i.checked : i.classList.contains("mm") ? (enMm(i) ? conU(i.value, unidadDe(i)) : pulgada(i.value)) : i.value.trim()); return v; };
   const medidasDe = d => { const g = d.querySelector(".meds").dataset.g || "O", v = vals(d);
-    const falta = CAMPOS[g].filter(([k, , t, req]) => req && !v[k]).map(([, l]) => l);
+    const falta = CAMPOS[g].filter(([k, , t, req]) => req && !v[k]).map(([, l]) => l)
+      .concat([...d.querySelectorAll(".meds .mm")].filter(i => !okMed(i.value, unidadDe(i))).map(i => i.closest("label").firstChild.textContent.trim() + " (formato)"));
     let largo = "", corto = "";
     if (g === "H") { largo = [v.mi && "Ø interno " + v.mi, v.me && "Ø externo " + v.me, v.ml && "largo " + v.ml].filter(Boolean).join(", "); corto = [v.mi, v.me, v.ml].filter(Boolean).join("x"); }
     else if (g === "F") { largo = [v.r1 && (v.r2 && v.r2 !== v.r1 ? v.r1 + " a " + v.r2 : v.r1), v.ml && "largo " + v.ml].filter(Boolean).join(", "); corto = [v.r1, v.r2].filter(Boolean).join("x"); }
@@ -1750,7 +1762,7 @@ let guardarSolicitudRemoto = null;
   const materialDe = d => d.querySelector(".iMa").value === "__otro" ? capMat(d.querySelector(".iMao").value) : d.querySelector(".iMa").value;
   /* Descripción de trabajo (texto largo de SAP) armada con lo que eligen */
   const descTrabajo = d => {
-    const c = d.querySelector(".iC").value, p = d.querySelector(".iP").value.trim(), tr = trabajoDe(d);
+    const c = d.querySelector(".iC").value, p = piezaDe(d), tr = trabajoDe(d);
     if (!p) return "";
     const m = medidasDe(d), v = m.v, ros = d.querySelector(".iR").value, rosOk = ros && ros !== "Sin rosca";
     const partes = [`${tr || "Trabajo"} de ${c ? c + " " : ""}${plural(p, c).toLowerCase()}`];
@@ -1778,13 +1790,30 @@ let guardarSolicitudRemoto = null;
     if (!o.value.trim() || o.value === viejo) o.value = nuevo;
     else if (viejo && o.value.startsWith(viejo)) o.value = nuevo + o.value.slice(viejo.length);
     d.dataset.auto = nuevo; };
-  q("sItems").addEventListener("input", e => { const it = e.target.closest(".item"); if (it && e.target.classList.contains("iP")) pintarMedidas(it); }, true);
+  q("sItems").addEventListener("input", e => { const it = e.target.closest(".item"); if (it && e.target.classList.contains("iPo")) pintarMedidas(it); }, true);
+  q("sItems").addEventListener("change", e => { const t = e.target, it = t.closest(".item"); if (!it || !t.classList.contains("iP")) return;
+    const o = it.querySelector(".iPo"); o.hidden = t.value !== "__otro"; if (!o.hidden) o.focus(); pintarMedidas(it); }, true);
+  /* Medidas: pulg solo en fracción (1 1/4"), mm en decimal (25.4), m en entero o decimal (1.5) */
+  const okMed = (v, u) => { v = String(v || "").replace(/"/g, "").trim(); if (!v) return true;
+    if (u === "pulg") { const m = v.match(/^(\d+)$|^(\d+ )?(\d+)\/(2|4|8|16|32|64)$/); return !!m && (!m[3] || +m[3] < +m[4]); }
+    return /^\d+(\.\d+)?$/.test(v) && +v > 0; };
+  const limpiarMed = (v, u) => u === "pulg" ? v.replace(/[^\d\/ ]/g, "").replace(/\s+/g, " ").replace(/^ /, "")
+    : v.replace(",", ".").replace(/[^\d.]/g, "").replace(/(\..*)\./g, "$1");
+  const aMm = (v, u) => { if (!v) return 0; return u === "pulg" ? a16(v) / 16 * 25.4 : u === "m" ? parseFloat(v) * 1000 : parseFloat(v); };
+  const deMm = (mm, u) => !mm ? "" : u === "pulg" ? frac16(Math.max(1, Math.round(mm / 25.4 * 16))) : u === "m" ? String(Math.round(mm) / 1000) : String(Math.round(mm * 10) / 10);
+  q("sItems").addEventListener("input", e => { const t = e.target; if (!t.classList.contains("mm")) return;
+    const v = limpiarMed(t.value, unidadDe(t)); if (v !== t.value) t.value = v; t.classList.remove("bad"); }, true);
   q("sItems").addEventListener("change", e => { const t = e.target;
-    if (t.classList.contains("mm") && !enMm(t)) t.value = pulgada(t.value);
-    if (t.classList.contains("mm")) { const sl = t.closest("label").querySelector(".msl"), n = RANGO[unidadDe(t)].desde(t.value); if (sl && n) sl.value = n; }
-    if (t.classList.contains("mu")) { const i = t.parentElement.querySelector(".mm"), Rg = RANGO[t.value], sl = t.closest("label").querySelector(".msl");
+    if (t.classList.contains("mm")) { const u = unidadDe(t);
+      if (u === "pulg" && okMed(t.value, u)) t.value = pulgada(t.value.replace(/"/g, ""));
+      const bad = !okMed(t.value, u); t.classList.toggle("bad", bad);
+      if (bad) toast(u === "pulg" ? 'En pulgadas escribe en fracción: 3/8, 1 1/4, 2' : u === "mm" ? "En mm escribe el número, con punto si lleva decimal: 25.4" : "En metros escribe entero o decimal: 1.5", 4500);
+      const sl = t.closest("label").querySelector(".msl"), n = RANGO[u].desde(t.value); if (sl && n && !bad) sl.value = n; }
+    if (t.classList.contains("mu")) { const i = t.parentElement.querySelector(".mm"), Rg = RANGO[t.value], sl = t.closest("label").querySelector(".msl"), antes = t.dataset.prev || "pulg";
       if (Rg.list) i.setAttribute("list", Rg.list); else i.removeAttribute("list"); i.placeholder = Rg.ph;
-      i.value = t.value === "pulg" ? pulgada(i.value) : i.value.replace(/"/g, "");
+      i.inputMode = t.value === "pulg" ? "text" : "decimal";
+      i.value = okMed(i.value, antes) ? deMm(aMm(i.value.replace(/"/g, ""), antes), t.value) : "";   // convierte la medida a la nueva unidad
+      i.classList.remove("bad"); t.dataset.prev = t.value;
       if (sl) { sl.min = Rg.min; sl.max = Rg.max; sl.step = Rg.step; sl.value = Rg.desde(i.value) || Rg.min; } } }, true);
   /* Al deslizar se escribe la medida (se puede corregir a mano) */
   q("sItems").addEventListener("input", e => { const sl = e.target; if (!sl.classList.contains("msl")) return;
@@ -1802,9 +1831,9 @@ let guardarSolicitudRemoto = null;
   const MAT_C = { "Inoxidable": "inox", "Hierro fundido": "H.fundido", "Aluminio": "alum." };
   const descAuto = () => {
     const L = q("sL").value, its = [...q("sItems").children], d = its[0];
-    if (!d || !d.querySelector(".iP").value.trim()) return "";
+    if (!d || !piezaDe(d)) return "";
     const tr = trabajoDe(d), m = medidasDe(d), v = m.v, ros = d.querySelector(".iR").value, rc = ROS_C[ros] || "", mat = materialDe(d);
-    let txt = ((L ? "PSAM-" + L + "-" : "PSAM-…-") + [VERBO[tr] || tr || "", d.querySelector(".iC").value || "", plural(d.querySelector(".iP").value.trim(), d.querySelector(".iC").value)].filter(Boolean).join(" ")).replace(/\s+/g, " ");
+    let txt = ((L ? "PSAM-" + L + "-" : "PSAM-…-") + [VERBO[tr] || tr || "", d.querySelector(".iC").value || "", plural(piezaDe(d), d.querySelector(".iC").value)].filter(Boolean).join(" ")).replace(/\s+/g, " ");
     const extra = [];
     if (m.corto) extra.push("de " + m.corto);
     if (m.g === "F" && v.mh) extra.push(v.mh.replace("Macho", "M").replace("macho", "M").replace("Hembra", "H").replace("hembra", "H").replace(/ /g, ""));
@@ -1817,7 +1846,11 @@ let guardarSolicitudRemoto = null;
     extra.forEach(x => { if ((txt + " " + x).length <= 40) txt += " " + x; });
     return txt;
   };
-  const armarDesc = () => { [...q("sItems").children].forEach(armarTrabajo); q("sD").value = descAuto(); };
+  const crecer = o => { o.style.height = "auto"; o.style.height = (o.scrollHeight + 4) + "px"; };
+  const armarDesc = () => { [...q("sItems").children].forEach(d => { armarTrabajo(d); crecer(d.querySelector(".iO")); });
+    const v = descAuto(); q("sD").value = v; q("sDv").textContent = v || "Se arma sola al llenar la pieza"; q("sDv").classList.toggle("vacia", !v);
+    q("sDn").textContent = v ? v.length + " / 40 caracteres" : ""; };
+  q("sItems").addEventListener("input", e => { if (e.target.classList.contains("iO")) crecer(e.target); });
   q("sL").addEventListener("change", armarDesc);
   q("sItems").addEventListener("input", e => { if (!e.target.classList.contains("iO")) armarDesc(); });
   q("sItems").addEventListener("change", e => { const s = e.target.closest(".iT"); if (s) { const o = s.parentElement.querySelector(".iTo"); o.hidden = s.value !== "__otro"; if (!o.hidden) o.focus(); }
@@ -1847,18 +1880,19 @@ let guardarSolicitudRemoto = null;
     q("sFrec").innerHTML = l.map(([tr, pz]) => `<button type="button" class="chip" data-tr="${esc(tr)}" data-pz="${esc(pz)}">${esc((VERBO[tr] || tr) + " " + pz.toLowerCase())}</button>`).join(""); };
   q("sFrec").addEventListener("click", e => { const b = e.target.closest("button[data-pz]"); if (!b) return;
     if (!q("sL").value) q("sL").value = FREC.CNC.some(([a, p]) => a === b.dataset.tr && p === b.dataset.pz) && !FREC.TORN.some(([a, p]) => a === b.dataset.tr && p === b.dataset.pz) ? "CNC" : "TORN";
-    let it = [...q("sItems").children].find(d => !d.querySelector(".iP").value.trim()); if (!it) { addItem(); it = q("sItems").lastElementChild; }
+    let it = [...q("sItems").children].find(d => !piezaDe(d)); if (!it) { addItem(); it = q("sItems").lastElementChild; }
     const s = it.querySelector(".iT"); s.value = TRAB.includes(b.dataset.tr) ? b.dataset.tr : "__otro"; it.querySelector(".iTo").hidden = s.value !== "__otro"; if (s.value === "__otro") it.querySelector(".iTo").value = b.dataset.tr;
-    it.querySelector(".iP").value = b.dataset.pz; pintarMedidas(it); pintarFrec(); armarDesc(); it.querySelector(".iC").focus(); });
+    it.querySelector(".iP").innerHTML = pzOpts(b.dataset.pz); pintarMedidas(it); pintarFrec(); armarDesc(); it.querySelector(".iC").focus(); });
   q("sL").addEventListener("change", pintarFrec);
-  const llenarNombres = () => { const v = q("sN").value, l = [...new Set([...NAMES, ...(window.PER_SUP || [])])].sort((a, b) => a.localeCompare(b, "es"));
-    q("sN").innerHTML = `<option value="">Elegir…</option>` + l.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join("") + `<option value="__otro"${v === "__otro" ? " selected" : ""}>Otro (escribir)…</option>`; };
+  const llenarNombres = () => { const v = q("sN").value, l = [...new Set([...NAMES, ...(window.PER_SUP || [])])].filter(x => /[A-ZÁÉÍÓÚÑ]{2}/i.test(x) && !/^#/.test(x)).sort((a, b) => a.localeCompare(b, "es"));
+    const corto = {}; l.forEach(x => { const c = nomTec(x); corto[c] = (corto[c] || 0) + 1; });
+    q("sN").innerHTML = `<option value="">Elegir…</option>` + l.map(x => `<option value="${esc(x)}"${x === v ? " selected" : ""}>${esc(corto[nomTec(x)] > 1 ? x : nomTec(x))}</option>`).join("") + `<option value="__otro"${v === "__otro" ? " selected" : ""}>Otro (escribir)…</option>`; };
   q("sN").addEventListener("change", () => { q("sNo").hidden = q("sN").value !== "__otro"; if (!q("sNo").hidden) q("sNo").focus(); });
   q("sNo").addEventListener("input", () => { const p = q("sNo").selectionStart; q("sNo").value = q("sNo").value.toUpperCase(); q("sNo").setSelectionRange(p, p); });
   const supervisorSol = () => q("sN").value === "__otro" ? q("sNo").value.trim().replace(/\s+/g, " ").toUpperCase() : q("sN").value;
   q("sN").addEventListener("focus", llenarNombres); q("sN").addEventListener("mousedown", llenarNombres);
   const leerItems = () => [...q("sItems").children].map(d => ({ cant: d.querySelector(".iC").value, unidad: "", trabajo: d.querySelector(".iT").value === "__otro" ? d.querySelector(".iTo").value.trim() : d.querySelector(".iT").value,
-    pieza: d.querySelector(".iP").value.trim(), medida: medidasDe(d).largo, medCorta: medidasDe(d).corto, falta: medidasDe(d).falta, material: materialDe(d),
+    pieza: piezaDe(d), medida: medidasDe(d).largo, medCorta: medidasDe(d).corto, falta: medidasDe(d).falta, material: materialDe(d),
     rosca: d.querySelector(".iR").value === "Sin rosca" ? "Sin rosca" : d.querySelector(".rlbl").textContent + ": " + d.querySelector(".iR").value, obs: d.querySelector(".iO").value.trim() }));
   const capMat = v => String(v || "").trim().replace(/\s+/g, " ").replace(/^./, c => c.toUpperCase()).slice(0, 40);
   const fmtF = s => s ? s.split("-").reverse().join("/") : "";
