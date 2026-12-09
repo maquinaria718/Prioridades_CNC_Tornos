@@ -1536,16 +1536,10 @@ function cierreHtml(r){
       <div class="plansel">${PLAN.filter(x => x.tel).map(x => { const k = num8(x.tel); return `<label class="${planSel.has(k) ? "on" : ""}"><input type="checkbox" data-plansel="${k}"${planSel.has(k) ? " checked" : ""}>📋 ${esc(nomCorto(x.n))}</label>`; }).join("")}
         ${telDe(r.n) ? `<span class="fijo">👤 ${esc(nomCorto(r.n))} · supervisor (siempre)</span>` : `<span class="fijo falta">Supervisor sin teléfono en hoja Personal</span>`}</div>
       <div class="wabtns">
-      <button type="button" class="btn wa${ok("grupo")}" data-wa="${r.a}" data-dst="grupo">${ck("grupo")}Con @número<span>${tg.length ? tg.map(x => "@" + x.tag + " " + nomCorto(x.n)).map(esc).join(" · ") : "sin teléfonos en la hoja Personal"}</span></button>
-      <button type="button" class="btn wa${ok("garroba")}" data-wa="${r.a}" data-dst="garroba">${ck("garroba")}Termina en @<span>escribes 2 letras y eliges</span></button>
-      <button type="button" class="btn wa${ok("gsin")}" data-wa="${r.a}" data-dst="gsin">${ck("gsin")}Sin @<span>tú etiquetas a mano</span></button>
+      <button type="button" class="btn wa${ok("grupo")}" data-wa="${r.a}" data-dst="grupo">👥 ${ck("grupo")}Enviar al grupo<span>${tg.length ? tg.map(x => "@" + nomCorto(x.n)).map(esc).join(" · ") : "sin teléfonos en la hoja Personal"}</span></button>
+      ${telDe(r.n) ? `<button type="button" class="btn wa2${ok("sup")}" data-wa="${r.a}" data-dst="sup">👤 ${ck("sup")}Enviar al supervisor<span>${esc(nomCorto(r.n))} · a su número</span></button>` : ""}
       </div>
-      ${pers.length ? `<div class="wsub">👤 A cada uno por separado (sin etiqueta)</div>
-      <div class="wabtns">
-      <button type="button" class="btn wa${sig ? " siguiente" : " hecho"}" data-wa="${r.a}" data-dst="todos">📨 ${sig ? `A todos, uno por uno<span>siguiente: ${esc(nomCorto(sig.n))} (${pers.indexOf(sig) + 1} de ${pers.length})</span>` : `✓ Enviado a todos<span>${pers.length} personas</span>`}</button>
-      ${pers.map(x => `<button type="button" class="btn wa2${ok(x.dst)}" data-wa="${r.a}" data-dst="${x.dst}">${ck(x.dst)}${x.ic} ${esc(nomCorto(x.n))}<span>${x.rol}</span></button>`).join("")}
-      </div>` : ""}
-      ${env.has("grupo") ? ayudaEtiquetaHtml(tg) : env.has("garroba") ? `<div class="ayudaTag"><b>El mensaje termina en @:</b> escribe 2 letras del nombre y toca a la persona (queda en <span style="color:#1b7a34;font-weight:700">verde</span>). Para otra persona escribe @ otra vez.<div class="quien">${tg.map(x => `<span>• ${esc(x.n)} <small>${esc(x.rol)}</small></span>`).join("")}</div></div>` : ""}
+      ${env.has("grupo") ? ayudaEtiquetaHtml(tg) : ""}
       </div></div>`;
 }
 /* Personas a las que se manda directo (sin grupo) */
