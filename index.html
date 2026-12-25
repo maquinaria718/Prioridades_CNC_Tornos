@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#00693e">
@@ -313,7 +313,12 @@ details.group[open] .caret{transform:rotate(90deg)}
 .ptab .acc{display:flex;flex-direction:column;gap:6px} .ptab .org{font-size:11px;font-weight:700;color:#1e2a78;background:#e7e9f8;border-radius:999px;padding:2px 8px;display:inline-block;margin-top:4px}
 .ptabw{overflow:auto;border:1.5px solid #c9cde8;border-radius:10px}
 .ptab.pav th{background:#9fc5e8;color:#0b2540;white-space:nowrap;font-size:13px;text-align:center} .ptab.pav td{white-space:nowrap} .ptab.pav td.txo,.ptab.pav td.det{white-space:normal;min-width:230px}
-.ptab.pav td.det{min-width:320px;margin:0} .ptab .pst{font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px} .pst.so{background:#fff1d6;color:#8a5a00} .pst.ab{background:#dff1e5;color:#1f7a4d}
+.ptab.pav td.det{min-width:320px;margin:0} .ptab .pss{font:inherit;font-weight:800;font-size:13px;padding:6px 8px;border-radius:8px;border:1.5px solid #c9cde8;background:#fff8e6} .ptab .pst{font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px} .pst.so{background:#fff1d6;color:#8a5a00} .pst.ab{background:#dff1e5;color:#1f7a4d}
+/* Planificación: la tabla usa todo el ancho de la pantalla y el texto se acomoda en varias líneas para que se vea completa en PC */
+.sol.plan{width:calc(100vw - 48px);max-width:1760px;align-self:center}
+.ptab.pav{font-size:13px} .ptab.pav th{white-space:normal;padding:8px 6px;line-height:1.2} .ptab.pav td{white-space:normal;padding:7px 6px}
+.ptab.pav td.txo{min-width:150px} .ptab.pav td.det{min-width:190px} .ptab.pav td.nm{min-width:110px} .ptab.pav input{width:94px}
+.ptab.pav .btn{white-space:nowrap;padding:7px 10px;font-size:13px}
 .planform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;border:1.5px solid #c9cde8;border-radius:10px;padding:12px}
 .planform label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 .planform .w2{grid-column:span 2} .planform .w4{grid-column:1/-1}
@@ -360,7 +365,8 @@ details.group[open] .caret{transform:rotate(90deg)}
 .item .meds .mchk input{width:17px;height:17px;accent-color:#b5651d}
 .sapres .sapv{font-weight:800;font-size:17px;background:#f6f1ea;border:1.5px dashed #c9b39b;border-radius:8px;padding:10px 12px;color:#5a2f0a;white-space:normal;word-break:break-word;line-height:1.35}
 .sapres .sapv.vacia{color:#9a8a78;font-weight:600}
-.sapres .sapn{display:block;font-size:12px;color:var(--muted);margin-top:4px;text-align:right}
+.sapres .sapn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:5px} .sapres .sok{color:var(--ok);font-weight:600} .sapres .sbad{color:var(--bad);font-weight:700} .sapres .sfal{color:#a86400;font-weight:600}
+.item .meds .unit select.mps{flex:1 1 auto;min-width:0;padding-left:8px} .item .meds label.mmed{flex:0 1 260px} .item .meds .mt{width:100%}
 .item .obs textarea{overflow:hidden;min-height:64px} .item .masdet{font-size:12.5px;text-transform:none;letter-spacing:0;font-weight:500;color:#8a5a2b;margin-top:2px}
 .item .meds .mm.bad{border-color:#c0392b;background:#fdecea}
 @media (max-width:560px){ .item{grid-template-columns:1fr !important} .item .meds label,.item .meds label.mmed{flex:1 1 100%} }
@@ -540,6 +546,143 @@ select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,
 .sol{border-width:2.5px} .sol fieldset{border:1.5px solid #b4c4b9}
 .mgrp{border:2px solid #b4c4b9} .mtab td{border-bottom:1.5px solid #d3ddd2}
 .frerow{border-top:1.5px dashed #9fb6cc}
+
+/* MODO NOCHE: si el teléfono o la PC están en modo oscuro, la app se adapta sola */
+@media (prefers-color-scheme: dark){
+  html,:root{color-scheme:dark;background:#0e1511}
+  :root{--bg:#0e1511;--panel:#16201a;--panel2:#1b271f;--line:#2e3f34;--fg:#e3ebe5;--muted:#9fb3a6;--brand-ink:#ffffff;
+    --cane-soft:#203117;--gold-soft:#342c12;--ok:#5cc98d;--ok-soft:#163323;--warn:#f0a640;--warn-soft:#382a12;--bad:#f2806f;--bad-soft:#3b1d19}
+  .kpi.k1{border-top-color:#454545}
+  .kpi.k4 .v{color:#bfc4c0}
+  .kpi.k8 .v{color:#c5ccd8}
+  .pill.pausa{background:#24272b;color:#c5ccd8}
+  .matbox.pausa{background:#212427;color:#d4dbe3}
+  .matbox.pausa b{color:#c5ccd8}
+  .relbtn{color:#c5ccd8}
+  .relf{background:#1e2125;border:1px solid #3f444b}
+  .rel{color:#c5ccd8;background:#1e2125}
+  .rel b{color:#d4dbe3}
+  .pzbar{background:#322514;color:#f8e5cc}
+  .pzbar .bar{background:#463723}
+  .pzbar .falta{color:#e79691}
+  .pzbar small{color:#edd9bc}
+  .pzbar.ok{color:#c4eed6}
+  .pzbar.ok .bar{background:#28372d}
+  .pzbar.ok small{color:#c4e6d2}
+  .relf .pzres{color:#f8e5cc;background:#322514}
+  .kpi.k7 .v{color:#bfa7d4}
+  .est button[aria-pressed="true"][data-v="cola"]{background:#372919;color:#f3d1ae}
+  .pill.pendiente{background:#261e2d;color:#bfa7d4}
+  .pill.cola{background:#372919;color:#f3d1ae}
+  .vistas .add{color:#bfa7d4}
+  .vistas .add:hover{background:#261e2d}
+  .caph h2{color:#bfa7d4}
+  .capfile{border:2px dashed #453c4e;color:#bfa7d4;background:#201727}
+  .capform .dudoso{background:#2f2313}
+  .fechas .dur.run{background:#3a321a}
+  .matbox{background:#221a2a;color:#d6c7e5}
+  .matbox b{color:#bfa7d4}
+  .matbox .que{color:#e5dcef}
+  .sol h2{color:#efc39b}
+  .sol legend{color:#efc39b}
+  .vistas button#vPlan{color:#bdc4ee}
+  .sol.plan h2{color:#bdc4ee}
+  .planlock{border:2px dashed #373b53}
+  #planTabs button{background:#1c1c1c;color:#bdc4ee}
+  .ptab td{border-bottom:1.5px solid #373c53}
+  .ptab tr:hover td{background:#181b27}
+  .ptab input{border:1.5px solid #383c51}
+  .ptab .org{color:#bdc4ee;background:#1c1e2d}
+  .ptabw{border:1.5px solid #383c51}
+  .ptab.pav th{background:#2d3d4c;color:#d3e5f8}
+  .ptab .pss{border:1.5px solid #383c51;background:#322914}
+  .pst.so{background:#382d17;color:#f6e2bd}
+  .pst.ab{background:#222f26;color:#bceed5}
+  .planform{border:1.5px solid #383c51}
+  .planform input,.planform select,.planform textarea{background:#1c1c1c}
+  .sol.mat h2,.sol.mat legend{color:#c0d0dd}
+  .mtab th{color:#c0d0dd;background:#1f2328}
+  .mtab tr.cero td.n{color:#e79691}
+  .mtot span{background:#1f2328;color:#c0d0dd}
+  .sol .info.warn{color:#f6dcbd;background:#322514}
+  .item{border:1px solid #554535;background:#2c2012}
+  .item .meds{background:#1c1c1c;border:1.5px dashed #564533}
+  .item .meds .mg{color:#f6d8be}
+  .item .guia{color:#e7cdb3}
+  .frecs .fl{color:#efc39b}
+  #sFrec .chip{border:1.5px solid #564533;background:#2f2213;color:#f6d8be}
+  .item .num{color:#efc39b}
+  .item .meds .mchk{background:#2f2213;border:1.5px solid #564533}
+  .sapres .sapv{background:#2a251e;color:#f8e2cf}
+  .sapres .sfal{color:#f3d7ae}
+  .item .masdet{color:#e7cdb3}
+  .item .meds .mm.bad{background:#2e1916}
+  .cncreq button{border:2px solid #394551;color:#b2d4ef}
+  .pill.cnc-cola{background:#1e272e;color:#b2d4ef}
+  .pill.cnc-proceso{color:#f9eed2}
+  .mot-read{color:#bfa7d4}
+  .vistas button[aria-pressed="true"] .cnt{background:#1c1c1c;color:#b2d4ef}
+  .fqh{background:#1e272e}
+  .fqh h2{color:#b2d4ef}
+  .fnum{background:#1e272e;color:#b2d4ef}
+  .fre button[aria-pressed="true"][data-v="pendiente"]{background:#1e272e;color:#b2d4ef}
+  .pill.fre-p{background:#1e272e;color:#b2d4ef}
+  .frerow{border-top:1px dashed #394551}
+  .frerow .wl{color:#b2d4ef}
+  .btn.wa2{background:#1c1c1c;color:#bcf0ca}
+  .btn.wa.hecho{background:#222f26;color:#bcf0ca}
+  .wsub{color:#cbf0d9}
+  .btn.wa2.hecho{background:#222f26}
+  .plansel label{border:2px solid #3c4e41;background:#1c1c1c;color:#cbf0d9}
+  .plansel .fijo{background:#222f26;color:#cbf0d9}
+  .plansel .fijo.falta{color:#e79d95;background:#2e1916}
+  .ayudaTag{background:#1c1c1c}
+  .ayudaTag .quien{border-top:1px dashed #414943}
+  .ayudaTag .quien small{color:#c5d0c8}
+  .mgrp>summary{background:#1f2328}
+  .mgrp>summary .car{color:#c0d0dd}
+  .mgrp>summary b{color:#c0d0dd}
+  .xlsbox{background:#1e2c22}
+  .xlsbox small{color:#cee6d4}
+  .kpi{--t:#222925;--b:#3e4c44;background:linear-gradient(140deg,var(--t) 0%,#1c1c1c 72%)}
+  .kpi.k1{--t:#242b26;--b:#3f4b44}
+  .kpi.k2{--t:#301917;--b:#5a342f}
+  .kpi.k4{--t:#242624;--b:#434644}
+  .kpi.k6{--t:#352716;--b:#5e482c}
+  .kpi.k7{--t:#251c2b;--b:#463852}
+  .kpi.k3{--t:#383117;--b:#5d532c}
+  .kpi.k3 .ic{color:#f9eed2}
+  .kpi.k3[aria-pressed="true"] .v,.kpi.k3[aria-pressed="true"] .l{color:#f9eed2}
+  .kpi.k5{--t:#202e26;--b:#395143}
+  .quien{color:#c5ccd8}
+  .quien b{color:#d4dbe3}
+  .partic{color:#b2d4ef;background:#1e272e}
+  details.group{border:2px solid #414943}
+  details.group[open]>summary{border-bottom:2px solid #414943}
+  .row{border-top:2px solid #414943}
+  .work{border:2px solid #414943}
+  .est{border:2px solid #414943}
+  .est button+button{border-left:1.5px solid #414943}
+  .circ{border:1.5px dashed #414943}
+  .tools,.banner{border:2px solid #414943}
+  select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,.capform input,.capform select,.capform textarea{border-color:#414943}
+  .opts button{border-color:#414943}
+  .sol fieldset{border:1.5px solid #414943}
+  .mgrp{border:2px solid #414943}
+  .mtab td{border-bottom:1.5px solid #414941}
+  .frerow{border-top:1.5px dashed #3b454e}
+  input,select,textarea{background-color:#121b15;color:var(--fg);border-color:#3a4e41}
+  input::placeholder,textarea::placeholder{color:#7f948a}
+  select option{background:#16201a;color:#e3ebe5}
+  .kpi{background:linear-gradient(140deg,var(--t) 0%,#16201a 72%)}
+  .ptab th{background:#26357f;color:#fff} .ptab.pav th{background:#1f3b57;color:#e6f0fa}
+  .ptab td{border-bottom-color:#2b3550} .ptab tr:hover td{background:#1c2436}
+  #planTabs button{background:#16201a;color:#b9c3ff;border-color:#5563b8} #planTabs button[aria-pressed="true"]{background:#3445a8;color:#fff}
+  .sapres .sapv{color:#f3d2ae} img{filter:brightness(.92)}
+  .kpi{--c2:color-mix(in srgb,var(--c) 50%,#ffffff)} .btn.ok{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+  .est button[aria-pressed="true"][data-v="finalizado"]{background:#1f7a4d;color:#fff}
+  @media (max-width:860px){ .ptab td[data-l]::before{color:#a9b6ff} .ptab tr{border-bottom-color:#3a4566} }
+}
 </style>
 </head>
 <body>
@@ -1717,10 +1860,11 @@ document.getElementById("list").addEventListener("click", e => {
     if (tab === "cerrar") {
       const l = hecho.filter(r => !busc || [r.a, r.o, r.e, r.d, r.n, seg(r.a).mec].join(" ").toLowerCase().includes(busc)).sort((a, b) => String(seg(a.a).ff || "").localeCompare(String(seg(b.a).ff || "")));
       q("planList").innerHTML = !l.length ? `<div class="empty">No hay trabajos finalizados por cerrar. 👍</div>` :
-        `<div class="ptabw"><table class="ptab pav"><thead><tr><th>Aviso</th><th>Orden</th><th>Equipo</th><th>Laboratorio</th><th>Descripción</th><th>Nombre Responsable</th><th>Mecánico</th><th>Finalizado</th><th></th></tr></thead><tbody>${l.map(r => { const sg = seg(r.a); return `<tr>
+        `<div class="ptabw"><table class="ptab pav"><thead><tr><th>STATUS</th><th>Aviso</th><th>Orden</th><th>Equipo</th><th>Laboratorio</th><th>Descripción</th><th>Nombre Responsable</th><th>Mecánico</th><th>Finalizado</th><th></th></tr></thead><tbody>${l.map(r => { const sg = seg(r.a); return `<tr>
+        <td data-l="STATUS"><select class="pss" data-pcs="${esc(r.a)}"><option selected>ABIERTO</option><option>CERRADO</option></select></td>
         <td data-l="Aviso"><b>${esc(r.a)}</b></td><td data-l="Orden">${esc(r.o || "")}</td><td data-l="Equipo">${esc(r.e || "")}</td><td data-l="Laboratorio">${esc(r.l || "")}</td>
-        <td data-l="Descripción" class="txo">${esc(r.d)}</td><td data-l="Nombre Responsable">${esc(r.n || "")}</td><td data-l="Mecánico">${esc(sg.mec || "")}</td><td data-l="Finalizado">${sg.ff ? fmtDT(sg.ff) : ""}</td>
-        <td><div class="acc"><button class="btn ok" type="button" data-pc="${esc(r.a)}">✓ Cerrado en SAP</button></div></td></tr>`; }).join("")}</tbody></table></div>`;
+        <td data-l="Descripción" class="txo">${esc(r.d)}</td><td data-l="Nombre Responsable" class="nm">${esc(r.n || "")}</td><td data-l="Mecánico" class="nm">${esc(sg.mec || "")}</td><td data-l="Finalizado">${sg.ff ? fmtDT(sg.ff) : ""}</td>
+        <td><div class="acc"><button class="btn ok" type="button" data-pc="${esc(r.a)}">Guardar</button></div></td></tr>`; }).join("")}</tbody></table></div>`;
       return;
     }
     if (cargando && !cargado) { q("planList").innerHTML = `<div class="empty">Cargando solicitudes…</div>`; return; }
@@ -1728,13 +1872,13 @@ document.getElementById("list").addEventListener("click", e => {
     if (!l.length) { q("planList").innerHTML = `<div class="empty">${tab === "pend" ? "No hay solicitudes sin aviso. 👍" : "Todavía no hay solicitudes con aviso."}</div>`; return; }
     /* Misma estructura que la hoja Avisos: STATUS … Periodo + Detalle */
     q("planList").innerHTML = `<div class="ptabw"><table class="ptab pav"><thead><tr><th>STATUS</th><th>Aviso</th><th>Orden</th><th>Equipo</th><th>Laboratorio</th><th>Descripción</th><th>FICHA RESPONSABLE</th><th>Nombre Responsable</th><th>Proceso</th><th>Fecha de creación</th><th>Status2</th><th>Periodo</th><th>Detalle</th><th></th></tr></thead><tbody>${l.map(x => `<tr>
-      <td data-l="STATUS"><span class="pst ${x.a ? "ab" : "so"}">${esc(x.st || (x.a ? "ABIERTO" : "SOLICITADO"))}</span></td>
+      <td data-l="STATUS"><select class="pss" data-ps="${x.fila}"><option${x.a ? "" : " selected"}>Sin aviso</option><option${x.a ? " selected" : ""}>ABIERTO</option></select></td>
       <td data-l="Aviso"><input data-pa="${x.fila}" inputmode="numeric" maxlength="8" placeholder="No. de aviso" value="${esc(x.a)}"></td>
       <td data-l="Orden"><input data-po="${x.fila}" inputmode="numeric" maxlength="8" placeholder="No. de orden" value="${esc(x.o)}"></td>
       <td data-l="Equipo"><b>${esc(x.ee)}</b></td><td data-l="Laboratorio">${esc(x.t)}</td><td data-l="Descripción" class="txo">${esc(x.d)}</td>
-      <td data-l="FICHA RESPONSABLE">${esc(x.fi)}</td><td data-l="Nombre Responsable">${esc(x.s)}</td><td data-l="Proceso">${esc(x.pr)}</td>
+      <td data-l="FICHA RESPONSABLE">${esc(x.fi)}</td><td data-l="Nombre Responsable" class="nm">${esc(x.s)}</td><td data-l="Proceso">${esc(x.pr)}</td>
       <td data-l="Fecha de creación">${fdt(x.f)}</td><td data-l="Status2">${esc(x.s2 || "")}</td><td data-l="Periodo">${esc(x.pe || "")}</td><td data-l="Detalle" class="det">${esc(x.det)}</td>
-      <td><div class="acc"><button class="btn ok" type="button" data-pg="${x.fila}">${x.a ? "Cambiar" : "Guardar"}</button><button class="btn wa" type="button" data-pw="${x.fila}">📲 WhatsApp</button></div></td></tr>`).join("")}</tbody></table></div>`;
+      <td><div class="acc"><button class="btn ok" type="button" data-pg="${x.fila}">Guardar</button><button class="btn wa" type="button" data-pw="${x.fila}">📲 WhatsApp</button></div></td></tr>`).join("")}</tbody></table></div>`;
   }
   function llenarSup(){ const v = q("pfS").value, l = [...new Set([...NAMES, ...(window.PER_SUP || [])])].filter(x => /[A-ZÁÉÍÓÚÑ]{2}/i.test(x) && !/^#/.test(x)).sort((a, b) => a.localeCompare(b, "es"));
     q("pfS").innerHTML = `<option value="">Elegir…</option>` + l.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join(""); }
@@ -1756,28 +1900,40 @@ document.getElementById("list").addEventListener("click", e => {
   q("planRef").addEventListener("click", () => traer());
   const solo8 = e => { const t = e.target; if (t.matches("[data-pa],[data-po],#pfE,#pfA,#pfO,#pfF")) t.value = t.value.replace(/\D/g, "").slice(0, t.id === "pfF" ? 7 : 8); };
   q("plan").addEventListener("input", solo8);
-  q("planList").addEventListener("click", async e => { const b = e.target.closest("button[data-pg]"); if (!b) return; const f = b.dataset.pg;
-    const a = q("planList").querySelector(`[data-pa="${f}"]`).value, o = q("planList").querySelector(`[data-po="${f}"]`).value;
-    if (a && a.length !== 8) return toast("El aviso debe tener 8 números"); if (o && o.length !== 8) return toast("La orden debe tener 8 números");
+  q("planList").addEventListener("input", e => { const t = e.target; if (!t.dataset || !t.dataset.pa) return; const st = q("planList").querySelector(`[data-ps="${t.dataset.pa}"]`);
+    if (st) st.value = t.value.length === 8 ? "ABIERTO" : "Sin aviso"; });
+  const leerFila = f => ({ a: q("planList").querySelector(`[data-pa="${f}"]`).value, o: q("planList").querySelector(`[data-po="${f}"]`).value, st: (q("planList").querySelector(`[data-ps="${f}"]`) || {}).value });
+  q("planList").addEventListener("click", async e => { const b = e.target.closest("button[data-pg]"); if (!b) return; const f = b.dataset.pg, v = leerFila(f);
+    if (v.a.length !== 8) return toast("Escribe el No. de aviso (8 números) para pasarlo a ABIERTO.");
+    if (v.o && v.o.length !== 8) return toast("La orden debe tener 8 números");
+    if (v.st !== "ABIERTO") return toast("En STATUS elige ABIERTO.");
     b.disabled = true; b.textContent = "Guardando…";
-    const r = await traer({ tipo: "plan_aviso", fila: f, aviso: a, orden: o });
-    if (r && r.ok) toast(a ? `✓ Aviso ${a} guardado: ya está en la hoja Avisos` : "Se quitó el aviso"); else if (r && r.error && r.error !== "pin") toast(r.error);
+    const r = await traer({ tipo: "plan_aviso", fila: f, aviso: v.a, orden: v.o });
+    if (r && r.ok) toast(`✓ Aviso ${v.a} ABIERTO: ya está en la hoja Avisos`); else { b.disabled = false; b.textContent = "Guardar"; if (r && r.error && r.error !== "pin") toast(r.error); }
   });
+
   q("pfS").addEventListener("change", () => { q("pfF").value = fichaDe(q("pfS").value); });
   /* Cerrar aviso: STATUS = CERRADO en la hoja y desaparece de la app en ese momento */
   q("planList").addEventListener("click", async e => { const b = e.target.closest("button[data-pc]"); if (!b) return; const a = b.dataset.pc;
+    const sel = q("planList").querySelector(`[data-pcs="${a}"]`);
+    if (!sel || sel.value !== "CERRADO") { toast("Para cerrarlo, en STATUS elige CERRADO y luego Guardar."); if (sel) sel.focus(); return; }
     b.disabled = true; b.textContent = "Cerrando…";
     const r = await traer({ tipo: "plan_cerrar", aviso: a });
     if (r && r.ok) { cerrados.add(a); if (typeof ALLAV !== "undefined") { rebuildData(ALLAV.filter(x => x.a !== a)); } render(); toast(`✓ Aviso ${a} cerrado`); }
-    else { b.disabled = false; b.textContent = "✓ Cerrado en SAP"; if (r && r.error && r.error !== "pin") toast(r.error); } });
+    else { b.disabled = false; b.textContent = "Guardar"; if (r && r.error && r.error !== "pin") toast(r.error); } });
   /* WhatsApp: avisar que ya está el aviso, o recordar las que faltan */
   const wa = t => { const u = esMovil ? `https://wa.me/?text=${encodeURIComponent(t)}` : `https://web.whatsapp.com/send?text=${encodeURIComponent(t)}`; if (!window.open(u, "_blank")) location.href = u; };
-  q("planList").addEventListener("click", async e => { const b = e.target.closest("button[data-pw]"); if (!b) return; const f = b.dataset.pw;
-    const a = q("planList").querySelector(`[data-pa="${f}"]`).value, o = q("planList").querySelector(`[data-po="${f}"]`).value;
-    if (a && a.length !== 8) return toast("El aviso debe tener 8 números"); if (o && o.length !== 8) return toast("La orden debe tener 8 números");
+  const titulo = t => String(t || "").toLowerCase().replace(/(^|\s)\S/g, m => m.toUpperCase());
+  q("planList").addEventListener("click", async e => { const b = e.target.closest("button[data-pw]"); if (!b) return; const f = b.dataset.pw, v = leerFila(f);
+    if (v.a.length !== 8) return toast("Primero escribe el No. de aviso (8 números).");
+    if (v.o && v.o.length !== 8) return toast("La orden debe tener 8 números");
     let x = SOL.find(y => String(y.fila) === f); if (!x) return;
-    if (a && (a !== x.a || o !== x.o)) { b.disabled = true; b.textContent = "Guardando…"; const r = await traer({ tipo: "plan_aviso", fila: f, aviso: a, orden: o }); if (!r || !r.ok) return; x = SOL.find(y => String(y.fila) === f) || x; }
-    wa([`aviso: ${a || "(pendiente)"}`, `orden: ${o || "(pendiente)"}`, `equipo: ${x.ee}`, `supervisor: ${x.s}`, `descripción: ${x.det || x.d}`].join("\n")); });
+    const texto = [`aviso: ${v.a}`, `orden: ${v.o || ""}`, `supervisor: ${titulo(nomTec(x.s))}`, `descripción: ${x.det || x.d}`].join("\n");
+    const u = esMovil ? `https://wa.me/?text=${encodeURIComponent(texto)}` : `https://web.whatsapp.com/send?text=${encodeURIComponent(texto)}`;
+    const w = esMovil ? null : window.open(u, "_blank");   // se abre ya, sin esperar
+    if (v.a !== x.a || v.o !== x.o) { const r = await traer({ tipo: "plan_aviso", fila: f, aviso: v.a, orden: v.o }); if (r && r.ok) toast(`✓ Aviso ${v.a} guardado como ABIERTO`); }
+    if (esMovil) location.href = u; else if (!w) toast("El navegador bloqueó WhatsApp: permite ventanas emergentes para este sitio.", 6000);
+  });
   q("planRec").addEventListener("click", () => { const l = SOL.filter(x => !x.a); if (!l.length) return toast("No hay solicitudes sin aviso.");
     wa([`*PENDIENTES DE AVISO: ${l.length}*`, ``].concat(l.map((x, i) => `${i + 1}) ${x.d} · E.E ${x.ee} · ${x.s}`)).join("\n")); });
   q("pfT").addEventListener("change", () => { const v = q("pfD").value; if (!v || /^PSAM-(CNC|TORN)-$/.test(v)) q("pfD").value = q("pfT").value ? "PSAM-" + q("pfT").value + "-" : ""; });
@@ -1821,7 +1977,7 @@ let guardarSolicitudRemoto = null;
     if (Array.isArray(L.matTrab) && L.matTrab.length) window.MAT_TRAB_L = L.matTrab;
     q("sItems") && [...q("sItems").children].forEach(d => {   // las listas abiertas se actualizan sin perder lo elegido
       const t = d.querySelector(".iT"), r = d.querySelector(".iR"), tv = t.value, rv = r.value;
-      t.innerHTML = opts(TRAB, tv) + `<option value="__otro">Otro (escribir)…</option>`; if (tv && !TRAB.includes(tv) && tv !== "__otro") { t.value = "__otro"; d.querySelector(".iTo").hidden = false; d.querySelector(".iTo").value = d.querySelector(".iTo").value || tv; } else t.value = tv || "Fabricación";
+      t.innerHTML = trOpts(tv); if (tv && !TRAB.includes(tv) && tv !== "__otro") { t.value = "__otro"; d.querySelector(".iTo").hidden = false; d.querySelector(".iTo").value = d.querySelector(".iTo").value || tv; } else t.value = tv || "";
       r.innerHTML = opts(ROS, rv); r.value = ROS.includes(rv) ? rv : "Sin rosca";
       const ps = d.querySelector(".iP"), pv = ps.value; ps.innerHTML = pzOpts(pv === "__otro" ? "" : pv); if (pv === "__otro") ps.value = "__otro"; });
   };
@@ -1837,15 +1993,16 @@ let guardarSolicitudRemoto = null;
   const matOpts = v => { const l = matLista(), otro = v && !l.includes(v);
     return `<option value="">Elegir…</option>` + l.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join("") + `<option value="__otro"${otro ? " selected" : ""}>Otro (escribir)…</option>`; };
   const opts = (l, sel) => l.map(x => `<option${x === sel ? " selected" : ""}>${esc(x)}</option>`).join("");
+  const trOpts = sel => `<option value="">Elegir…</option>` + opts(TRAB, sel) + `<option value="__otro">Otro (escribir)…</option>`;
   let n = 0;
   const addItem = () => {
     n++; const d = document.createElement("div"); d.className = "item"; d.dataset.i = n;
     d.innerHTML = `<div class="num"><span>Pieza</span><button type="button" class="del">Quitar</button></div>
       <label>Cantidad<input class="iC" type="number" min="1" step="1" inputmode="numeric" required></label>
-      <label>Trabajo<select class="iT">${opts(TRAB, "Fabricación")}<option value="__otro">Otro (escribir)…</option></select><input class="iTo otro" maxlength="30" placeholder="Escribe el trabajo" hidden></label>
+      <label>Trabajo<select class="iT" required>${trOpts("")}</select><input class="iTo otro" maxlength="30" placeholder="Escribe el trabajo" hidden></label>
       <label>Pieza<select class="iP" required>${pzOpts("")}</select><input class="iPo otro" maxlength="60" placeholder="Escribe la pieza" hidden></label>
-      <label>Material<select class="iMa">${matOpts("")}</select><input class="iMao otro" maxlength="40" placeholder="Escribe el material" hidden></label>
-      <label><span class="rlbl">Tipo de rosca</span><select class="iR">${opts(ROS, "Sin rosca")}</select></label>
+      <label class="lmat"><span class="mlbl">Material</span><select class="iMa">${matOpts("")}</select><input class="iMao otro" maxlength="40" placeholder="Escribe el material" hidden></label>
+      <label class="lros"><span class="rlbl">Tipo de rosca</span><select class="iR">${opts(ROS, "Sin rosca")}</select></label>
       <div class="meds"></div>
       <label class="obs">Descripción de trabajo<textarea class="iO" maxlength="400" rows="2" placeholder="Se llena sola con lo que eliges"></textarea><span class="masdet">✍ Se arma sola. Puedes <b>agregar más detalle</b> al final: agujeros, chaflanes, tolerancias, cómo lo quieres…</span></label>`;
     q("sItems").appendChild(d); pintarMedidas(d); renumerar(); armarDesc();
@@ -1866,55 +2023,136 @@ let guardarSolicitudRemoto = null;
     if (/pasador|perno|\bpin|eje|tornillo|esp[aá]rrago|punta|mu[nñ][oó]n|barra|v[aá]stago/.test(k)) return "S";
     if (/l[aá]mina|plancha|platina|base|oreja|fald[oó]n|peineta|blindaje|tapadera|list[oó]n|piso|cu[nñ]a|[aá]ngulo|angular/.test(k)) return "P";
     return "O"; };
-  /* [clave, etiqueta, tipo, obligatorio, opciones] · tipo: m = medida, s = lista, c = casilla, n = número */
+/* Cada TRABAJO dice qué medidas se piden y si lleva material:
+     fab   = se hace la pieza nueva (lleva material, medidas según la pieza)
+     corte = corte CNC de plancha (lleva material, largo x ancho x espesor)
+     mod   = la pieza ya existe y se le cambia una medida (rectificar, rebajar, mandrinar…): medida actual → medida final
+     perf  = agujeros (perforar, barrenar, avellanar)
+     rosca = correr rosca · extr = extraer tornillo quebrado
+     serv  = servicio a una pieza que ya existe (balanceo, alineación, reparación…) */
+  const PERFIL = {
+    "Fabricación": { t: "fab", mat: "req" }, "Vaciado": { t: "fab", mat: "req" }, "Cambio de pieza": { t: "fab", mat: "req" },
+    "Reconstrucción": { t: "fab", mat: "opt" }, "Diseño": { t: "fab", mat: "opt" },
+    "Corte": { t: "corte", mat: "req" },
+    "Rectificación": { t: "mod", z: "Ø externo" }, "Rebajar medida": { t: "mod", z: "Ø externo" }, "Tornear / maquinar": { t: "mod", z: "Ø externo" },
+    "Mandrinar": { t: "mod", z: "Ø interno" }, "Agrandar agujero": { t: "mod", z: "Ø interno" }, "Refrentar": { t: "mod", z: "Largo" },
+    "Encamisar": { t: "mod", z: "Ø interno", mat: "req" }, "Calzar": { t: "mod", z: "Ø externo", mat: "opt" },
+    "Perforar": { t: "perf" }, "Avellanar": { t: "perf", av: 1 },
+    "Correr rosca": { t: "rosca" }, "Extraer tornillo quebrado": { t: "extr" },
+    "Reparación": { t: "serv", mat: "opt" }, "Modificación": { t: "serv", mat: "opt" }, "Reconstruir": { t: "fab", mat: "opt" } };
+  const perfilDe = tr => { if (!tr) return null; if (PERFIL[tr]) return PERFIL[tr]; const k = tr.toLowerCase();
+    if (/fabric|vaciad|hacer|elabor/.test(k)) return { t: "fab", mat: "req" };
+    if (/cort/.test(k)) return { t: "corte", mat: "req" };
+    if (/encamis/.test(k)) return { t: "mod", z: "Ø interno", mat: "req" };
+    if (/mandrin|agrand/.test(k)) return { t: "mod", z: "Ø interno" };
+    if (/rectific|rebaj|tornea|maquin|refrent|calz/.test(k)) return { t: "mod", z: /refrent/.test(k) ? "Largo" : "Ø externo" };
+    if (/avellan/.test(k)) return { t: "perf", av: 1 };
+    if (/perfor|barren|taladr|agujer/.test(k)) return { t: "perf" };
+    if (/extra/.test(k)) return { t: "extr" };
+    if (/rosc|machuel/.test(k)) return { t: "rosca" };
+    if (/repar|modific/.test(k)) return { t: "serv", mat: "opt" };
+    return { t: "serv" }; };
+  /* [clave, etiqueta, tipo, obligatorio, opciones] · tipo: m = medida, s = lista, c = casilla, n = número, t = texto */
   const CAMPOS = {
     H: [["mi", "Ø interno", "m", 1], ["me", "Ø externo", "m", 1], ["ml", "Largo", "m", 1], ["gra", "Con grasera", "c"]],
     F: [["r1", "Rosca lado 1", "m", 1], ["r2", "Rosca lado 2 (si cambia)", "m"], ["mh", "Tipo", "s", 0, ["Macho - macho", "Macho - hembra", "Hembra - hembra", "Macho", "Hembra"]], ["ml", "Largo (opcional)", "m"]],
     S: [["me", "Ø", "m", 1], ["ml", "Largo", "m", 1], ["rp", "Rosca en", "s", 0, ["Sin rosca", "Una punta", "Ambas puntas", "Toda la pieza"]], ["rm", "Medida de rosca", "m"],
         ["gra", "Con grasera", "c"], ["buj", "Con buje", "c"], ["seg", "Agujero de seguro en la punta", "c"]],
     D: [["me", "Ø externo", "m", 1], ["mi", "Ø interno", "m"], ["mes", "Espesor", "m", 1], ["agn", "Agujeros (cantidad)", "n"], ["agd", "Ø de agujeros", "m"]],
-    P: [["ml", "Largo", "m", 1], ["ma", "Ancho", "m", 1], ["mes", "Espesor", "m", 1], ["agn", "Agujeros (cantidad)", "n"]],
+    P: [["ml", "Largo", "m", 1], ["ma", "Ancho", "m", 1], ["mes", "Espesor", "m", 1], ["agn", "Agujeros (cantidad)", "n"], ["agd", "Ø de agujeros", "m"]],
     O: [["me", "Medida externa", "m", 1], ["ml", "Largo (opcional)", "m"]] };
+  const ZONAS = ["Ø externo", "Ø interno", "Largo", "Espesor", "Asiento / cara"];
+  const camposDe = (P, g) => !P ? [] :
+    P.t === "fab" ? CAMPOS[g].map(c => P.mat === "opt" ? [c[0], c[1], c[2], 0, c[4]] : c) :
+    P.t === "corte" ? CAMPOS.P :
+    P.t === "mod" ? [["zona", "Zona a trabajar", "s", 0, ZONAS], ["mac", "Medida actual", "m"], ["mfi", "Medida final (cómo debe quedar)", "m", 1], ["mzl", "Largo de la zona (opcional)", "m"]] :
+    P.t === "perf" ? (P.av ? [["agn", "Agujeros (cantidad)", "n", 1], ["agd", "Ø del agujero", "m"], ["avd", "Ø del avellanado", "m", 1], ["ang", "Ángulo", "s", 0, ["90°", "82°", "100°", "120°", "60°"]]]
+                           : [["agn", "Agujeros (cantidad)", "n", 1], ["agd", "Ø del agujero", "m", 1], ["agp", "Profundidad (opcional)", "m"], ["pas", "Pasados (de lado a lado)", "c"]]) :
+    P.t === "rosca" ? [["rie", "Rosca", "s", 0, ["Externa", "Interna"]], ["rm", "Medida de rosca", "m", 1], ["hpp", "Hilos por pulgada / paso (opcional)", "t"], ["rl", "Largo de rosca (opcional)", "m"]] :
+    P.t === "extr" ? [["rm", "Ø del tornillo", "m", 1], ["tqn", "Tornillos quebrados", "n"], ["rer", "Volver a roscar", "c"]] :
+    [["ref", "Medida de referencia (opcional)", "m"]];
+  const NOMP = { fab: g => NOMG[g], corte: () => "Corte de plancha", mod: () => "Medida a trabajar · la pieza ya existe", perf: () => "Agujeros · la pieza ya existe",
+    rosca: () => "Rosca · la pieza ya existe", extr: () => "Tornillo quebrado · la pieza ya existe", serv: () => "Servicio · la pieza ya existe" };
   const NOMG = { H: "Pieza hueca", F: "Fitting / rosca", S: "Pieza sólida", D: "Disco / flange", P: "Plancha / corte", O: "Medida" };
   const RLBL = { H: "Rosca interna", F: "Tipo de rosca", S: "Tipo de rosca", D: "Rosca", P: "Rosca", O: "Rosca" };
-  /* Deslizador de medida: pulgadas de 1/16" en 1/16" (hasta 24"), mm de 1 en 1 (hasta 1000), metros de 0.05 en 0.05 (hasta 12) */
+  /* Pulgadas: lista de 1/16" en 1/16" + "Otra medida" para escribir 1/32, 1/64…  ·  mm y m: se escriben libres */
   const gcd = (a, b) => b ? gcd(b, a % b) : a;
   const frac16 = n => { const e = Math.floor(n / 16), r = n % 16, g = gcd(r, 16); return (e ? e : "") + (r ? (e ? " " : "") + (r / g) + "/" + (16 / g) : "") + '"'; };
   const a16 = v => { v = String(v || "").replace(/"/g, "").trim(); if (!v) return 0; let t = 0; v.split(/\s+/).forEach(p => { const f = p.split("/"); t += f.length === 2 ? +f[0] / +f[1] : +p; }); return isFinite(t) ? Math.round(t * 16) : 0; };
+  const PULG16 = Array.from({ length: 576 }, (_, i) => frac16(i + 1));   // 1/16" … 36"
+  const psOpts = v => { v = String(v || ""); const hay = PULG16.includes(v);
+    return `<option value="">Elegir…</option>` + PULG16.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join("") + `<option value="__otro"${v && !hay ? " selected" : ""}>Otra medida (1/32, 1/64…)</option>`; };
   const RANGO = {
-    pulg: { min: 1, max: 384, step: 1, list: "dlMed", ph: 'ej. 1 1/2"', a: n => frac16(+n), desde: a16 },
-    mm: { min: 1, max: 1000, step: 1, list: "dlMm", ph: "ej. 25", a: n => String(+n), desde: v => Math.round(parseFloat(String(v).replace(",", ".")) || 0) },
-    m: { min: 0.05, max: 12, step: 0.05, list: "", ph: "ej. 1.5", a: n => String(Math.round(n * 100) / 100), desde: v => parseFloat(String(v).replace(",", ".")) || 0 } };
+    pulg: { ph: 'ej. 1 17/32', desde: a16 },
+    mm: { ph: "ej. 25.4", desde: v => parseFloat(String(v).replace(",", ".")) || 0 },
+    m: { ph: "ej. 1.5", desde: v => parseFloat(String(v).replace(",", ".")) || 0 } };
+  const syncPs = lab => { const u = lab.querySelector(".mu").value, i = lab.querySelector(".mm"), ps = lab.querySelector(".mps");
+    if (u !== "pulg") { ps.hidden = true; i.hidden = false; return; }
+    ps.hidden = false; const v = i.value.trim(); ps.innerHTML = psOpts(v); i.hidden = !(v && !PULG16.includes(v)) && ps.value !== "__otro"; };
   const pintarMedidas = d => {
-    const g = grupoDe(piezaDe(d)), box = d.querySelector(".meds");
-    if (box.dataset.g === g) return;
+    const tr = trabajoDe(d), P = perfilDe(tr), g = grupoDe(piezaDe(d)), box = d.querySelector(".meds"), key = (P ? P.t + (P.av ? "a" : "") + (P.mat || "") : "-") + g + (P && P.z || "");
+    /* material y rosca solo cuando el trabajo los necesita */
+    const lm = d.querySelector(".lmat"), lr = d.querySelector(".lros");
+    lm.hidden = !P || !P.mat; d.querySelector(".mlbl").textContent = P && P.mat === "opt" ? "Material (opcional)" : "Material";
+    const conRos = P && (P.t === "fab" || P.t === "rosca" || P.t === "extr"); lr.hidden = !conRos; if (!conRos) d.querySelector(".iR").value = "Sin rosca";
+    d.querySelector(".rlbl").textContent = !P ? "Rosca" : P.t === "fab" ? RLBL[g] : "Tipo de rosca";
+    if (box.dataset.g === key) return;
     const prev = {}; box.querySelectorAll("[data-k]").forEach(i => prev[i.dataset.k] = i.type === "checkbox" ? i.checked : i.value);
     box.querySelectorAll("[data-u]").forEach(u => prev["u_" + u.dataset.u] = u.value);
-    box.dataset.g = g;
-    box.innerHTML = `<span class="mg">📏 ${NOMG[g]}</span>` + CAMPOS[g].map(([k, l, t, req, op]) =>
+    if (P && P.z && !prev.zona) prev.zona = P.z;
+    box.dataset.g = key;
+    if (!P) { box.innerHTML = `<span class="mg">📏 Primero elige el <b>trabajo</b>: según el trabajo se piden las medidas y el material.</span>`; return; }
+    box.innerHTML = `<span class="mg">📏 ${NOMP[P.t](g)}${P.mat ? "" : " · no lleva material"}</span>` + camposDe(P, g).map(([k, l, t, req, op]) =>
       t === "c" ? `<label class="mchk"><input type="checkbox" data-k="${k}"${prev[k] ? " checked" : ""}>${l}</label>`
       : t === "s" ? `<label>${l}<select data-k="${k}">${op.map(o => `<option${prev[k] === o ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`
       : t === "n" ? `<label>${l}<input class="mn" data-k="${k}" type="number" min="0" step="1" inputmode="numeric" value="${esc(prev[k] || "")}"></label>`
+      : t === "t" ? `<label>${l}<input class="mt" data-k="${k}" maxlength="20" value="${esc(prev[k] || "")}"></label>`
       : (() => { const u = prev["u_" + k] || "pulg", R = RANGO[u];
-          return `<label class="mmed">${l}<span class="unit"><input class="mm" data-k="${k}" list="${R.list}" inputmode="${u === "pulg" ? "text" : "decimal"}" maxlength="14" placeholder="${R.ph}" value="${esc(prev[k] || "")}"><select class="mu" data-u="${k}" data-prev="${u}">${["pulg", "mm", "m"].map(x => `<option value="${x}"${x === u ? " selected" : ""}>${x}</option>`).join("")}</select></span></label>`; })()).join("");
-    d.querySelector(".rlbl").textContent = RLBL[g];
+          return `<label class="mmed${req ? " req" : ""}">${l}<span class="unit"><select class="mps" data-ps="${k}"></select><input class="mm" data-k="${k}" inputmode="${u === "pulg" ? "text" : "decimal"}" maxlength="14" placeholder="${R.ph}" value="${esc(prev[k] || "")}"><select class="mu" data-u="${k}" data-prev="${u}">${["pulg", "mm", "m"].map(x => `<option value="${x}"${x === u ? " selected" : ""}>${x}</option>`).join("")}</select></span></label>`; })()).join("");
+    box.querySelectorAll(".mmed").forEach(syncPs);
   };
   const pulgada = v => { v = String(v || "").trim(); return /^(\d+(\.\d+)?|\d+ \d+\/\d+|\d+\/\d+)$/.test(v) ? v + '"' : v; };
   const unidadDe = i => { const u = i.parentElement.querySelector(".mu"); return u ? u.value : "pulg"; };
   const enMm = i => unidadDe(i) !== "pulg";
   const conU = (v, u) => { v = String(v || "").trim().replace(/\s*(mm|m)$/i, "").replace(/"/g, ""); return v ? v + " " + u : ""; };
   const vals = d => { const v = {}; d.querySelectorAll(".meds [data-k]").forEach(i => v[i.dataset.k] = i.type === "checkbox" ? i.checked : i.classList.contains("mm") ? (enMm(i) ? conU(i.value, unidadDe(i)) : pulgada(i.value)) : i.value.trim()); return v; };
-  const medidasDe = d => { const g = d.querySelector(".meds").dataset.g || "O", v = vals(d);
-    const falta = CAMPOS[g].filter(([k, , t, req]) => req && !v[k]).map(([, l]) => l)
+  const cU = x => String(x || "").replace(/ (mm|m)$/, "$1");
+  /* 1" x 50.8 mm x 2 1/2" → 1"x50.8mmx2 1/2"; si todas son de la misma unidad se pone una sola vez: 1x2 1/2" · 500x300x6mm */
+  const juntaDims = (l, compacto) => { const u = x => /"$/.test(x) ? '"' : / mm$/.test(x) ? "mm" : / m$/.test(x) ? "m" : "";
+    const us = l.map(u);
+    if (!compacto) return l.map(cU).join("x");
+    /* compacto: la unidad va una vez por grupo seguido de la misma unidad (500x300mmx1/4") */
+    return l.map((x, i) => x.replace(/"$/, "").replace(/ (mm|m)$/, "") + (i === l.length - 1 || us[i + 1] !== us[i] ? us[i] : "")).join("x"); };
+  const ZC = { "Ø externo": "Øe", "Ø interno": "Øi", "Largo": "largo", "Espesor": "esp.", "Asiento / cara": "asiento" };
+  const pl = (n, a, b) => +n > 1 ? b : a;
+  const medidasDe = d => { const P = perfilDe(trabajoDe(d)), g = grupoDe(piezaDe(d)), v = vals(d), t = P ? P.t : "";
+    const falta = camposDe(P, g).filter(([k, , ty, req]) => req && !v[k]).map(([, l]) => l)
       .concat([...d.querySelectorAll(".meds .mm")].filter(i => !okMed(i.value, unidadDe(i))).map(i => i.closest("label").firstChild.textContent.trim() + " (formato)"));
+    if (P && P.mat === "req" && !materialDe(d)) falta.push("material");
+    if (P && P.t === "rosca" && d.querySelector(".iR").value === "Sin rosca") falta.push("tipo de rosca");
     let largo = "", corto = "";
-    if (g === "H") { largo = [v.mi && "Ø interno " + v.mi, v.me && "Ø externo " + v.me, v.ml && "largo " + v.ml].filter(Boolean).join(", "); corto = [v.mi, v.me, v.ml].filter(Boolean).join("x"); }
+    if (t === "mod") { largo = v.mfi ? `${/^Ø/.test(v.zona) ? v.zona : v.zona.toLowerCase()} ${v.mac ? "de " + v.mac + " " : ""}a ${v.mfi}` + (v.mzl ? `, en un largo de ${v.mzl}` : "") : "";
+      corto = v.mfi ? `${ZC[v.zona] || v.zona} ${v.mac ? v.mac + " a " : "a "}${v.mfi}` : ""; }
+    else if (t === "perf") { largo = P.av ? (v.agn ? `${v.agn} ${pl(v.agn, "avellanado", "avellanados")}${v.avd ? " de Ø " + v.avd : ""}${v.ang ? " a " + v.ang : ""}${v.agd ? " en agujero de Ø " + v.agd : ""}` : "")
+        : (v.agn ? `${v.agn} ${pl(v.agn, "agujero", "agujeros")}${v.agd ? " de Ø " + v.agd : ""}${v.agp ? ", profundidad " + v.agp : ""}${v.pas ? ", " + pl(v.agn, "pasado", "pasados") : ""}` : "");
+      corto = P.av ? (v.agn ? `${v.agn} avell. Ø${v.avd || ""}` : "") : (v.agn ? `${v.agn} ag. Ø${v.agd || ""}` : ""); }
+    else if (t === "rosca") { largo = v.rm ? `rosca ${(v.rie || "externa").toLowerCase()} de ${v.rm}${v.hpp ? " (" + v.hpp + ")" : ""}${v.rl ? ", largo de rosca " + v.rl : ""}` : ""; corto = v.rm || ""; }
+    else if (t === "extr") { largo = v.rm ? `tornillo de Ø ${v.rm}${+v.tqn > 1 ? " (" + v.tqn + " tornillos)" : ""}${v.rer ? ", volver a roscar" : ""}` : ""; corto = v.rm || ""; }
+    else if (t === "serv") { largo = v.ref ? "medida de referencia " + v.ref : ""; corto = v.ref || ""; }
+    else if (t === "corte" || g === "P") { largo = [v.ml, v.ma, v.mes].filter(Boolean).join(" x ") + (v.mes ? " (largo x ancho x espesor)" : "") + (v.agn ? `, ${v.agn} ${pl(v.agn, "agujero", "agujeros")}${v.agd ? " de Ø " + v.agd : ""}` : ""); corto = [v.ml, v.ma, v.mes].filter(Boolean).join("x"); }
+    else if (g === "H") { largo = [v.mi && "Ø interno " + v.mi, v.me && "Ø externo " + v.me, v.ml && "largo " + v.ml].filter(Boolean).join(", "); corto = [v.mi, v.me, v.ml].filter(Boolean).join("x"); }
     else if (g === "F") { largo = [v.r1 && (v.r2 && v.r2 !== v.r1 ? v.r1 + " a " + v.r2 : v.r1), v.ml && "largo " + v.ml].filter(Boolean).join(", "); corto = [v.r1, v.r2].filter(Boolean).join("x"); }
     else if (g === "S") { largo = [v.me && "Ø " + v.me, v.ml && "largo " + v.ml].filter(Boolean).join(", "); corto = [v.me, v.ml].filter(Boolean).join("x"); }
     else if (g === "D") { largo = [v.me && "Ø externo " + v.me, v.mi && "Ø interno " + v.mi, v.mes && "espesor " + v.mes].filter(Boolean).join(", "); corto = [v.me, v.mi, v.mes].filter(Boolean).join("x"); }
-    else if (g === "P") { largo = [v.ml, v.ma, v.mes].filter(Boolean).join(" x ") + (v.mes ? " (largo x ancho x espesor)" : ""); corto = [v.ml, v.ma, v.mes].filter(Boolean).join("x"); }
     else { largo = [v.me, v.ml && "largo " + v.ml].filter(Boolean).join(", "); corto = [v.me, v.ml].filter(Boolean).join("x"); }
-    return { largo, corto: corto.replace(/ mm/g, "mm"), falta, g, v };
+    /* versiones cortas de la medida para SAP, de la más completa a la más compacta */
+    const dims = t === "corte" || (t === "fab" && g === "P") ? [v.ml, v.ma, v.mes] : t === "fab" ? ({ H: [v.mi, v.me, v.ml], F: [v.r1, v.r2], S: [v.me, v.ml], D: [v.me, v.mi, v.mes] }[g] || [v.me, v.ml]) : null;
+    let cortos;
+    if (dims) { const l = dims.filter(Boolean); cortos = l.length ? [juntaDims(l, 0), juntaDims(l, 1)] : [""]; }
+    else if (t === "mod") cortos = v.mfi ? [v.mac ? `${ZC[v.zona] || v.zona} ${cU(v.mac)} a ${cU(v.mfi)}` : `${ZC[v.zona] || v.zona} a ${cU(v.mfi)}`, `${(ZC[v.zona] || "").startsWith("Ø") ? "a Ø" : "a "}${cU(v.mfi)}`] : [""];
+    else if (t === "perf") cortos = v.agn ? (P.av ? [`c/${v.agn} avell. Ø${cU(v.avd || "")}`, `${v.agn} avell. Ø${cU(v.avd || "")}`] : [`c/${v.agn} ag. Ø${cU(v.agd || "")}`, `${v.agn} ag. Ø${cU(v.agd || "")}`]) : [""];
+    else cortos = [cU(corto)];
+    return { largo, corto: cortos[0], cortos, falta, g, v, P };
   };
   /* Plural sencillo: buje→bujes, pasador→pasadores, tapón→tapones, fitting→fittings */
   const plural = (p, n) => { p = String(p || "").trim(); if (!p || !(Number(n) > 1)) return p;
@@ -1922,38 +2160,53 @@ let guardarSolicitudRemoto = null;
     let x = /[aeiouáéíóú]$/.test(l) || /ng$/.test(l) ? a + "s" : /z$/.test(l) ? a.slice(0, -1) + "ces" : a.replace(/ón$/, "on").replace(/án$/, "an").replace(/ín$/, "in") + "es";
     return [x].concat(w.slice(1)).join(" "); };
   const trabajoDe = d => d.querySelector(".iT").value === "__otro" ? d.querySelector(".iTo").value.trim() : d.querySelector(".iT").value;
-  const materialDe = d => d.querySelector(".iMa").value === "__otro" ? capMat(d.querySelector(".iMao").value) : d.querySelector(".iMa").value;
+  const materialDe = d => { const P = perfilDe(trabajoDe(d)); if (P && !P.mat) return ""; return d.querySelector(".iMa").value === "__otro" ? capMat(d.querySelector(".iMao").value) : d.querySelector(".iMa").value; };
+  /* Verbo para empezar la descripción: "Rectificar 1 volante…", "Correr rosca a 2 pasadores…" */
+  const VERBO_D = { "Correr rosca": "Correr rosca a", "Extraer tornillo quebrado": "Extraer tornillo quebrado de", "Revisión / evaluación": "Revisar y evaluar",
+    "Ensamble / armado": "Armar", "Tornear / maquinar": "Maquinar", "Agrandar agujero": "Agrandar agujero a", "Balanceo": "Balancear", "Alineación": "Alinear" };
+  const verboLargo = tr => VERBO_D[tr] || VERBO[tr] || tr;
   /* Descripción de trabajo (texto largo de SAP) armada con lo que eligen */
   const descTrabajo = d => {
     const c = d.querySelector(".iC").value, p = piezaDe(d), tr = trabajoDe(d);
-    if (!p) return "";
-    const m = medidasDe(d), v = m.v, ros = d.querySelector(".iR").value, rosOk = ros && ros !== "Sin rosca";
-    const partes = [`${tr || "Trabajo"} de ${c ? c + " " : ""}${plural(p, c).toLowerCase()}`];
-    if (m.g === "S") {
-      if (v.me || v.ml) partes[0] += ` de ${[v.me && "Ø " + v.me, v.ml && v.ml + " de largo"].filter(Boolean).join(" y ")}`;
-      if (v.rp && v.rp !== "Sin rosca") partes.push(`rosca${rosOk ? " " + ros : ""}${v.rm ? " de " + v.rm : ""} ${v.rp === "Una punta" ? "en una punta" : v.rp === "Ambas puntas" ? "en ambas puntas" : "en toda la pieza"}`);
-      else if (rosOk) partes.push(`rosca ${ros}${v.rm ? " de " + v.rm : ""}`);
-      if (v.gra) partes.push("con grasera"); if (v.buj) partes.push("con buje"); if (v.seg) partes.push("con agujero de seguro en la punta");
-    } else if (m.g === "F") {
-      if (v.mh) partes[0] += ` ${v.mh.toLowerCase()}`;
-      if (v.r1) partes[0] += ` de ${v.r2 && v.r2 !== v.r1 ? v.r1 + " a " + v.r2 : v.r1}`;
-      if (rosOk) partes.push(`rosca ${ros}`);
-      if (v.ml) partes.push(`largo ${v.ml}`);
-    } else {
-      if (m.largo) partes[0] += ` de ${m.largo}`;
-      if (rosOk) partes.push(`${m.g === "H" ? "rosca interna" : "rosca"} ${ros}`);
-      if (v.gra) partes.push("con grasera");
-      if (v.agn) partes.push(`${v.agn} agujero${v.agn > 1 ? "s" : ""}${v.agd ? " de " + v.agd : ""}`);
-    }
-    const mat = materialDe(d);
-    return partes.join(", ") + (mat ? `. Material: ${mat}` : "") + ".";
+    if (!p || !tr) return "";
+    const m = medidasDe(d), v = m.v, P = m.P, ros = d.querySelector(".iR").value, rosOk = ros && ros !== "Sin rosca", mat = materialDe(d);
+    const pz = `${c ? c + " " : ""}${plural(p, c).toLowerCase()}`, vb = verboLargo(tr);
+    let txt;
+    if (P.t === "fab" || P.t === "corte") {
+      const partes = [`${vb} ${pz}`];
+      if (m.g === "S" && P.t === "fab") {
+        if (v.me || v.ml) partes[0] += ` de ${[v.me && "Ø " + v.me, v.ml && v.ml + " de largo"].filter(Boolean).join(" y ")}`;
+        if (v.rp && v.rp !== "Sin rosca") partes.push(`rosca${rosOk ? " " + ros : ""}${v.rm ? " de " + v.rm : ""} ${v.rp === "Una punta" ? "en una punta" : v.rp === "Ambas puntas" ? "en ambas puntas" : "en toda la pieza"}`);
+        else if (rosOk) partes.push(`rosca ${ros}${v.rm ? " de " + v.rm : ""}`);
+        if (v.gra) partes.push("con grasera"); if (v.buj) partes.push("con buje"); if (v.seg) partes.push("con agujero de seguro en la punta");
+      } else if (m.g === "F" && P.t === "fab") {
+        if (v.mh) partes[0] += ` ${v.mh.toLowerCase()}`;
+        if (v.r1) partes[0] += ` de ${v.r2 && v.r2 !== v.r1 ? v.r1 + " a " + v.r2 : v.r1}`;
+        if (rosOk) partes.push(`rosca ${ros}`);
+        if (v.ml) partes.push(`largo ${v.ml}`);
+      } else {
+        if (m.largo) partes[0] += ` de ${m.largo}`;
+        if (rosOk) partes.push(`${m.g === "H" ? "rosca interna" : "rosca"} ${ros}`);
+        if (v.gra) partes.push("con grasera");
+        if (v.agn && P.t === "fab" && m.g !== "P") partes.push(`${v.agn} ${pl(v.agn, "agujero", "agujeros")}${v.agd ? " de Ø " + v.agd : ""}`);
+      }
+      txt = partes.join(", ");
+    } else if (P.t === "rosca") txt = `${vb} ${pz}${m.largo ? ": " + m.largo.replace(/^rosca /, "rosca " + (rosOk ? ros + " " : "")) : rosOk ? ": rosca " + ros : ""}`;
+    else if (P.t === "extr") txt = `${vb} ${pz}${m.largo ? ": " + m.largo.replace(/^tornillo de Ø ([^,(]+)/, "tornillo de Ø $1" + (rosOk ? " " + ros : "")) : ""}`;
+    else txt = `${vb} ${pz}${m.largo ? ": " + m.largo : ""}`;
+    return txt + (mat ? `. Material: ${mat}` : "") + ".";
   };
   /* Se actualiza sola; si escriben algo extra al final, eso se respeta */
   const armarTrabajo = d => { const o = d.querySelector(".iO"), nuevo = descTrabajo(d), viejo = d.dataset.auto || "";
     if (!o.value.trim() || o.value === viejo) o.value = nuevo;
     else if (viejo && o.value.startsWith(viejo)) o.value = nuevo + o.value.slice(viejo.length);
     d.dataset.auto = nuevo; };
-  q("sItems").addEventListener("input", e => { const it = e.target.closest(".item"); if (it && e.target.classList.contains("iPo")) pintarMedidas(it); }, true);
+  q("sItems").addEventListener("input", e => { const it = e.target.closest(".item"); if (it && (e.target.classList.contains("iPo") || e.target.classList.contains("iTo"))) pintarMedidas(it); }, true);
+  q("sItems").addEventListener("change", e => { const it = e.target.closest(".item"); if (it && e.target.classList.contains("iT")) { const o = it.querySelector(".iTo"); o.hidden = e.target.value !== "__otro"; pintarMedidas(it); } }, true);
+  /* Pulgadas: al elegir de la lista se escribe la medida; "Otra medida" abre el cuadro para escribir 1/32, 1/64… */
+  q("sItems").addEventListener("change", e => { const ps = e.target; if (!ps.classList.contains("mps")) return; const i = ps.parentElement.querySelector(".mm");
+    if (ps.value === "__otro") { i.hidden = false; if (PULG16.includes(i.value)) i.value = ""; i.placeholder = "ej. 1 17/32"; i.focus(); }
+    else { i.value = ps.value; i.hidden = true; i.classList.remove("bad"); } }, true);
   q("sItems").addEventListener("change", e => { const t = e.target, it = t.closest(".item"); if (!it || !t.classList.contains("iP")) return;
     const o = it.querySelector(".iPo"); o.hidden = t.value !== "__otro"; if (!o.hidden) o.focus(); pintarMedidas(it); }, true);
   /* Medidas: pulg solo en fracción (1 1/4"), mm en decimal (25.4), m en entero o decimal (1.5) */
@@ -1970,17 +2223,14 @@ let guardarSolicitudRemoto = null;
     if (t.classList.contains("mm")) { const u = unidadDe(t);
       if (u === "pulg" && okMed(t.value, u)) t.value = pulgada(t.value.replace(/"/g, ""));
       const bad = !okMed(t.value, u); t.classList.toggle("bad", bad);
-      if (bad) toast(u === "pulg" ? 'En pulgadas escribe en fracción: 3/8, 1 1/4, 2' : u === "mm" ? "En mm escribe el número, con punto si lleva decimal: 25.4" : "En metros escribe entero o decimal: 1.5", 4500);
-      const sl = t.closest("label").querySelector(".msl"), n = RANGO[u].desde(t.value); if (sl && n && !bad) sl.value = n; }
-    if (t.classList.contains("mu")) { const i = t.parentElement.querySelector(".mm"), Rg = RANGO[t.value], sl = t.closest("label").querySelector(".msl"), antes = t.dataset.prev || "pulg";
-      if (Rg.list) i.setAttribute("list", Rg.list); else i.removeAttribute("list"); i.placeholder = Rg.ph;
+      if (bad) toast(u === "pulg" ? 'En pulgadas escribe en fracción: 17/32, 1 3/64, 2' : u === "mm" ? "En mm escribe el número, con punto si lleva decimal: 25.4" : "En metros escribe entero o decimal: 1.5", 4500);
+      }
+    if (t.classList.contains("mu")) { const i = t.parentElement.querySelector(".mm"), Rg = RANGO[t.value], antes = t.dataset.prev || "pulg";
+      i.removeAttribute("list"); i.placeholder = Rg.ph;
       i.inputMode = t.value === "pulg" ? "text" : "decimal";
       i.value = okMed(i.value, antes) ? deMm(aMm(i.value.replace(/"/g, ""), antes), t.value) : "";   // convierte la medida a la nueva unidad
-      i.classList.remove("bad"); t.dataset.prev = t.value;
-      if (sl) { sl.min = Rg.min; sl.max = Rg.max; sl.step = Rg.step; sl.value = Rg.desde(i.value) || Rg.min; } } }, true);
-  /* Al deslizar se escribe la medida (se puede corregir a mano) */
-  q("sItems").addEventListener("input", e => { const sl = e.target; if (!sl.classList.contains("msl")) return;
-    const i = sl.closest("label").querySelector(".mm"); i.value = RANGO[unidadDe(i)].a(sl.value); armarDesc(); });
+      i.classList.remove("bad"); t.dataset.prev = t.value; syncPs(t.closest("label"));
+    } }, true);
   const renumerar = () => [...q("sItems").children].forEach((d, i) => { d.querySelector(".num span").textContent = "Pieza"; d.querySelector(".del").hidden = q("sItems").children.length === 1; });
   q("sItems").addEventListener("click", e => { if (e.target.classList.contains("del")) { e.target.closest(".item").remove(); renumerar(); armarDesc(); } });
   const VERBO = { "Fabricación": "Fabricar", "Rectificación": "Rectificar", "Perforar": "Perforar", "Corte": "Cortar", "Correr rosca": "Correr rosca",
@@ -1989,40 +2239,59 @@ let guardarSolicitudRemoto = null;
     "Revisión / evaluación": "Revisar", "Calzar": "Calzar", "Tornear / maquinar": "Tornear", "Encamisar": "Encamisar", "Mandrinar": "Mandrinar", "Prensar": "Prensar",
     "Ajuste": "Ajustar", "Centrado": "Centrar", "Agrandar agujero": "Agrandar", "Atornillar": "Atornillar", "Pulir": "Pulir", "Vaciado": "Vaciar", "Alineación": "Alinear",
     "Lubricar": "Lubricar", "Desinstalación": "Desinstalar", "Reconstrucción": "Reconstruir", "Diseño": "Diseñar" };
-  /* Descripción SAP (resumen de máx. 40 letras, no se edita): pone lo más importante y agrega detalles mientras quepan, sin cortar palabras */
-  const ROS_C = { "NPT (Rosca para tubería)": "NPT", "UNC Ordinaria": "UNC", "UNF (Rosca fina)": "UNF", "Milimétrica fina": "rosca mm fina", "Milimétrica ordinaria": "rosca mm" };
-  const MAT_C = { "Inoxidable": "inox", "Hierro fundido": "H.fundido", "Aluminio": "alum." };
+/* Descripción SAP (máx. 40 letras, no se edita). Siempre lleva: trabajo + cantidad + pieza + la medida principal del trabajo.
+     Si no cabe se abrevia en este orden: quita "de", verbo corto, pieza en singular/abreviada, medidas compactas. Luego agrega extras mientras quepan. */
+  const ROS_C = { "NPT (Rosca para tubería)": "NPT", "UNC Ordinaria": "UNC", "UNF (Rosca fina)": "UNF", "Milimétrica fina": "mm fina", "Milimétrica ordinaria": "mm" };
+  const MAT_C = { "Inoxidable": "inox", "Hierro fundido": "H.fund.", "Aluminio": "alum.", "Hierro": "hierro", "Bronce": "bronce" };
+  const VC = { "Fabricar": "Fab.", "Rectificar": "Rect.", "Perforar": "Perf.", "Avellanar": "Avell.", "Modificar": "Modif.", "Balancear": "Balanc.", "Correr rosca": "Roscar", "Ensamblar": "Ensam.",
+    "Reparar": "Rep.", "Mandrinar": "Mandr.", "Encamisar": "Encam.", "Reconstruir": "Recons.", "Rebajar": "Rebaj.", "Refrentar": "Refr.", "Agrandar": "Agrand.", "Desinstalar": "Desinst.", "Instalar": "Inst.", "Extraer": "Extraer", "Cortar": "Cort.", "Tornear": "Torn.", "Instalar": "Inst." };
+  const PZ_C = { "abrazadera": "abraz.", "eje propulsor": "eje prop.", "base de anclaje": "base ancl.", "juego de bujes": "jgo bujes", "barra roscada": "barra rosc.", "barra cuadrada": "barra cuad.",
+    "balancín (valancín)": "balancín", "flange / brida": "flange", "shim (laina)": "laina", "portaplato": "portapl.", "pin master": "pin master" };
+  const abrevPz = p => { const k = p.toLowerCase(); if (PZ_C[k]) return PZ_C[k]; return k.split(" ").map(w => w.length > 7 ? w.slice(0, 5) + "." : w).join(" "); };
+  const compacta = m => m.replace(/"x/g, "x").replace(/ a /g, ">");   // 1"x1/2"x2" → 1x1/2x2"
+  let sapInfo = { faltan: [] };
   const descAuto = () => {
-    const L = q("sL").value, its = [...q("sItems").children], d = its[0];
-    if (!d || !piezaDe(d)) return "";
-    const tr = trabajoDe(d), m = medidasDe(d), v = m.v, ros = d.querySelector(".iR").value, rc = ROS_C[ros] || "", mat = materialDe(d);
-    /* Siempre: trabajo + cantidad + pieza + medidas. Si no cabe en 40, se abrevia (sin cortar la medida) */
-    const pre = L ? "PSAM-" + L + "-" : "PSAM-…-", cant = d.querySelector(".iC").value || "", pz = piezaDe(d), med = (m.corto || "").replace(/ (mm|m)\b/g, "$1");
-    const VC = { "Fabricar": "Fab.", "Rectificar": "Rect.", "Perforar": "Perf.", "Avellanar": "Avell.", "Modificar": "Modif.", "Balancear": "Balanc.", "Correr rosca": "Roscar", "Ensamblar": "Ensam.", "Reparar": "Rep.", "Mandrinar": "Mandr.", "Encamisar": "Encam.", "Reconstruir": "Recons." };
-    const vb = VERBO[tr] || tr || "", vbc = VC[vb] || vb;
-    const arma = (v, p, de) => (pre + [v, cant, p, med ? (de ? "de " : "") + med : ""].filter(Boolean).join(" ")).replace(/\s+/g, " ").trim();
-    const cands = [arma(vb, plural(pz, cant), true), arma(vb, plural(pz, cant), false), arma(vbc, plural(pz, cant), false), arma(vbc, pz, false)];
-    let txt = cands.find(x => x.length <= 40);
-    if (!txt) { const base = arma(vbc, "", false), sobra = 40 - base.length - 1; const pc = sobra >= 4 ? (pz.length > sobra ? pz.slice(0, sobra - 1) + "." : pz) : "";
-      txt = (pre + [vbc, cant, pc, med].filter(Boolean).join(" ")).replace(/\s+/g, " ").trim(); }
-    if (txt.length > 40) txt = txt.slice(0, 40);
-    m.corto = "";   // la medida ya va puesta
+    const L = q("sL").value, d = q("sItems").children[0];
+    sapInfo = { faltan: [] };
+    if (!d || !piezaDe(d) || !trabajoDe(d)) return "";
+    const tr = trabajoDe(d), m = medidasDe(d), v = m.v, P = m.P, ros = d.querySelector(".iR").value, rc = ROS_C[ros] || "", mat = materialDe(d);
+    const pre = "PSAM-" + (L || "TORN") + "-", cant = d.querySelector(".iC").value || "", pz = piezaDe(d).toLowerCase();
+    let vb = VERBO[tr] || tr, vbc = VC[vb] || vb;
+    if (P.t === "extr") { vb = "Extraer tornillo"; vbc = "Extr. torn."; }
+    const dm = P.t === "perf" || P.t === "extr" || P.t === "rosca" ? "" : "de ";
+    const frase = (V, Pz, M, de) => P.t === "extr" ? [V, M, "de", cant, Pz] : P.t === "perf" ? [V, cant, Pz, M] : [V, cant, Pz, M ? (de ? dm : "") + M : ""];
+    const arma = a => (pre + a.filter(Boolean).join(" ")).replace(/\s+/g, " ").trim();
+    const pzP = plural(pz, cant), pzA = abrevPz(pz), pzAP = /\.$/.test(pzA) ? pzA : plural(pzA, cant);
+    /* lo que no debe faltar según el trabajo (si cabe): tipo de rosca al roscar, material al fabricar */
+    const imp = P.t === "rosca" || P.t === "extr" ? (rc ? [rc] : []) : (P.t === "fab" || P.t === "corte") && mat ? [MAT_C[mat] || mat.toLowerCase()] : [];
+    const cands = [];
+    [imp, []].forEach(ex => m.cortos.forEach((M, mi) => [[vb, pzP], [vbc, pzP], [vbc, pzAP], [vbc, pzA], [vbc, pz.length > 5 ? pz.slice(0, 4) + "." : pz]].forEach(([V, Pz], k) => {
+      if (!mi && !k) cands.push([arma(frase(V, Pz, M, 1).concat(ex)), ex]); cands.push([arma(frase(V, Pz, M, 0).concat(ex)), ex]); })));
+    let hit = cands.find(([x]) => x.length <= 40), txt, usados = [];
+    if (hit) { txt = hit[0]; usados = hit[1]; }
+    else { txt = arma(frase(vbc, pzA, m.cortos[m.cortos.length - 1], 0)); sapInfo.faltan.push("medida completa"); if (txt.length > 40) txt = txt.slice(0, 40).replace(/\s+\S*$/, ""); }
+    /* extras por orden de importancia */
     const extra = [];
-    if (m.corto) extra.push("de " + m.corto);
-    if (m.g === "F" && v.mh) extra.push(v.mh.replace("Macho", "M").replace("macho", "M").replace("Hembra", "H").replace("hembra", "H").replace(/ /g, ""));
-    if (its.length > 1) extra.push("y otras");
-    if (m.g === "S") { if (v.rp && v.rp !== "Sin rosca") extra.push(v.rp === "Ambas puntas" ? "rosca 2 puntas" : v.rp === "Una punta" ? "rosca 1 punta" : "roscado"); if (rc) extra.push(rc);
-      if (v.gra) extra.push("c/grasera"); if (v.buj) extra.push("c/buje"); if (v.seg) extra.push("c/seguro"); }
-    else { if (rc) extra.push(m.g === "H" ? "rosca int " + rc : rc); if (v.gra) extra.push("c/grasera"); if (v.agn) extra.push(`c/${v.agn} agujeros`); }
-    if (mat) extra.push(MAT_C[mat] || mat.toLowerCase());
-    if (txt.length > 40) return txt.slice(0, 40).replace(/\s+\S*$/, "");
-    extra.forEach(x => { if ((txt + " " + x).length <= 40) txt += " " + x; });
+    if (P.t === "fab") {
+      if (m.g === "F" && v.mh) extra.push([v.mh.replace(/Macho/gi, "M").replace(/Hembra/gi, "H").replace(/ /g, ""), "tipo"]);
+      if (m.g === "S" && v.rp && v.rp !== "Sin rosca") extra.push([v.rp === "Ambas puntas" ? "rosca 2 puntas" : v.rp === "Una punta" ? "rosca 1 punta" : "roscado", "rosca"]);
+      if (rc) extra.push([m.g === "H" ? "rosca int " + rc : rc, "tipo de rosca"]);
+      if (v.gra) extra.push(["c/grasera", "grasera"]); if (v.buj) extra.push(["c/buje", "buje"]); if (v.seg) extra.push(["c/seguro", "seguro"]);
+      if (v.agn) extra.push([`c/${v.agn} ag.`, "agujeros"]);
+    }
+    if (P.t === "corte" && v.agn) extra.push([`c/${v.agn} ag.`, "agujeros"]);
+    if (P.t === "rosca") { if (rc && !usados.includes(rc)) extra.push([rc, "tipo de rosca"]); extra.push([v.rie === "Interna" ? "int." : "ext.", "interna/externa"]); }
+    if (P.t === "extr") { if (rc && !usados.includes(rc)) extra.push([rc, "tipo de rosca"]); if (v.rer) extra.push(["y roscar", "volver a roscar"]); }
+    if (P.t === "perf" && v.pas) extra.push(["pasados", "pasados"]);
+    if (mat && !usados.length) extra.push([MAT_C[mat] || mat.toLowerCase(), "material"]);
+    extra.forEach(([x, n]) => { if (usados.includes(x)) return; if ((txt + " " + x).length <= 40) txt += " " + x; else sapInfo.faltan.push(n); });
+    if (!L) sapInfo.faltan.unshift("elige el taller (CNC o Tornos)");
     return txt;
   };
   const crecer = o => { o.style.height = "auto"; o.style.height = (o.scrollHeight + 4) + "px"; };
   const armarDesc = () => { [...q("sItems").children].forEach(d => { armarTrabajo(d); crecer(d.querySelector(".iO")); });
     const v = descAuto(); q("sD").value = v; q("sDv").textContent = v || "Se arma sola al llenar la pieza"; q("sDv").classList.toggle("vacia", !v);
-    q("sDn").textContent = v ? v.length + " / 40 caracteres" : ""; };
+    q("sDn").innerHTML = v ? `<span class="${v.length > 40 ? "sbad" : "sok"}">${v.length} / 40 caracteres</span>` + (sapInfo.faltan.length ? `<span class="sfal">No cupo en 40 letras (sí va en la Descripción de trabajo): ${esc(sapInfo.faltan.join(", "))}</span>` : `<span class="sok">✓ Lleva todo: trabajo, cantidad, pieza y medidas</span>`) : ""; };
   q("sItems").addEventListener("input", e => { if (e.target.classList.contains("iO")) crecer(e.target); });
   q("sL").addEventListener("change", armarDesc);
   q("sItems").addEventListener("input", e => { if (!e.target.classList.contains("iO")) armarDesc(); });
@@ -2089,6 +2358,7 @@ let guardarSolicitudRemoto = null;
     if (!/^\d{5,7}$/.test(q("sF").value)) return msg("Escribe la ficha del supervisor (solo números).", true);
     if (!supervisorSol()) return msg(q("sN").value === "__otro" ? "Escribe el nombre del supervisor." : "Elige el nombre del supervisor.", true);
     const items = leerItems();
+    if (items.some(it => !it.trabajo)) return msg("Elige el trabajo.", true);
     if (items.some(it => !it.cant || !it.pieza)) return msg("Cada pieza necesita cantidad y pieza.", true);
     const sinMed = items.findIndex(it => it.falta.length); if (sinMed >= 0) return msg(`Pieza ${sinMed + 1}: falta ${items[sinMed].falta.join(", ")}.`, true);
     if (!/^PSAM-(CNC|TORN)-./.test(q("sD").value)) return msg("La descripción SAP debe empezar con PSAM-CNC- o PSAM-TORN-.", true);
