@@ -41,6 +41,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15
 h1,h2{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:.01em}
 .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 
+.hero h1 .ver{font-family:var(--f-mono);font-size:13px;font-weight:700;vertical-align:middle;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 9px;margin-left:6px}
 .hero{background:linear-gradient(120deg,var(--brand-2),var(--brand) 60%,var(--cane) 140%);color:var(--brand-ink);border-radius:12px;padding:20px 22px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-40px;top:-30px;width:220px;height:220px;border-radius:50%;border:26px solid rgba(255,255,255,.08)}
 .hero .eyebrow{font-family:var(--f-display);text-transform:uppercase;letter-spacing:.14em;font-size:13px;font-weight:600;color:var(--gold)}
@@ -690,7 +691,7 @@ select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,
 
 <div class="wrap">
   <header class="hero">
-    <h1>Trabajos Tornos y Cortadora plasma CNC</h1>
+    <h1>Trabajos Tornos y Cortadora plasma CNC <span class="ver">v63</span></h1>
   </header>
 
   <div id="banner" class="banner">Conectando con el registro compartido…</div>
@@ -2088,7 +2089,10 @@ let guardarSolicitudRemoto = null;
     m: { ph: "ej. 1.5", desde: v => parseFloat(String(v).replace(",", ".")) || 0 } };
   const syncPs = lab => { const u = lab.querySelector(".mu").value, i = lab.querySelector(".mm"), ps = lab.querySelector(".mps");
     if (u !== "pulg") { ps.hidden = true; i.hidden = false; return; }
-    ps.hidden = false; const v = i.value.trim(); ps.innerHTML = psOpts(v); i.hidden = !(v && !PULG16.includes(v)) && ps.value !== "__otro"; };
+    const v = i.value.trim(), otra = !!v && !PULG16.includes(v); ps.innerHTML = psOpts(v); ps.hidden = otra; i.hidden = !otra; };
+  /* si borran la medida escrita, vuelve la lista de 1/16" */
+  q("sItems").addEventListener("focusout", e => { const i = e.target; if (!i.classList || !i.classList.contains("mm")) return; const lab = i.closest("label"); if (!lab || unidadDe(i) !== "pulg") return;
+    if (!i.value.trim()) setTimeout(() => syncPs(lab), 150); });
   const pintarMedidas = d => {
     const tr = trabajoDe(d), P = perfilDe(tr), g = grupoDe(piezaDe(d)), box = d.querySelector(".meds"), key = (P ? P.t + (P.av ? "a" : "") + (P.mat || "") : "-") + g + (P && P.z || "");
     /* material y rosca solo cuando el trabajo los necesita */
@@ -2148,7 +2152,8 @@ let guardarSolicitudRemoto = null;
     /* versiones cortas de la medida para SAP, de la más completa a la más compacta */
     const dims = t === "corte" || (t === "fab" && g === "P") ? [v.ml, v.ma, v.mes] : t === "fab" ? ({ H: [v.mi, v.me, v.ml], F: [v.r1, v.r2], S: [v.me, v.ml], D: [v.me, v.mi, v.mes] }[g] || [v.me, v.ml]) : null;
     let cortos;
-    if (dims) { const l = dims.filter(Boolean); cortos = l.length ? [juntaDims(l, 0), juntaDims(l, 1)] : [""]; }
+    if (dims) { const l = dims.filter(Boolean); cortos = l.length ? [juntaDims(l, 0), juntaDims(l, 1)] : [""];
+      for (let k = l.length - 1; k >= 1; k--) cortos.push(juntaDims(l.slice(0, k), 1)); }
     else if (t === "mod") cortos = v.mfi ? [v.mac ? `${ZC[v.zona] || v.zona} ${cU(v.mac)} a ${cU(v.mfi)}` : `${ZC[v.zona] || v.zona} a ${cU(v.mfi)}`, `${(ZC[v.zona] || "").startsWith("Ø") ? "a Ø" : "a "}${cU(v.mfi)}`] : [""];
     else if (t === "perf") cortos = v.agn ? (P.av ? [`c/${v.agn} avell. Ø${cU(v.avd || "")}`, `${v.agn} avell. Ø${cU(v.avd || "")}`] : [`c/${v.agn} ag. Ø${cU(v.agd || "")}`, `${v.agn} ag. Ø${cU(v.agd || "")}`]) : [""];
     else cortos = [cU(corto)];
@@ -2205,7 +2210,7 @@ let guardarSolicitudRemoto = null;
   q("sItems").addEventListener("change", e => { const it = e.target.closest(".item"); if (it && e.target.classList.contains("iT")) { const o = it.querySelector(".iTo"); o.hidden = e.target.value !== "__otro"; pintarMedidas(it); } }, true);
   /* Pulgadas: al elegir de la lista se escribe la medida; "Otra medida" abre el cuadro para escribir 1/32, 1/64… */
   q("sItems").addEventListener("change", e => { const ps = e.target; if (!ps.classList.contains("mps")) return; const i = ps.parentElement.querySelector(".mm");
-    if (ps.value === "__otro") { i.hidden = false; if (PULG16.includes(i.value)) i.value = ""; i.placeholder = "ej. 1 17/32"; i.focus(); }
+    if (ps.value === "__otro") { i.hidden = false; ps.hidden = true; if (PULG16.includes(i.value)) i.value = ""; i.placeholder = 'Escribe: 1 17/32, 3/64…'; i.focus(); }
     else { i.value = ps.value; i.hidden = true; i.classList.remove("bad"); } }, true);
   q("sItems").addEventListener("change", e => { const t = e.target, it = t.closest(".item"); if (!it || !t.classList.contains("iP")) return;
     const o = it.querySelector(".iPo"); o.hidden = t.value !== "__otro"; if (!o.hidden) o.focus(); pintarMedidas(it); }, true);
@@ -2265,10 +2270,11 @@ let guardarSolicitudRemoto = null;
     /* lo que no debe faltar según el trabajo (si cabe): tipo de rosca al roscar, material al fabricar */
     const imp = P.t === "rosca" || P.t === "extr" ? (rc ? [rc] : []) : (P.t === "fab" || P.t === "corte") && mat ? [MAT_C[mat] || mat.toLowerCase()] : [];
     const cands = [];
-    [imp, []].forEach(ex => m.cortos.forEach((M, mi) => [[vb, pzP], [vbc, pzP], [vbc, pzAP], [vbc, pzA], [vbc, pz.length > 5 ? pz.slice(0, 4) + "." : pz]].forEach(([V, Pz], k) => {
-      if (!mi && !k) cands.push([arma(frase(V, Pz, M, 1).concat(ex)), ex]); cands.push([arma(frase(V, Pz, M, 0).concat(ex)), ex]); })));
+    /* la medida completa manda: primero con medida completa (+ material/rosca si cabe), después medida completa sola, y solo al final medida parcial */
+    m.cortos.forEach((M, mi) => (mi > 1 ? [[]] : [imp, []]).forEach(ex => [[vb, pzP], [vbc, pzP], [vbc, pzAP], [vbc, pzA], [vbc, pz.length > 5 ? pz.slice(0, 4) + "." : pz]].forEach(([V, Pz], k) => {
+      if (!mi && !k) cands.push([arma(frase(V, Pz, M, 1).concat(ex)), ex, M]); cands.push([arma(frase(V, Pz, M, 0).concat(ex)), ex, M]); })));
     let hit = cands.find(([x]) => x.length <= 40), txt, usados = [];
-    if (hit) { txt = hit[0]; usados = hit[1]; }
+    if (hit) { txt = hit[0]; usados = hit[1]; if (m.cortos.indexOf(hit[2]) > 1) sapInfo.faltan.push("parte de la medida"); }
     else { txt = arma(frase(vbc, pzA, m.cortos[m.cortos.length - 1], 0)); sapInfo.faltan.push("medida completa"); if (txt.length > 40) txt = txt.slice(0, 40).replace(/\s+\S*$/, ""); }
     /* extras por orden de importancia */
     const extra = [];
@@ -2724,7 +2730,7 @@ render();
 })();
 </script>
 <script>
-if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").catch(function(){}); }
+if ("serviceWorker" in navigator && location.protocol === "https:") { navigator.serviceWorker.register("sw.js").then(function(r){ r.update(); }).catch(function(){}); var yaRecargo = false; navigator.serviceWorker.addEventListener("controllerchange", function(){ if (!yaRecargo) { yaRecargo = true; location.reload(); } }); }
 </script>
 
 </body>
