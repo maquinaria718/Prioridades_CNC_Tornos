@@ -1698,8 +1698,10 @@ document.getElementById("list").addEventListener("click", e => {
     cargando = true; if (!extra) pintar();
     try { const r = await window.planPost({ tipo: "plan_list", pin: planPin(), ...(extra || {}) });
       if (r && r.error === "pin") { store.set("prio.ppin", ""); toast("La clave de Planificación no coincide."); renderPlan(); return r; }
-      if (r && r.ok) { SOL = r.sol || []; cargado = true; }
-      cargando = false; pintar(); return r;
+      if (r && r.ok && Array.isArray(r.sol)) { SOL = r.sol; cargado = true; }
+      cargando = false;
+      if (!r || !r.ok || !Array.isArray(r.sol)) { q("planList").innerHTML = `<div class="empty"><b>La hoja no respondió a Planificación.</b><br>Falta actualizar el Apps Script: pega el código nuevo, guarda y haz <b>Implementar → Administrar implementaciones → ✏️ → Nueva versión</b>.${r && r.error ? `<br><small>(${esc(String(r.error))})</small>` : ""}</div>`; return r; }
+      pintar(); return r;
     } catch (e) { cargando = false; toast("No se pudo leer: " + e.message); pintar(); return null; }
   }
   function pintar(){
