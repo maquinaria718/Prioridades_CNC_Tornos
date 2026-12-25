@@ -1710,16 +1710,16 @@ document.getElementById("list").addEventListener("click", e => {
     q("ptPend").textContent = pend.length; q("ptHecho").textContent = hecho.length;
     const pc = q("planCnt"); pc.textContent = pend.length; pc.hidden = !pend.length;
     document.querySelectorAll("#planTabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pt === tab)));
-    q("planForm").hidden = tab !== "nuevo"; q("planList").hidden = tab === "nuevo"; q("planQ").hidden = tab === "nuevo";
-    if (tab === "nuevo") { llenarSup(); return; }
+    q("planForm").hidden = true;
     if (cargando && !cargado) { q("planList").innerHTML = `<div class="empty">Cargando solicitudes…</div>`; return; }
-    const l = (tab === "pend" ? pend : hecho).filter(x => !busc || [x.ee, x.p, x.s, x.d, x.det, x.a, x.o, x.fi].join(" ").toLowerCase().includes(busc)).sort((a, b) => tab === "pend" ? a.f - b.f : b.f - a.f);
+    const l = (tab === "pend" ? pend : hecho).filter(x => !busc || [x.ee, x.t, x.s, x.d, x.det, x.a, x.o, x.fi, x.pr].join(" ").toLowerCase().includes(busc)).sort((a, b) => tab === "pend" ? a.f - b.f : b.f - a.f);
     if (!l.length) { q("planList").innerHTML = `<div class="empty">${tab === "pend" ? "No hay solicitudes sin aviso. 👍" : "Todavía no hay solicitudes con aviso."}</div>`; return; }
-    q("planList").innerHTML = `<div class="ptabw"><table class="ptab"><thead><tr><th>Fecha</th><th>Equipo</th><th>Pieza</th><th>E.E.</th><th>Supervisor</th><th>Ficha</th><th>Cant.</th><th>Texto orden</th><th>Aviso / Orden</th></tr></thead><tbody>${l.map(x => `<tr>
-      <td data-l="Fecha">${fdt(x.f)}</td><td data-l="Equipo">${esc(taller(x.t))}</td><td data-l="Pieza">${esc(x.p || "—")}</td><td data-l="E.E."><b>${esc(x.ee)}</b></td>
-      <td data-l="Supervisor">${esc(x.s)}</td><td data-l="Ficha">${esc(x.fi || "—")}</td><td data-l="Cant.">${esc(String(x.q || ""))}</td>
-      <td data-l="Texto orden"><div class="txo">${esc(x.d)}</div>${x.det ? `<div class="det">${esc(x.det)}</div>` : ""}${x.org === "Planificación" ? `<span class="org">agregado por Planificación</span>` : ""}</td>
-      <td><div class="acc"><input data-pa="${x.fila}" inputmode="numeric" maxlength="8" placeholder="No. de aviso" value="${esc(x.a)}"><input data-po="${x.fila}" inputmode="numeric" maxlength="8" placeholder="No. de orden" value="${esc(x.o)}"><button class="btn ok" type="button" data-pg="${x.fila}">${x.a ? "Cambiar" : "Guardar"}</button>${x.a ? `<button class="btn wa" type="button" data-pw="${x.fila}">📲 WhatsApp</button>` : ""}</div></td></tr>`).join("")}</tbody></table></div>`;
+    q("planList").innerHTML = `<div class="ptabw"><table class="ptab"><thead><tr><th>Fecha</th><th>Equipo</th><th>Laboratorio</th><th>Supervisor</th><th>Ficha</th><th>Descripción</th><th>Aviso / Orden</th></tr></thead><tbody>${l.map(x => `<tr>
+      <td data-l="Fecha">${fdt(x.f)}</td><td data-l="Equipo"><b>${esc(x.ee)}</b></td><td data-l="Laboratorio">${esc(x.t)}</td>
+      <td data-l="Supervisor">${esc(x.s)}${x.pr ? `<div class="det">${esc(x.pr)}</div>` : ""}</td><td data-l="Ficha">${esc(x.fi || "—")}</td>
+      <td data-l="Descripción"><div class="txo">${esc(x.d)}</div>${x.det ? `<div class="det">${esc(x.det)}</div>` : ""}</td>
+      <td><div class="acc"><input data-pa="${x.fila}" inputmode="numeric" maxlength="8" placeholder="No. de aviso" value="${esc(x.a)}"><input data-po="${x.fila}" inputmode="numeric" maxlength="8" placeholder="No. de orden" value="${esc(x.o)}">
+        <button class="btn ok" type="button" data-pg="${x.fila}">${x.a ? "Cambiar" : "Guardar"}</button><button class="btn wa" type="button" data-pw="${x.fila}">📲 WhatsApp</button></div></td></tr>`).join("")}</tbody></table></div>`;
   }
   function llenarSup(){ const v = q("pfS").value, l = [...new Set([...NAMES, ...(window.PER_SUP || [])])].filter(x => /[A-ZÁÉÍÓÚÑ]{2}/i.test(x) && !/^#/.test(x)).sort((a, b) => a.localeCompare(b, "es"));
     q("pfS").innerHTML = `<option value="">Elegir…</option>` + l.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join(""); }
@@ -1736,7 +1736,7 @@ document.getElementById("list").addEventListener("click", e => {
     else { q("planMsg").textContent = "Clave incorrecta"; q("planMsg").className = "capmsg err"; } };
   q("planOk").addEventListener("click", entrar); q("planPin").addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
   q("vPlan").addEventListener("click", () => setVista("plan"));
-  q("planTabs").addEventListener("click", e => { const b = e.target.closest("button[data-pt]"); if (b) { tab = b.dataset.pt; pintar(); } });
+  q("planTabs").addEventListener("click", e => { const b = e.target.closest("button[data-pt]"); if (!b) return; if (b.dataset.pt === "nuevo") { setVista("sol"); return; } tab = b.dataset.pt; pintar(); });
   q("planQ").addEventListener("input", pintar);
   q("planRef").addEventListener("click", () => traer());
   const solo8 = e => { const t = e.target; if (t.matches("[data-pa],[data-po],#pfE,#pfA,#pfO,#pfF")) t.value = t.value.replace(/\D/g, "").slice(0, t.id === "pfF" ? 7 : 8); };
@@ -1751,8 +1751,12 @@ document.getElementById("list").addEventListener("click", e => {
   q("pfS").addEventListener("change", () => { q("pfF").value = fichaDe(q("pfS").value); });
   /* WhatsApp: avisar que ya está el aviso, o recordar las que faltan */
   const wa = t => { const u = esMovil ? `https://wa.me/?text=${encodeURIComponent(t)}` : `https://web.whatsapp.com/send?text=${encodeURIComponent(t)}`; if (!window.open(u, "_blank")) location.href = u; };
-  q("planList").addEventListener("click", e => { const b = e.target.closest("button[data-pw]"); if (!b) return; const x = SOL.find(y => String(y.fila) === b.dataset.pw); if (!x) return;
-    wa([`*AVISO CREADO: ${x.a}*${x.o ? `\nOrden: ${x.o}` : ""}`, ``, x.d, `E.E: ${x.ee}`, `${taller(x.t)}${x.p ? " · " + x.p : ""}${x.q ? " · Cant. " + x.q : ""}`, `Supervisor: ${x.s}${x.fi ? " (ficha " + x.fi + ")" : ""}`, x.det ? `\n${x.det}` : ""].filter(v => v !== "").join("\n")); });
+  q("planList").addEventListener("click", async e => { const b = e.target.closest("button[data-pw]"); if (!b) return; const f = b.dataset.pw;
+    const a = q("planList").querySelector(`[data-pa="${f}"]`).value, o = q("planList").querySelector(`[data-po="${f}"]`).value;
+    if (a && a.length !== 8) return toast("El aviso debe tener 8 números"); if (o && o.length !== 8) return toast("La orden debe tener 8 números");
+    let x = SOL.find(y => String(y.fila) === f); if (!x) return;
+    if (a && (a !== x.a || o !== x.o)) { b.disabled = true; b.textContent = "Guardando…"; const r = await traer({ tipo: "plan_aviso", fila: f, aviso: a, orden: o }); if (!r || !r.ok) return; x = SOL.find(y => String(y.fila) === f) || x; }
+    wa([`aviso: ${a || "(pendiente)"}`, `orden: ${o || "(pendiente)"}`, `equipo: ${x.ee}`, `supervisor: ${x.s}`, `descripción: ${x.det || x.d}`].join("\n")); });
   q("planRec").addEventListener("click", () => { const l = SOL.filter(x => !x.a); if (!l.length) return toast("No hay solicitudes sin aviso.");
     wa([`*PENDIENTES DE AVISO: ${l.length}*`, ``].concat(l.map((x, i) => `${i + 1}) ${x.d} · E.E ${x.ee} · ${x.s}`)).join("\n")); });
   q("pfT").addEventListener("change", () => { const v = q("pfD").value; if (!v || /^PSAM-(CNC|TORN)-$/.test(v)) q("pfD").value = q("pfT").value ? "PSAM-" + q("pfT").value + "-" : ""; });
