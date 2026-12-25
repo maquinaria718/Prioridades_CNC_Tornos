@@ -312,6 +312,8 @@ details.group[open] .caret{transform:rotate(90deg)}
 .ptab input{width:108px;font:inherit;font-family:ui-monospace,monospace;padding:7px 8px;border:1.5px solid #c9cde8;border-radius:7px}
 .ptab .acc{display:flex;flex-direction:column;gap:6px} .ptab .org{font-size:11px;font-weight:700;color:#1e2a78;background:#e7e9f8;border-radius:999px;padding:2px 8px;display:inline-block;margin-top:4px}
 .ptabw{overflow:auto;border:1.5px solid #c9cde8;border-radius:10px}
+.ptab.pav th{background:#9fc5e8;color:#0b2540;white-space:nowrap;font-size:13px;text-align:center} .ptab.pav td{white-space:nowrap} .ptab.pav td.txo,.ptab.pav td.det{white-space:normal;min-width:230px}
+.ptab.pav td.det{min-width:320px;margin:0} .ptab .pst{font-weight:800;font-size:12px;border-radius:999px;padding:3px 9px} .pst.so{background:#fff1d6;color:#8a5a00} .pst.ab{background:#dff1e5;color:#1f7a4d}
 .planform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;border:1.5px solid #c9cde8;border-radius:10px;padding:12px}
 .planform label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
 .planform .w2{grid-column:span 2} .planform .w4{grid-column:1/-1}
@@ -1714,12 +1716,15 @@ document.getElementById("list").addEventListener("click", e => {
     if (cargando && !cargado) { q("planList").innerHTML = `<div class="empty">Cargando solicitudes…</div>`; return; }
     const l = (tab === "pend" ? pend : hecho).filter(x => !busc || [x.ee, x.t, x.s, x.d, x.det, x.a, x.o, x.fi, x.pr].join(" ").toLowerCase().includes(busc)).sort((a, b) => tab === "pend" ? a.f - b.f : b.f - a.f);
     if (!l.length) { q("planList").innerHTML = `<div class="empty">${tab === "pend" ? "No hay solicitudes sin aviso. 👍" : "Todavía no hay solicitudes con aviso."}</div>`; return; }
-    q("planList").innerHTML = `<div class="ptabw"><table class="ptab"><thead><tr><th>Fecha</th><th>Equipo</th><th>Laboratorio</th><th>Supervisor</th><th>Ficha</th><th>Descripción</th><th>Aviso / Orden</th></tr></thead><tbody>${l.map(x => `<tr>
-      <td data-l="Fecha">${fdt(x.f)}</td><td data-l="Equipo"><b>${esc(x.ee)}</b></td><td data-l="Laboratorio">${esc(x.t)}</td>
-      <td data-l="Supervisor">${esc(x.s)}${x.pr ? `<div class="det">${esc(x.pr)}</div>` : ""}</td><td data-l="Ficha">${esc(x.fi || "—")}</td>
-      <td data-l="Descripción"><div class="txo">${esc(x.d)}</div>${x.det ? `<div class="det">${esc(x.det)}</div>` : ""}</td>
-      <td><div class="acc"><input data-pa="${x.fila}" inputmode="numeric" maxlength="8" placeholder="No. de aviso" value="${esc(x.a)}"><input data-po="${x.fila}" inputmode="numeric" maxlength="8" placeholder="No. de orden" value="${esc(x.o)}">
-        <button class="btn ok" type="button" data-pg="${x.fila}">${x.a ? "Cambiar" : "Guardar"}</button><button class="btn wa" type="button" data-pw="${x.fila}">📲 WhatsApp</button></div></td></tr>`).join("")}</tbody></table></div>`;
+    /* Misma estructura que la hoja Avisos: STATUS … Periodo + Detalle */
+    q("planList").innerHTML = `<div class="ptabw"><table class="ptab pav"><thead><tr><th>STATUS</th><th>Aviso</th><th>Orden</th><th>Equipo</th><th>Laboratorio</th><th>Descripción</th><th>FICHA RESPONSABLE</th><th>Nombre Responsable</th><th>Proceso</th><th>Fecha de creación</th><th>Status2</th><th>Periodo</th><th>Detalle</th><th></th></tr></thead><tbody>${l.map(x => `<tr>
+      <td data-l="STATUS"><span class="pst ${x.a ? "ab" : "so"}">${esc(x.st || (x.a ? "ABIERTO" : "SOLICITADO"))}</span></td>
+      <td data-l="Aviso"><input data-pa="${x.fila}" inputmode="numeric" maxlength="8" placeholder="No. de aviso" value="${esc(x.a)}"></td>
+      <td data-l="Orden"><input data-po="${x.fila}" inputmode="numeric" maxlength="8" placeholder="No. de orden" value="${esc(x.o)}"></td>
+      <td data-l="Equipo"><b>${esc(x.ee)}</b></td><td data-l="Laboratorio">${esc(x.t)}</td><td data-l="Descripción" class="txo">${esc(x.d)}</td>
+      <td data-l="FICHA RESPONSABLE">${esc(x.fi)}</td><td data-l="Nombre Responsable">${esc(x.s)}</td><td data-l="Proceso">${esc(x.pr)}</td>
+      <td data-l="Fecha de creación">${fdt(x.f)}</td><td data-l="Status2">${esc(x.s2 || "")}</td><td data-l="Periodo">${esc(x.pe || "")}</td><td data-l="Detalle" class="det">${esc(x.det)}</td>
+      <td><div class="acc"><button class="btn ok" type="button" data-pg="${x.fila}">${x.a ? "Cambiar" : "Guardar"}</button><button class="btn wa" type="button" data-pw="${x.fila}">📲 WhatsApp</button></div></td></tr>`).join("")}</tbody></table></div>`;
   }
   function llenarSup(){ const v = q("pfS").value, l = [...new Set([...NAMES, ...(window.PER_SUP || [])])].filter(x => /[A-ZÁÉÍÓÚÑ]{2}/i.test(x) && !/^#/.test(x)).sort((a, b) => a.localeCompare(b, "es"));
     q("pfS").innerHTML = `<option value="">Elegir…</option>` + l.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join(""); }
