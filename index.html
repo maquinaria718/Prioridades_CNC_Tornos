@@ -297,6 +297,29 @@ details.group[open] .caret{transform:rotate(90deg)}
 .sol .w2{grid-column:span 2} .sol .w4{grid-column:1/-1}
 
 .vistas button#vMat[aria-pressed="true"]{border-color:#3d5a73;background:#3d5a73;color:#fff}
+.vistas button#vPlan{border-color:#1e2a78;color:#1e2a78} .vistas button#vPlan[aria-pressed="true"]{background:#1e2a78;color:#fff}
+.sol.plan{border-color:#1e2a78} .sol.plan h2{color:#1e2a78;margin:0}
+.planh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px} .planh #planWho{font-size:13px;color:var(--muted)}
+.planlock{border:2px dashed #9aa3d8;border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;max-width:460px}
+.planlock .fila{display:flex;gap:8px} .planlock input{flex:1;font:inherit;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px}
+.planbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px} .planbar input{flex:1;min-width:180px;font:inherit;padding:9px 10px;border:1.5px solid var(--line);border-radius:8px}
+#planTabs button{font:inherit;font-weight:700;padding:8px 12px;border:1.5px solid #1e2a78;background:#fff;color:#1e2a78;cursor:pointer}
+#planTabs button:first-child{border-radius:8px 0 0 8px} #planTabs button:last-child{border-radius:0 8px 8px 0} #planTabs button+button{border-left:0}
+#planTabs button[aria-pressed="true"]{background:#1e2a78;color:#fff}
+.ptab{width:100%;border-collapse:collapse;font-size:14px} .ptab th{background:#1e2a78;color:#fff;text-align:left;padding:9px 8px;font-weight:700;position:sticky;top:0}
+.ptab td{border-bottom:1.5px solid #dfe3f3;padding:8px;vertical-align:top} .ptab tr:hover td{background:#f5f6fc}
+.ptab .det{font-size:12.5px;color:var(--muted);margin-top:4px;white-space:pre-wrap} .ptab .txo{font-weight:700}
+.ptab input{width:108px;font:inherit;font-family:ui-monospace,monospace;padding:7px 8px;border:1.5px solid #c9cde8;border-radius:7px}
+.ptab .acc{display:flex;flex-direction:column;gap:6px} .ptab .org{font-size:11px;font-weight:700;color:#1e2a78;background:#e7e9f8;border-radius:999px;padding:2px 8px;display:inline-block;margin-top:4px}
+.ptabw{overflow:auto;border:1.5px solid #c9cde8;border-radius:10px}
+.planform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;border:1.5px solid #c9cde8;border-radius:10px;padding:12px}
+.planform label{display:flex;flex-direction:column;gap:4px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.planform .w2{grid-column:span 2} .planform .w4{grid-column:1/-1}
+.planform input,.planform select,.planform textarea{font:inherit;font-size:15px;text-transform:none;letter-spacing:0;color:var(--fg);padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+@media (max-width:860px){ .planform{grid-template-columns:1fr 1fr} .ptab thead{display:none} .ptab tr{display:block;border-bottom:2px solid #c9cde8;padding:8px 0}
+  .ptab td{display:block;border:0;padding:3px 10px} .ptab td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:#1e2a78;font-size:12px;text-transform:uppercase}
+  .ptab .acc{flex-direction:row;flex-wrap:wrap} }
+@media (max-width:560px){ .planform{grid-template-columns:1fr} .planform .w2{grid-column:1/-1} }
 .sol.mat{border-color:#3d5a73} .sol.mat h2,.sol.mat legend{color:#3d5a73}
 .mat .unit{display:flex;gap:6px} .mat .unit input,.mat .unit select{flex:1} .mat .unit select.un{flex:0 0 96px}
 .mat .unit input,.mat .unit select{min-width:0}
@@ -336,7 +359,7 @@ details.group[open] .caret{transform:rotate(90deg)}
 .sapres .sapv{font-weight:800;font-size:17px;background:#f6f1ea;border:1.5px dashed #c9b39b;border-radius:8px;padding:10px 12px;color:#5a2f0a;white-space:normal;word-break:break-word;line-height:1.35}
 .sapres .sapv.vacia{color:#9a8a78;font-weight:600}
 .sapres .sapn{display:block;font-size:12px;color:var(--muted);margin-top:4px;text-align:right}
-.item .obs textarea{overflow:hidden;min-height:64px}
+.item .obs textarea{overflow:hidden;min-height:64px} .item .masdet{font-size:12.5px;text-transform:none;letter-spacing:0;font-weight:500;color:#8a5a2b;margin-top:2px}
 .item .meds .mm.bad{border-color:#c0392b;background:#fdecea}
 @media (max-width:560px){ .item{grid-template-columns:1fr !important} .item .meds label,.item .meds label.mmed{flex:1 1 100%} }
 .item .del{border:0;background:none;color:var(--bad);font-weight:600;cursor:pointer;font:inherit;font-size:13px}
@@ -601,6 +624,7 @@ select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,
     <button type="button" id="vFre" aria-pressed="false" hidden>Cola Fresadora CNC <span class="cnt" id="freCnt">0</span></button>
     <button type="button" id="vSol">Solicitud de trabajo</button>
     <button type="button" id="vMat">Material disponible</button>
+    <button type="button" id="vPlan">🔒 Planificación <span class="cnt" id="planCnt" hidden>0</span></button>
     <button type="button" id="vAdd" class="add">+ Agregar aviso (captura SAP)</button>
   </div>
   <section class="cap" id="cap" hidden>
@@ -631,6 +655,7 @@ select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,
         <label>¿Para qué taller?<select id="sL" required><option value="">Elegir…</option><option value="TORN">Tornos</option><option value="CNC">CNC</option></select></label>
         <label>E.E (equipo, 8 dígitos)<input id="sE" inputmode="numeric" maxlength="8" pattern="\d{8}" placeholder="10020089" required></label>
         <label class="w2">Nombre de supervisor<select id="sN" required></select><input id="sNo" class="otro" maxlength="80" placeholder="NOMBRE COMPLETO DEL SUPERVISOR" style="text-transform:uppercase" hidden></label>
+        <label>Ficha supervisor<input id="sF" inputmode="numeric" maxlength="7" placeholder="Ej. 136479" required></label>
       </fieldset>
       <fieldset><legend>2 · Qué necesita</legend>
         <div class="w4 frecs" style="display:none"><span class="fl">⚡ Lo más pedido (toca para llenar):</span><div id="sFrec"></div></div>
@@ -675,6 +700,36 @@ select,input[type=search],.work select.mec,.sol input,.sol select,.sol textarea,
       <div class="w4" id="mList"></div>
     </fieldset>
   </section>
+  <section class="sol plan" id="plan" hidden>
+    <div class="planh"><h2>Planificación · avisos de las solicitudes</h2><span id="planWho"></span></div>
+    <div id="planLock" class="planlock" hidden>
+      <b>Solo Planificación y el Líder del taller.</b>
+      <div class="fila"><input id="planPin" type="password" autocomplete="off" placeholder="Clave de Planificación"><button class="btn ok" type="button" id="planOk">Entrar</button></div>
+      <span class="capmsg" id="planMsg"></span>
+    </div>
+    <div id="planBody" hidden>
+      <div class="planbar">
+        <div class="seg" id="planTabs"><button type="button" data-pt="pend" aria-pressed="true">Sin aviso <span id="ptPend">0</span></button><button type="button" data-pt="hecho" aria-pressed="false">Con aviso <span id="ptHecho">0</span></button><button type="button" data-pt="nuevo" aria-pressed="false">+ Agregar a mano</button></div>
+        <input id="planQ" placeholder="Buscar E.E, pieza, supervisor…">
+        <button class="btn" type="button" id="planRef">↻ Actualizar</button>
+        <button class="btn wa" type="button" id="planRec">📲 Recordar por WhatsApp</button>
+      </div>
+      <div id="planList"></div>
+      <form id="planForm" class="planform" hidden autocomplete="off">
+        <label>Taller<select id="pfT" required><option value="">Elegir…</option><option value="TORN">Tornos</option><option value="CNC">CNC</option></select></label>
+        <label>E.E (8 dígitos)<input id="pfE" inputmode="numeric" maxlength="8" required></label>
+        <label class="w2">Supervisor<select id="pfS" required></select></label>
+        <label>Ficha supervisor<input id="pfF" inputmode="numeric" maxlength="7"></label>
+        <label>Pieza<input id="pfP" maxlength="60" list="dlPieza" placeholder="Ej. Buje"></label>
+        <label>Cantidad<input id="pfQ" type="number" min="1" step="1" inputmode="numeric"></label>
+        <label class="w2">Texto orden (Descripción SAP, máx. 40)<input id="pfD" maxlength="40" required placeholder="PSAM-TORN-Fabricar 2 bujes de 1x2"></label>
+        <label class="w4">Detalle (texto largo)<textarea id="pfX" maxlength="500" rows="2"></textarea></label>
+        <label>Aviso (8 dígitos)<input id="pfA" inputmode="numeric" maxlength="8" placeholder="Opcional"></label>
+        <label>Orden (8 dígitos)<input id="pfO" inputmode="numeric" maxlength="8" placeholder="Opcional"></label>
+        <div class="w4" style="display:flex;gap:8px;justify-content:flex-end;align-items:center"><span class="capmsg" id="pfMsg"></span><button class="btn ok" type="submit" id="pfSave">Guardar</button></div>
+      </form>
+    </div>
+  </section>
   <main id="list" aria-live="polite"></main>
 
 </div>
@@ -716,6 +771,7 @@ const ui = { lab: store.get("prio.lab") || "", per: store.get("prio.per") || "",
 let ALLAV = [];
 
 let NAMES = [...new Set(DATA.map(r => r.n).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"es"));
+const fichaDe = n => { if (!n) return ""; const r = (typeof ALLAV !== "undefined" ? ALLAV : DATA).find(x => x.n === n && x.f); return r ? String(r.f) : ""; };
 let FICHA = {}; DATA.forEach(r => { if (r.n && r.f) FICHA[r.n] = r.f; });
 const NONE = "__none";
 const key = n => n || NONE;
@@ -1075,7 +1131,9 @@ function render(){
   document.getElementById("vSol").setAttribute("aria-pressed", String(ui.vista === "sol"));
   document.getElementById("vMat").setAttribute("aria-pressed", String(ui.vista === "mat"));
   document.getElementById("sol").hidden = ui.vista !== "sol"; document.getElementById("mat").hidden = ui.vista !== "mat";
-  $("#list").hidden = ui.vista === "sol" || ui.vista === "mat";
+  document.getElementById("vPlan").setAttribute("aria-pressed", String(ui.vista === "plan")); document.getElementById("plan").hidden = ui.vista !== "plan";
+  $("#list").hidden = ui.vista === "sol" || ui.vista === "mat" || ui.vista === "plan";
+  if (ui.vista === "plan") { if (window.renderPlan) renderPlan(); renderMecFilter(); if (!$("#ddPanel").hidden) renderDD(); else ddText(); return; }
   if (ui.vista === "mat") { if (window.renderMat) renderMat(); renderMecFilter(); if (!$("#ddPanel").hidden) renderDD(); else ddText(); return; }
   if (ui.vista === "sol") { renderMecFilter(); if (!$("#ddPanel").hidden) renderDD(); else ddText(); return; }
   if (ui.vista === "cnc") { $("#list").innerHTML = cncHtml(); renderMecFilter(); if (!$("#ddPanel").hidden) renderDD(); else ddText(); return; }
@@ -1625,6 +1683,90 @@ document.getElementById("list").addEventListener("click", e => {
 });
 
 
+/* ---------- Planificación: solo con su clave (o el Líder del taller) ---------- */
+(function(){
+  const q = id => document.getElementById(id);
+  const PLAN_HASH = "1u4uxg1";   // clave de Planificación (codificada); la hoja revisa la clave real
+  const hash = t => { let h = 5381; for (const ch of String(t)) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return h.toString(36); };
+  let SOL = [], tab = "pend", cargando = false, cargado = false;
+  const planPin = () => (canAssign && window.liderPin && window.liderPin()) || store.get("prio.ppin") || "";
+  const puede = () => canAssign || hash(store.get("prio.ppin") || "") === PLAN_HASH;
+  const fdt = t => t ? new Date(t).toLocaleDateString("es-GT", { day: "2-digit", month: "2-digit", year: "2-digit" }) : "";
+  const taller = t => t === "CNC" ? "Cortadora plasma CNC" : "Tornos";
+  async function traer(extra){
+    if (!window.planPost) { q("planList").innerHTML = `<div class="empty">Sin conexión con la hoja de Google.</div>`; return; }
+    cargando = true; if (!extra) pintar();
+    try { const r = await window.planPost({ tipo: "plan_list", pin: planPin(), ...(extra || {}) });
+      if (r && r.error === "pin") { store.set("prio.ppin", ""); toast("La clave de Planificación no coincide."); renderPlan(); return r; }
+      if (r && r.ok) { SOL = r.sol || []; cargado = true; }
+      cargando = false; pintar(); return r;
+    } catch (e) { cargando = false; toast("No se pudo leer: " + e.message); pintar(); return null; }
+  }
+  function pintar(){
+    const busc = (q("planQ").value || "").toLowerCase();
+    const pend = SOL.filter(x => !x.a), hecho = SOL.filter(x => x.a);
+    q("ptPend").textContent = pend.length; q("ptHecho").textContent = hecho.length;
+    const pc = q("planCnt"); pc.textContent = pend.length; pc.hidden = !pend.length;
+    document.querySelectorAll("#planTabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pt === tab)));
+    q("planForm").hidden = tab !== "nuevo"; q("planList").hidden = tab === "nuevo"; q("planQ").hidden = tab === "nuevo";
+    if (tab === "nuevo") { llenarSup(); return; }
+    if (cargando && !cargado) { q("planList").innerHTML = `<div class="empty">Cargando solicitudes…</div>`; return; }
+    const l = (tab === "pend" ? pend : hecho).filter(x => !busc || [x.ee, x.p, x.s, x.d, x.det, x.a, x.o, x.fi].join(" ").toLowerCase().includes(busc)).sort((a, b) => tab === "pend" ? a.f - b.f : b.f - a.f);
+    if (!l.length) { q("planList").innerHTML = `<div class="empty">${tab === "pend" ? "No hay solicitudes sin aviso. 👍" : "Todavía no hay solicitudes con aviso."}</div>`; return; }
+    q("planList").innerHTML = `<div class="ptabw"><table class="ptab"><thead><tr><th>Fecha</th><th>Equipo</th><th>Pieza</th><th>E.E.</th><th>Supervisor</th><th>Ficha</th><th>Cant.</th><th>Texto orden</th><th>Aviso / Orden</th></tr></thead><tbody>${l.map(x => `<tr>
+      <td data-l="Fecha">${fdt(x.f)}</td><td data-l="Equipo">${esc(taller(x.t))}</td><td data-l="Pieza">${esc(x.p || "—")}</td><td data-l="E.E."><b>${esc(x.ee)}</b></td>
+      <td data-l="Supervisor">${esc(x.s)}</td><td data-l="Ficha">${esc(x.fi || "—")}</td><td data-l="Cant.">${esc(String(x.q || ""))}</td>
+      <td data-l="Texto orden"><div class="txo">${esc(x.d)}</div>${x.det ? `<div class="det">${esc(x.det)}</div>` : ""}${x.org === "Planificación" ? `<span class="org">agregado por Planificación</span>` : ""}</td>
+      <td><div class="acc"><input data-pa="${x.fila}" inputmode="numeric" maxlength="8" placeholder="No. de aviso" value="${esc(x.a)}"><input data-po="${x.fila}" inputmode="numeric" maxlength="8" placeholder="No. de orden" value="${esc(x.o)}"><button class="btn ok" type="button" data-pg="${x.fila}">${x.a ? "Cambiar" : "Guardar"}</button>${x.a ? `<button class="btn wa" type="button" data-pw="${x.fila}">📲 WhatsApp</button>` : ""}</div></td></tr>`).join("")}</tbody></table></div>`;
+  }
+  function llenarSup(){ const v = q("pfS").value, l = [...new Set([...NAMES, ...(window.PER_SUP || [])])].filter(x => /[A-ZÁÉÍÓÚÑ]{2}/i.test(x) && !/^#/.test(x)).sort((a, b) => a.localeCompare(b, "es"));
+    q("pfS").innerHTML = `<option value="">Elegir…</option>` + l.map(x => `<option${x === v ? " selected" : ""}>${esc(x)}</option>`).join(""); }
+  window.renderPlan = () => {
+    const ok = puede();
+    q("planLock").hidden = ok; q("planBody").hidden = !ok;
+    q("planWho").innerHTML = ok ? (canAssign ? "Líder del taller" : `Planificación · <button class="btn" type="button" id="planSalir">Salir</button>`) : "";
+    const sb = q("planSalir"); if (sb) sb.onclick = () => { store.set("prio.ppin", ""); SOL = []; cargado = false; renderPlan(); };
+    if (!ok) { setTimeout(() => q("planPin").focus(), 50); return; }
+    if (!cargado && !cargando) traer(); else pintar();
+  };
+  const entrar = () => { const v = q("planPin").value.trim(); if (!v) return;
+    if (hash(v) === PLAN_HASH) { store.set("prio.ppin", v); q("planPin").value = ""; q("planMsg").textContent = ""; renderPlan(); toast("Planificación: acceso abierto"); }
+    else { q("planMsg").textContent = "Clave incorrecta"; q("planMsg").className = "capmsg err"; } };
+  q("planOk").addEventListener("click", entrar); q("planPin").addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
+  q("vPlan").addEventListener("click", () => setVista("plan"));
+  q("planTabs").addEventListener("click", e => { const b = e.target.closest("button[data-pt]"); if (b) { tab = b.dataset.pt; pintar(); } });
+  q("planQ").addEventListener("input", pintar);
+  q("planRef").addEventListener("click", () => traer());
+  const solo8 = e => { const t = e.target; if (t.matches("[data-pa],[data-po],#pfE,#pfA,#pfO,#pfF")) t.value = t.value.replace(/\D/g, "").slice(0, t.id === "pfF" ? 7 : 8); };
+  q("plan").addEventListener("input", solo8);
+  q("planList").addEventListener("click", async e => { const b = e.target.closest("button[data-pg]"); if (!b) return; const f = b.dataset.pg;
+    const a = q("planList").querySelector(`[data-pa="${f}"]`).value, o = q("planList").querySelector(`[data-po="${f}"]`).value;
+    if (a && a.length !== 8) return toast("El aviso debe tener 8 números"); if (o && o.length !== 8) return toast("La orden debe tener 8 números");
+    b.disabled = true; b.textContent = "Guardando…";
+    const r = await traer({ tipo: "plan_aviso", fila: f, aviso: a, orden: o });
+    if (r && r.ok) toast(a ? `✓ Aviso ${a} guardado: ya está en la hoja Avisos` : "Se quitó el aviso"); else if (r && r.error && r.error !== "pin") toast(r.error);
+  });
+  q("pfS").addEventListener("change", () => { q("pfF").value = fichaDe(q("pfS").value); });
+  /* WhatsApp: avisar que ya está el aviso, o recordar las que faltan */
+  const wa = t => { const u = esMovil ? `https://wa.me/?text=${encodeURIComponent(t)}` : `https://web.whatsapp.com/send?text=${encodeURIComponent(t)}`; if (!window.open(u, "_blank")) location.href = u; };
+  q("planList").addEventListener("click", e => { const b = e.target.closest("button[data-pw]"); if (!b) return; const x = SOL.find(y => String(y.fila) === b.dataset.pw); if (!x) return;
+    wa([`*AVISO CREADO: ${x.a}*${x.o ? `\nOrden: ${x.o}` : ""}`, ``, x.d, `E.E: ${x.ee}`, `${taller(x.t)}${x.p ? " · " + x.p : ""}${x.q ? " · Cant. " + x.q : ""}`, `Supervisor: ${x.s}${x.fi ? " (ficha " + x.fi + ")" : ""}`, x.det ? `\n${x.det}` : ""].filter(v => v !== "").join("\n")); });
+  q("planRec").addEventListener("click", () => { const l = SOL.filter(x => !x.a); if (!l.length) return toast("No hay solicitudes sin aviso.");
+    wa([`*PENDIENTES DE AVISO: ${l.length}*`, ``].concat(l.map((x, i) => `${i + 1}) ${x.d} · E.E ${x.ee} · ${x.s}`)).join("\n")); });
+  q("pfT").addEventListener("change", () => { const v = q("pfD").value; if (!v || /^PSAM-(CNC|TORN)-$/.test(v)) q("pfD").value = q("pfT").value ? "PSAM-" + q("pfT").value + "-" : ""; });
+  q("planForm").addEventListener("submit", async e => { e.preventDefault(); const m = (t, err) => { q("pfMsg").textContent = t; q("pfMsg").className = "capmsg" + (err ? " err" : ""); };
+    const n = { taller: q("pfT").value, equipo: q("pfE").value, supervisor: q("pfS").value, ficha: q("pfF").value, pieza: q("pfP").value.trim(), cantidad: q("pfQ").value,
+      descripcion: q("pfD").value.trim(), detalle: q("pfX").value.trim(), aviso: q("pfA").value, orden: q("pfO").value };
+    if (!n.taller) return m("Elige el taller", true); if (n.equipo.length !== 8) return m("El E.E debe tener 8 números", true);
+    if (!n.supervisor) return m("Elige el supervisor", true); if (!n.descripcion) return m("Escribe el texto de la orden", true);
+    if (n.aviso && n.aviso.length !== 8) return m("El aviso debe tener 8 números", true);
+    q("pfSave").disabled = true; m("Guardando…");
+    const r = await traer({ tipo: "plan_nuevo", nuevo: n }); q("pfSave").disabled = false;
+    if (r && r.ok) { m("✓ Guardado"); q("planForm").reset(); tab = n.aviso ? "hecho" : "pend"; pintar(); toast(n.aviso ? "✓ Guardado y agregado a Avisos" : "✓ Guardado: falta el aviso"); }
+    else m((r && r.error) || "No se guardó", true);
+  });
+})();
+
 /* ---------- Solicitud de trabajo ---------- */
 /* Medidas en pulgadas de 1/16" en 1/16" (hasta 12") y milímetros comunes; también se puede escribir otra */
 (function(){
@@ -1678,7 +1820,7 @@ let guardarSolicitudRemoto = null;
       <label>Material<select class="iMa">${matOpts("")}</select><input class="iMao otro" maxlength="40" placeholder="Escribe el material" hidden></label>
       <label><span class="rlbl">Tipo de rosca</span><select class="iR">${opts(ROS, "Sin rosca")}</select></label>
       <div class="meds"></div>
-      <label class="obs">Descripción de trabajo<textarea class="iO" maxlength="400" rows="2" placeholder="Se llena sola con lo que eliges; agrega lo que falte"></textarea></label>`;
+      <label class="obs">Descripción de trabajo<textarea class="iO" maxlength="400" rows="2" placeholder="Se llena sola con lo que eliges"></textarea><span class="masdet">✍ Se arma sola. Puedes <b>agregar más detalle</b> al final: agujeros, chaflanes, tolerancias, cómo lo quieres…</span></label>`;
     q("sItems").appendChild(d); pintarMedidas(d); renumerar(); armarDesc();
   };
   /* Campos de medida según la pieza:
@@ -1727,8 +1869,7 @@ let guardarSolicitudRemoto = null;
       : t === "s" ? `<label>${l}<select data-k="${k}">${op.map(o => `<option${prev[k] === o ? " selected" : ""}>${esc(o)}</option>`).join("")}</select></label>`
       : t === "n" ? `<label>${l}<input class="mn" data-k="${k}" type="number" min="0" step="1" inputmode="numeric" value="${esc(prev[k] || "")}"></label>`
       : (() => { const u = prev["u_" + k] || "pulg", R = RANGO[u];
-          return `<label class="mmed">${l}<span class="unit"><input class="mm" data-k="${k}" list="${R.list}" inputmode="${u === "pulg" ? "text" : "decimal"}" maxlength="14" placeholder="${R.ph}" value="${esc(prev[k] || "")}"><select class="mu" data-u="${k}" data-prev="${u}">${["pulg", "mm", "m"].map(x => `<option value="${x}"${x === u ? " selected" : ""}>${x}</option>`).join("")}</select></span>
-            <input type="range" class="msl" data-s="${k}" min="${R.min}" max="${R.max}" step="${R.step}" value="${R.desde(prev[k] || "") || R.min}" aria-label="Deslizar ${l}"></label>`; })()).join("");
+          return `<label class="mmed">${l}<span class="unit"><input class="mm" data-k="${k}" list="${R.list}" inputmode="${u === "pulg" ? "text" : "decimal"}" maxlength="14" placeholder="${R.ph}" value="${esc(prev[k] || "")}"><select class="mu" data-u="${k}" data-prev="${u}">${["pulg", "mm", "m"].map(x => `<option value="${x}"${x === u ? " selected" : ""}>${x}</option>`).join("")}</select></span></label>`; })()).join("");
     d.querySelector(".rlbl").textContent = RLBL[g];
   };
   const pulgada = v => { v = String(v || "").trim(); return /^(\d+(\.\d+)?|\d+ \d+\/\d+|\d+\/\d+)$/.test(v) ? v + '"' : v; };
@@ -1828,7 +1969,17 @@ let guardarSolicitudRemoto = null;
     const L = q("sL").value, its = [...q("sItems").children], d = its[0];
     if (!d || !piezaDe(d)) return "";
     const tr = trabajoDe(d), m = medidasDe(d), v = m.v, ros = d.querySelector(".iR").value, rc = ROS_C[ros] || "", mat = materialDe(d);
-    let txt = ((L ? "PSAM-" + L + "-" : "PSAM-…-") + [VERBO[tr] || tr || "", d.querySelector(".iC").value || "", plural(piezaDe(d), d.querySelector(".iC").value)].filter(Boolean).join(" ")).replace(/\s+/g, " ");
+    /* Siempre: trabajo + cantidad + pieza + medidas. Si no cabe en 40, se abrevia (sin cortar la medida) */
+    const pre = L ? "PSAM-" + L + "-" : "PSAM-…-", cant = d.querySelector(".iC").value || "", pz = piezaDe(d), med = (m.corto || "").replace(/ (mm|m)\b/g, "$1");
+    const VC = { "Fabricar": "Fab.", "Rectificar": "Rect.", "Perforar": "Perf.", "Avellanar": "Avell.", "Modificar": "Modif.", "Balancear": "Balanc.", "Correr rosca": "Roscar", "Ensamblar": "Ensam.", "Reparar": "Rep.", "Mandrinar": "Mandr.", "Encamisar": "Encam.", "Reconstruir": "Recons." };
+    const vb = VERBO[tr] || tr || "", vbc = VC[vb] || vb;
+    const arma = (v, p, de) => (pre + [v, cant, p, med ? (de ? "de " : "") + med : ""].filter(Boolean).join(" ")).replace(/\s+/g, " ").trim();
+    const cands = [arma(vb, plural(pz, cant), true), arma(vb, plural(pz, cant), false), arma(vbc, plural(pz, cant), false), arma(vbc, pz, false)];
+    let txt = cands.find(x => x.length <= 40);
+    if (!txt) { const base = arma(vbc, "", false), sobra = 40 - base.length - 1; const pc = sobra >= 4 ? (pz.length > sobra ? pz.slice(0, sobra - 1) + "." : pz) : "";
+      txt = (pre + [vbc, cant, pc, med].filter(Boolean).join(" ")).replace(/\s+/g, " ").trim(); }
+    if (txt.length > 40) txt = txt.slice(0, 40);
+    m.corto = "";   // la medida ya va puesta
     const extra = [];
     if (m.corto) extra.push("de " + m.corto);
     if (m.g === "F" && v.mh) extra.push(v.mh.replace("Macho", "M").replace("macho", "M").replace("Hembra", "H").replace("hembra", "H").replace(/ /g, ""));
@@ -1882,7 +2033,8 @@ let guardarSolicitudRemoto = null;
   const llenarNombres = () => { const v = q("sN").value, l = [...new Set([...NAMES, ...(window.PER_SUP || [])])].filter(x => /[A-ZÁÉÍÓÚÑ]{2}/i.test(x) && !/^#/.test(x)).sort((a, b) => a.localeCompare(b, "es"));
     const corto = {}; l.forEach(x => { const c = nomTec(x); corto[c] = (corto[c] || 0) + 1; });
     q("sN").innerHTML = `<option value="">Elegir…</option>` + l.map(x => `<option value="${esc(x)}"${x === v ? " selected" : ""}>${esc(corto[nomTec(x)] > 1 ? x : nomTec(x))}</option>`).join("") + `<option value="__otro"${v === "__otro" ? " selected" : ""}>Otro (escribir)…</option>`; };
-  q("sN").addEventListener("change", () => { q("sNo").hidden = q("sN").value !== "__otro"; if (!q("sNo").hidden) q("sNo").focus(); });
+  q("sN").addEventListener("change", () => { q("sNo").hidden = q("sN").value !== "__otro"; if (!q("sNo").hidden) q("sNo").focus(); q("sF").value = fichaDe(q("sN").value); });
+  q("sF").addEventListener("input", () => { q("sF").value = q("sF").value.replace(/\D/g, "").slice(0, 7); });
   q("sNo").addEventListener("input", () => { const p = q("sNo").selectionStart; q("sNo").value = q("sNo").value.toUpperCase(); q("sNo").setSelectionRange(p, p); });
   const supervisorSol = () => q("sN").value === "__otro" ? q("sNo").value.trim().replace(/\s+/g, " ").toUpperCase() : q("sN").value;
   q("sN").addEventListener("focus", llenarNombres); q("sN").addEventListener("mousedown", llenarNombres);
@@ -1893,7 +2045,7 @@ let guardarSolicitudRemoto = null;
   const fmtF = s => s ? s.split("-").reverse().join("/") : "";
   const armarTexto = s => {
     const L = [`*SOLICITUD DE TRABAJO · ${s.taller === "CNC" ? "CNC" : "Tornos"}*`, ``, `*E.E:* ${s.equipo}`, `*Descripción SAP:* ${s.descripcion}`,
-      `*Supervisor:* ${s.solicitante}`, ``, `*Detalle (texto largo):*`];
+      `*Supervisor:* ${s.solicitante}${s.ficha ? " (ficha " + s.ficha + ")" : ""}`, ``, `*Detalle (texto largo):*`];
     s.items.forEach((it, i) => {
       L.push(`${i + 1}) ${it.obs || `${it.cant} · ${it.trabajo} de ${it.pieza}${it.medida ? " " + it.medida : ""}`}`);
     });
@@ -1907,6 +2059,7 @@ let guardarSolicitudRemoto = null;
     if (!q("sL").value) return msg("Elige si es para CNC o Tornos.", true);
     const ee = q("sE").value.replace(/\D/g, "");
     if (ee.length !== 8) return msg("El E.E debe tener 8 números.", true);
+    if (!/^\d{5,7}$/.test(q("sF").value)) return msg("Escribe la ficha del supervisor (solo números).", true);
     if (!supervisorSol()) return msg(q("sN").value === "__otro" ? "Escribe el nombre del supervisor." : "Elige el nombre del supervisor.", true);
     const items = leerItems();
     if (items.some(it => !it.cant || !it.pieza)) return msg("Cada pieza necesita cantidad y pieza.", true);
@@ -1915,7 +2068,7 @@ let guardarSolicitudRemoto = null;
     if (items.some(it => !it.trabajo)) return msg("Escribe el trabajo de cada pieza.", true);
     const d = new Date(), p = x => String(x).padStart(2, "0");
     const s = { folio: `SOL-${d.getFullYear() % 100}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}-${ee.slice(-4)}`,
-      taller: q("sL").value, equipo: ee, descripcion: q("sD").value.trim(), solicitante: supervisorSol(), para: "",
+      taller: q("sL").value, equipo: ee, descripcion: q("sD").value.trim(), solicitante: supervisorSol(), ficha: q("sF").value, para: "",
       items, referencia: "", materialPone: "", notas: "" };
     q("sSave").disabled = true; msg("Guardando…");
     let guardado = false, error = "";
@@ -2112,6 +2265,7 @@ render();
       if (!res) throw err || new Error("sin conexión");
       return res;
     };
+    window.planPost = body => post(body); window.liderPin = () => pin;
     guardarNuevoRemoto = async datos => {
       let res = null, err = null;
       for (let i = 0; i < 2 && !res; i++) { try { res = await post({ tipo: "nuevo_aviso", ...datos }); } catch(e) { err = e; await espera(1500); } }
